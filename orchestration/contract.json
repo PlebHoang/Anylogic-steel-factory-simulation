@@ -1,0 +1,76 @@
+{
+  "model_name": "PMS_Steel_Mfg_Group8",
+  "java_package": "pms_steel_mfg_group8",
+  "old_package": "pms_stee__mfg_group8",
+  "source_alp": "PMS_Steel_Mfg_Group8/PMS_Stee;_Mfg_Group8/PMS_Stee;_Mfg_Group8.alp",
+  "source_dir": "PMS_Steel_Mfg_Group8/PMS_Stee;_Mfg_Group8",
+  "target_dir": "PMS_Steel_Mfg_Group8/PMS_Steel_Mfg_Group8",
+  "target_alp": "PMS_Steel_Mfg_Group8/PMS_Steel_Mfg_Group8/PMS_Steel_Mfg_Group8.alp",
+  "main_class_id": "1795189862127",
+  "workers": {
+    "phase2_milling": {
+      "builder": "builders/phase2_milling.py",
+      "doc": "docs/part_phase2.md",
+      "id_start": 1796002000001,
+      "id_end": 1796002099999,
+      "owns_slides": "23-29"
+    },
+    "phase3_tertiary": {
+      "builder": "builders/phase3_tertiary.py",
+      "doc": "docs/part_phase3.md",
+      "id_start": 1796003000001,
+      "id_end": 1796003099999,
+      "owns_slides": "30-40"
+    },
+    "phase4_outbound": {
+      "builder": "builders/phase4_outbound.py",
+      "doc": "docs/part_phase4.md",
+      "id_start": 1796004000001,
+      "id_end": 1796004099999,
+      "owns_slides": "41-46"
+    },
+    "tasks1_2_3": {
+      "builder": "builders/tasks1_2_3.py",
+      "doc": "docs/part_tasks1_2_3.md",
+      "id_start": 1796005000001,
+      "id_end": 1796005099999,
+      "owns_tasks": "Task 1, Task 2, Task 3"
+    },
+    "tasks4_5a_5b": {
+      "builder": "builders/tasks4_5a_5b.py",
+      "doc": "docs/part_tasks4_5a_5b.md",
+      "id_start": 1796006000001,
+      "id_end": 1796006099999,
+      "owns_tasks": "Task 4, Task 5a, Task 5b"
+    }
+  },
+  "decisions": {
+    "task1_coilsPerLadle_fix": "(double)ladlesWeight/coilWeight",
+    "task3_selectOutputIn_mode": "conditions",
+    "task4_coil_copies": 1,
+    "task4_min_production_bound": 2000,
+    "task5a_recommended_cranes": 15,
+    "task5b_total_bad_slabs_formula": "InitialBadSlabs + get_Main().output_slab",
+    "task5b_auto_refurb_divisor": "TotalBadSlabs"
+  },
+  "color_map": {
+    "Cast": {"color": "red", "product": ""},
+    "HotMilled": {"color": "darkOrange", "product": "HR"},
+    "Pickled": {"color": "steelBlue", "product": "CRFH"},
+    "Sheared": {"color": "mediumOrchid", "product": "HRP"},
+    "BatchAnnealed": {"color": "gold", "product": ""},
+    "SkinPassed": {"color": "forestGreen", "product": "CRFP"},
+    "Galvanized": {"color": "darkGray", "product": "GIGA"}
+  },
+  "required_agents": ["Main", "Crane", "Ladle", "slab_1", "coil", "Refurbishing"],
+  "required_experiments": ["Simulation", "OptTotalProduction", "SimRefurbishing"],
+  "required_main_parameters": [
+    "inputRate", "ladlesWeight", "coilWeight", "coilsPerLadle",
+    "cranesNumber", "probPLTCM", "probCR"
+  ],
+  "required_main_functions": ["totalProduction", "markStep", "isProduct"],
+  "required_main_outputs": [
+    "outputHR", "outputHRP", "outputCRFH", "outputCRFP", "outputGIGA",
+    "output_slab", "output_coil"
+  ]
+}
