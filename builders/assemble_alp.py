@@ -230,7 +230,7 @@ def upgrade_outputs_sd_and_oval(root, tpl_root):
             set_child_text(no, "Name", old_o.findtext("Name"))
             set_child_text(no, "X", old_o.findtext("X") or "900")
             set_child_text(no, "Y", old_o.findtext("Y") or "200")
-            set_child_text(no, "ComputationMoment", "USER_CONTROL")
+            set_child_text(no, "ComputationMoment", "ON_SIMULATION_END")
             set_child_text(no, "Value", old_o.findtext("Value") or "0")
             outputs_el.append(no)
             ad.remove(old_o)

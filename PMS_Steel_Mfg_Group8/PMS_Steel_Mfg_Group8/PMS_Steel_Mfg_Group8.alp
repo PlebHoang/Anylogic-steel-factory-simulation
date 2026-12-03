@@ -17218,7 +17218,7 @@
 						<ShowLabel>true</ShowLabel>
 						<Type>double</Type>
 						<UnitType>NONE</UnitType>
-						<ComputationMoment>USER_CONTROL</ComputationMoment>
+						<ComputationMoment>ON_SIMULATION_END</ComputationMoment>
 						<ComputationTimeCode Class="CodeUnitValue">
 							<Code />
 							<Unit Class="TimeUnits">SECOND</Unit>
@@ -17240,7 +17240,7 @@
 						<ShowLabel>true</ShowLabel>
 						<Type>double</Type>
 						<UnitType>NONE</UnitType>
-						<ComputationMoment>USER_CONTROL</ComputationMoment>
+						<ComputationMoment>ON_SIMULATION_END</ComputationMoment>
 						<ComputationTimeCode Class="CodeUnitValue">
 							<Code />
 							<Unit Class="TimeUnits">SECOND</Unit>
@@ -17262,7 +17262,7 @@
 						<ShowLabel>true</ShowLabel>
 						<Type>double</Type>
 						<UnitType>NONE</UnitType>
-						<ComputationMoment>USER_CONTROL</ComputationMoment>
+						<ComputationMoment>ON_SIMULATION_END</ComputationMoment>
 						<ComputationTimeCode Class="CodeUnitValue">
 							<Code />
 							<Unit Class="TimeUnits">SECOND</Unit>
@@ -17284,7 +17284,7 @@
 						<ShowLabel>true</ShowLabel>
 						<Type>double</Type>
 						<UnitType>NONE</UnitType>
-						<ComputationMoment>USER_CONTROL</ComputationMoment>
+						<ComputationMoment>ON_SIMULATION_END</ComputationMoment>
 						<ComputationTimeCode Class="CodeUnitValue">
 							<Code />
 							<Unit Class="TimeUnits">SECOND</Unit>
@@ -17306,7 +17306,7 @@
 						<ShowLabel>true</ShowLabel>
 						<Type>double</Type>
 						<UnitType>NONE</UnitType>
-						<ComputationMoment>USER_CONTROL</ComputationMoment>
+						<ComputationMoment>ON_SIMULATION_END</ComputationMoment>
 						<ComputationTimeCode Class="CodeUnitValue">
 							<Code />
 							<Unit Class="TimeUnits">SECOND</Unit>
@@ -17328,7 +17328,7 @@
 						<ShowLabel>true</ShowLabel>
 						<Type>double</Type>
 						<UnitType>NONE</UnitType>
-						<ComputationMoment>USER_CONTROL</ComputationMoment>
+						<ComputationMoment>ON_SIMULATION_END</ComputationMoment>
 						<ComputationTimeCode Class="CodeUnitValue">
 							<Code />
 							<Unit Class="TimeUnits">SECOND</Unit>
@@ -17350,7 +17350,7 @@
 						<ShowLabel>true</ShowLabel>
 						<Type>double</Type>
 						<UnitType>NONE</UnitType>
-						<ComputationMoment>USER_CONTROL</ComputationMoment>
+						<ComputationMoment>ON_SIMULATION_END</ComputationMoment>
 						<ComputationTimeCode Class="CodeUnitValue">
 							<Code />
 							<Unit Class="TimeUnits">SECOND</Unit>
