@@ -10410,7 +10410,91 @@
 										<ShowLabel>false</ShowLabel>
 										<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
 										<Z>0</Z>
-										<EmbeddedObject />
+										<EmbeddedObject>
+											<Id>1796001000005</Id>
+											<ActiveObjectClass>
+												<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+												<ClassName>AreaNodeDescriptor</ClassName>
+											</ActiveObjectClass>
+											<GenericParameterSubstitute>
+												<GenericParameterSubstituteReference>
+													<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+													<ClassName>AreaNodeDescriptor</ClassName>
+													<ItemName>1574694148121</ItemName>
+												</GenericParameterSubstituteReference>
+											</GenericParameterSubstitute>
+											<Parameters>
+												<Parameter>
+													<Name>appliedClass</Name>
+												</Parameter>
+												<Parameter>
+													<Name>speedRestricted</Name>
+												</Parameter>
+												<Parameter>
+													<Name>maxSpeed</Name>
+												</Parameter>
+												<Parameter>
+													<Name>accessRestricted</Name>
+												</Parameter>
+												<Parameter>
+													<Name>accessRestrictionType</Name>
+												</Parameter>
+												<Parameter>
+													<Name>accessRestrictionCondition</Name>
+												</Parameter>
+												<Parameter>
+													<Name>capacity</Name>
+												</Parameter>
+												<Parameter>
+													<Name>throughput</Name>
+												</Parameter>
+												<Parameter>
+													<Name>schedule</Name>
+												</Parameter>
+												<Parameter>
+													<Name>avoidedIfClosed</Name>
+												</Parameter>
+												<Parameter>
+													<Name>onEnter</Name>
+												</Parameter>
+												<Parameter>
+													<Name>onEnterDenied</Name>
+												</Parameter>
+												<Parameter>
+													<Name>onExit</Name>
+												</Parameter>
+												<Parameter>
+													<Name>onOpen</Name>
+												</Parameter>
+												<Parameter>
+													<Name>onClose</Name>
+												</Parameter>
+											</Parameters>
+											<ReplicationFlag>false</ReplicationFlag>
+											<Replication Class="CodeValue">
+												<Code>100</Code>
+											</Replication>
+											<CollectionType>ARRAY_LIST_BASED</CollectionType>
+											<InitialLocationType>XYZ</InitialLocationType>
+											<ColumnCode Class="CodeValue">
+												<Code>0</Code>
+											</ColumnCode>
+											<RowCode Class="CodeValue">
+												<Code>0</Code>
+											</RowCode>
+											<LocationNameCode Class="CodeValue">
+												<Code>""</Code>
+											</LocationNameCode>
+											<InitializationType>SPECIFIED_NUMBER</InitializationType>
+											<InitializationDatabaseTableQuery>
+												<Id>1796001000006</Id>
+												<TableReference>
+							</TableReference>
+											</InitializationDatabaseTableQuery>
+											<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+											<QuantityColumn>
+						</QuantityColumn>
+										</EmbeddedObject>
 										<ZHeight>10</ZHeight>
 										<LineWidth>1</LineWidth>
 										<LineColor>-14774017</LineColor>
@@ -10437,7 +10521,91 @@
 										<ShowLabel>false</ShowLabel>
 										<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
 										<Z>0</Z>
-										<EmbeddedObject />
+										<EmbeddedObject>
+											<Id>1796001000007</Id>
+											<ActiveObjectClass>
+												<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+												<ClassName>AreaNodeDescriptor</ClassName>
+											</ActiveObjectClass>
+											<GenericParameterSubstitute>
+												<GenericParameterSubstituteReference>
+													<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+													<ClassName>AreaNodeDescriptor</ClassName>
+													<ItemName>1574694148121</ItemName>
+												</GenericParameterSubstituteReference>
+											</GenericParameterSubstitute>
+											<Parameters>
+												<Parameter>
+													<Name>appliedClass</Name>
+												</Parameter>
+												<Parameter>
+													<Name>speedRestricted</Name>
+												</Parameter>
+												<Parameter>
+													<Name>maxSpeed</Name>
+												</Parameter>
+												<Parameter>
+													<Name>accessRestricted</Name>
+												</Parameter>
+												<Parameter>
+													<Name>accessRestrictionType</Name>
+												</Parameter>
+												<Parameter>
+													<Name>accessRestrictionCondition</Name>
+												</Parameter>
+												<Parameter>
+													<Name>capacity</Name>
+												</Parameter>
+												<Parameter>
+													<Name>throughput</Name>
+												</Parameter>
+												<Parameter>
+													<Name>schedule</Name>
+												</Parameter>
+												<Parameter>
+													<Name>avoidedIfClosed</Name>
+												</Parameter>
+												<Parameter>
+													<Name>onEnter</Name>
+												</Parameter>
+												<Parameter>
+													<Name>onEnterDenied</Name>
+												</Parameter>
+												<Parameter>
+													<Name>onExit</Name>
+												</Parameter>
+												<Parameter>
+													<Name>onOpen</Name>
+												</Parameter>
+												<Parameter>
+													<Name>onClose</Name>
+												</Parameter>
+											</Parameters>
+											<ReplicationFlag>false</ReplicationFlag>
+											<Replication Class="CodeValue">
+												<Code>100</Code>
+											</Replication>
+											<CollectionType>ARRAY_LIST_BASED</CollectionType>
+											<InitialLocationType>XYZ</InitialLocationType>
+											<ColumnCode Class="CodeValue">
+												<Code>0</Code>
+											</ColumnCode>
+											<RowCode Class="CodeValue">
+												<Code>0</Code>
+											</RowCode>
+											<LocationNameCode Class="CodeValue">
+												<Code>""</Code>
+											</LocationNameCode>
+											<InitializationType>SPECIFIED_NUMBER</InitializationType>
+											<InitializationDatabaseTableQuery>
+												<Id>1796001000008</Id>
+												<TableReference>
+							</TableReference>
+											</InitializationDatabaseTableQuery>
+											<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+											<QuantityColumn>
+						</QuantityColumn>
+										</EmbeddedObject>
 										<ZHeight>10</ZHeight>
 										<LineWidth>1</LineWidth>
 										<LineColor>-14774017</LineColor>
@@ -10464,7 +10632,91 @@
 										<ShowLabel>false</ShowLabel>
 										<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
 										<Z>0</Z>
-										<EmbeddedObject />
+										<EmbeddedObject>
+											<Id>1796001000009</Id>
+											<ActiveObjectClass>
+												<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+												<ClassName>AreaNodeDescriptor</ClassName>
+											</ActiveObjectClass>
+											<GenericParameterSubstitute>
+												<GenericParameterSubstituteReference>
+													<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+													<ClassName>AreaNodeDescriptor</ClassName>
+													<ItemName>1574694148121</ItemName>
+												</GenericParameterSubstituteReference>
+											</GenericParameterSubstitute>
+											<Parameters>
+												<Parameter>
+													<Name>appliedClass</Name>
+												</Parameter>
+												<Parameter>
+													<Name>speedRestricted</Name>
+												</Parameter>
+												<Parameter>
+													<Name>maxSpeed</Name>
+												</Parameter>
+												<Parameter>
+													<Name>accessRestricted</Name>
+												</Parameter>
+												<Parameter>
+													<Name>accessRestrictionType</Name>
+												</Parameter>
+												<Parameter>
+													<Name>accessRestrictionCondition</Name>
+												</Parameter>
+												<Parameter>
+													<Name>capacity</Name>
+												</Parameter>
+												<Parameter>
+													<Name>throughput</Name>
+												</Parameter>
+												<Parameter>
+													<Name>schedule</Name>
+												</Parameter>
+												<Parameter>
+													<Name>avoidedIfClosed</Name>
+												</Parameter>
+												<Parameter>
+													<Name>onEnter</Name>
+												</Parameter>
+												<Parameter>
+													<Name>onEnterDenied</Name>
+												</Parameter>
+												<Parameter>
+													<Name>onExit</Name>
+												</Parameter>
+												<Parameter>
+													<Name>onOpen</Name>
+												</Parameter>
+												<Parameter>
+													<Name>onClose</Name>
+												</Parameter>
+											</Parameters>
+											<ReplicationFlag>false</ReplicationFlag>
+											<Replication Class="CodeValue">
+												<Code>100</Code>
+											</Replication>
+											<CollectionType>ARRAY_LIST_BASED</CollectionType>
+											<InitialLocationType>XYZ</InitialLocationType>
+											<ColumnCode Class="CodeValue">
+												<Code>0</Code>
+											</ColumnCode>
+											<RowCode Class="CodeValue">
+												<Code>0</Code>
+											</RowCode>
+											<LocationNameCode Class="CodeValue">
+												<Code>""</Code>
+											</LocationNameCode>
+											<InitializationType>SPECIFIED_NUMBER</InitializationType>
+											<InitializationDatabaseTableQuery>
+												<Id>1796001000010</Id>
+												<TableReference>
+							</TableReference>
+											</InitializationDatabaseTableQuery>
+											<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+											<QuantityColumn>
+						</QuantityColumn>
+										</EmbeddedObject>
 										<ZHeight>10</ZHeight>
 										<LineWidth>1</LineWidth>
 										<LineColor>-14774017</LineColor>
@@ -10491,7 +10743,91 @@
 										<ShowLabel>false</ShowLabel>
 										<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
 										<Z>0</Z>
-										<EmbeddedObject />
+										<EmbeddedObject>
+											<Id>1796001000011</Id>
+											<ActiveObjectClass>
+												<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+												<ClassName>AreaNodeDescriptor</ClassName>
+											</ActiveObjectClass>
+											<GenericParameterSubstitute>
+												<GenericParameterSubstituteReference>
+													<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+													<ClassName>AreaNodeDescriptor</ClassName>
+													<ItemName>1574694148121</ItemName>
+												</GenericParameterSubstituteReference>
+											</GenericParameterSubstitute>
+											<Parameters>
+												<Parameter>
+													<Name>appliedClass</Name>
+												</Parameter>
+												<Parameter>
+													<Name>speedRestricted</Name>
+												</Parameter>
+												<Parameter>
+													<Name>maxSpeed</Name>
+												</Parameter>
+												<Parameter>
+													<Name>accessRestricted</Name>
+												</Parameter>
+												<Parameter>
+													<Name>accessRestrictionType</Name>
+												</Parameter>
+												<Parameter>
+													<Name>accessRestrictionCondition</Name>
+												</Parameter>
+												<Parameter>
+													<Name>capacity</Name>
+												</Parameter>
+												<Parameter>
+													<Name>throughput</Name>
+												</Parameter>
+												<Parameter>
+													<Name>schedule</Name>
+												</Parameter>
+												<Parameter>
+													<Name>avoidedIfClosed</Name>
+												</Parameter>
+												<Parameter>
+													<Name>onEnter</Name>
+												</Parameter>
+												<Parameter>
+													<Name>onEnterDenied</Name>
+												</Parameter>
+												<Parameter>
+													<Name>onExit</Name>
+												</Parameter>
+												<Parameter>
+													<Name>onOpen</Name>
+												</Parameter>
+												<Parameter>
+													<Name>onClose</Name>
+												</Parameter>
+											</Parameters>
+											<ReplicationFlag>false</ReplicationFlag>
+											<Replication Class="CodeValue">
+												<Code>100</Code>
+											</Replication>
+											<CollectionType>ARRAY_LIST_BASED</CollectionType>
+											<InitialLocationType>XYZ</InitialLocationType>
+											<ColumnCode Class="CodeValue">
+												<Code>0</Code>
+											</ColumnCode>
+											<RowCode Class="CodeValue">
+												<Code>0</Code>
+											</RowCode>
+											<LocationNameCode Class="CodeValue">
+												<Code>""</Code>
+											</LocationNameCode>
+											<InitializationType>SPECIFIED_NUMBER</InitializationType>
+											<InitializationDatabaseTableQuery>
+												<Id>1796001000012</Id>
+												<TableReference>
+							</TableReference>
+											</InitializationDatabaseTableQuery>
+											<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+											<QuantityColumn>
+						</QuantityColumn>
+										</EmbeddedObject>
 										<ZHeight>10</ZHeight>
 										<LineWidth>1</LineWidth>
 										<LineColor>-14774017</LineColor>
@@ -10518,7 +10854,91 @@
 										<ShowLabel>false</ShowLabel>
 										<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
 										<Z>0</Z>
-										<EmbeddedObject />
+										<EmbeddedObject>
+											<Id>1796001000013</Id>
+											<ActiveObjectClass>
+												<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+												<ClassName>AreaNodeDescriptor</ClassName>
+											</ActiveObjectClass>
+											<GenericParameterSubstitute>
+												<GenericParameterSubstituteReference>
+													<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+													<ClassName>AreaNodeDescriptor</ClassName>
+													<ItemName>1574694148121</ItemName>
+												</GenericParameterSubstituteReference>
+											</GenericParameterSubstitute>
+											<Parameters>
+												<Parameter>
+													<Name>appliedClass</Name>
+												</Parameter>
+												<Parameter>
+													<Name>speedRestricted</Name>
+												</Parameter>
+												<Parameter>
+													<Name>maxSpeed</Name>
+												</Parameter>
+												<Parameter>
+													<Name>accessRestricted</Name>
+												</Parameter>
+												<Parameter>
+													<Name>accessRestrictionType</Name>
+												</Parameter>
+												<Parameter>
+													<Name>accessRestrictionCondition</Name>
+												</Parameter>
+												<Parameter>
+													<Name>capacity</Name>
+												</Parameter>
+												<Parameter>
+													<Name>throughput</Name>
+												</Parameter>
+												<Parameter>
+													<Name>schedule</Name>
+												</Parameter>
+												<Parameter>
+													<Name>avoidedIfClosed</Name>
+												</Parameter>
+												<Parameter>
+													<Name>onEnter</Name>
+												</Parameter>
+												<Parameter>
+													<Name>onEnterDenied</Name>
+												</Parameter>
+												<Parameter>
+													<Name>onExit</Name>
+												</Parameter>
+												<Parameter>
+													<Name>onOpen</Name>
+												</Parameter>
+												<Parameter>
+													<Name>onClose</Name>
+												</Parameter>
+											</Parameters>
+											<ReplicationFlag>false</ReplicationFlag>
+											<Replication Class="CodeValue">
+												<Code>100</Code>
+											</Replication>
+											<CollectionType>ARRAY_LIST_BASED</CollectionType>
+											<InitialLocationType>XYZ</InitialLocationType>
+											<ColumnCode Class="CodeValue">
+												<Code>0</Code>
+											</ColumnCode>
+											<RowCode Class="CodeValue">
+												<Code>0</Code>
+											</RowCode>
+											<LocationNameCode Class="CodeValue">
+												<Code>""</Code>
+											</LocationNameCode>
+											<InitializationType>SPECIFIED_NUMBER</InitializationType>
+											<InitializationDatabaseTableQuery>
+												<Id>1796001000014</Id>
+												<TableReference>
+							</TableReference>
+											</InitializationDatabaseTableQuery>
+											<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+											<QuantityColumn>
+						</QuantityColumn>
+										</EmbeddedObject>
 										<ZHeight>10</ZHeight>
 										<LineWidth>1</LineWidth>
 										<LineColor>-14774017</LineColor>
@@ -10673,7 +11093,91 @@
 										<ShowLabel>false</ShowLabel>
 										<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
 										<Z>0</Z>
-										<EmbeddedObject />
+										<EmbeddedObject>
+											<Id>1796001000015</Id>
+											<ActiveObjectClass>
+												<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+												<ClassName>AreaNodeDescriptor</ClassName>
+											</ActiveObjectClass>
+											<GenericParameterSubstitute>
+												<GenericParameterSubstituteReference>
+													<PackageName>com.anylogic.libraries.modules.markup_descriptors</PackageName>
+													<ClassName>AreaNodeDescriptor</ClassName>
+													<ItemName>1574694148121</ItemName>
+												</GenericParameterSubstituteReference>
+											</GenericParameterSubstitute>
+											<Parameters>
+												<Parameter>
+													<Name>appliedClass</Name>
+												</Parameter>
+												<Parameter>
+													<Name>speedRestricted</Name>
+												</Parameter>
+												<Parameter>
+													<Name>maxSpeed</Name>
+												</Parameter>
+												<Parameter>
+													<Name>accessRestricted</Name>
+												</Parameter>
+												<Parameter>
+													<Name>accessRestrictionType</Name>
+												</Parameter>
+												<Parameter>
+													<Name>accessRestrictionCondition</Name>
+												</Parameter>
+												<Parameter>
+													<Name>capacity</Name>
+												</Parameter>
+												<Parameter>
+													<Name>throughput</Name>
+												</Parameter>
+												<Parameter>
+													<Name>schedule</Name>
+												</Parameter>
+												<Parameter>
+													<Name>avoidedIfClosed</Name>
+												</Parameter>
+												<Parameter>
+													<Name>onEnter</Name>
+												</Parameter>
+												<Parameter>
+													<Name>onEnterDenied</Name>
+												</Parameter>
+												<Parameter>
+													<Name>onExit</Name>
+												</Parameter>
+												<Parameter>
+													<Name>onOpen</Name>
+												</Parameter>
+												<Parameter>
+													<Name>onClose</Name>
+												</Parameter>
+											</Parameters>
+											<ReplicationFlag>false</ReplicationFlag>
+											<Replication Class="CodeValue">
+												<Code>100</Code>
+											</Replication>
+											<CollectionType>ARRAY_LIST_BASED</CollectionType>
+											<InitialLocationType>XYZ</InitialLocationType>
+											<ColumnCode Class="CodeValue">
+												<Code>0</Code>
+											</ColumnCode>
+											<RowCode Class="CodeValue">
+												<Code>0</Code>
+											</RowCode>
+											<LocationNameCode Class="CodeValue">
+												<Code>""</Code>
+											</LocationNameCode>
+											<InitializationType>SPECIFIED_NUMBER</InitializationType>
+											<InitializationDatabaseTableQuery>
+												<Id>1796001000016</Id>
+												<TableReference>
+							</TableReference>
+											</InitializationDatabaseTableQuery>
+											<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+											<QuantityColumn>
+						</QuantityColumn>
+										</EmbeddedObject>
 										<ZHeight>10</ZHeight>
 										<LineWidth>1</LineWidth>
 										<LineColor>-14774017</LineColor>
@@ -12550,7 +13054,14 @@
 				<Id>1796002000007</Id>
 				<Name>coil</Name>
 				<Generic>false</Generic>
-				<GenericParameter />
+				<GenericParameter>
+					<Id>1796001000017</Id>
+					<Name>1795191968017</Name>
+					<GenericParameterValue Class="CodeValue">
+						<Code>T extends Agent</Code>
+					</GenericParameterValue>
+					<GenericParameterLabel>Generic parameter:</GenericParameterLabel>
+				</GenericParameter>
 				<FlowChartsUsage>ENTITY</FlowChartsUsage>
 				<SamplesToKeep>100</SamplesToKeep>
 				<LimitNumberOfArrayElements>false</LimitNumberOfArrayElements>
@@ -12558,7 +13069,28 @@
 				<MakeDefaultViewArea>true</MakeDefaultViewArea>
 				<SceneGridColor>-1</SceneGridColor>
 				<SceneBackgroundColor>-4144960</SceneBackgroundColor>
-				<AgentProperties />
+				<AgentProperties>
+					<EnvironmentDefinesInitialLocation>true</EnvironmentDefinesInitialLocation>
+					<RotateAnimationTowardsMovement>true</RotateAnimationTowardsMovement>
+					<RotateAnimationVertically>false</RotateAnimationVertically>
+					<VelocityCode Class="CodeUnitValue">
+						<Code>10</Code>
+						<Unit Class="SpeedUnits">MPS</Unit>
+					</VelocityCode>
+					<MessageType>Object</MessageType>
+					<PhysicalLength Class="CodeUnitValue">
+						<Code>1</Code>
+						<Unit Class="LengthUnits">METER</Unit>
+					</PhysicalLength>
+					<PhysicalWidth Class="CodeUnitValue">
+						<Code>1</Code>
+						<Unit Class="LengthUnits">METER</Unit>
+					</PhysicalWidth>
+					<PhysicalHeight Class="CodeUnitValue">
+						<Code>1</Code>
+						<Unit Class="LengthUnits">METER</Unit>
+					</PhysicalHeight>
+				</AgentProperties>
 				<Variables>
 					<Variable Class="PlainVariable">
 						<Id>1796005000052</Id>
@@ -12711,6 +13243,17 @@
 						<PresentationFlag>true</PresentationFlag>
 						<ShowLabel>true</ShowLabel>
 						<Target>1796005000053</Target>
+						<Points>
+							<Point>
+								<X>0</X>
+								<Y>0</Y>
+							</Point>
+							<Point>
+								<X>0</X>
+								<Y>40</Y>
+							</Point>
+						</Points>
+						<Properties Target="1796005000053" />
 					</StatechartElement>
 					<StatechartElement Class="Transition" ParentState="ROOT_NODE">
 						<Id>1796005000061</Id>
@@ -12726,12 +13269,28 @@
 						<ShowLabel>false</ShowLabel>
 						<Source>1796005000053</Source>
 						<Target>1796005000054</Target>
-						<Properties>
+						<Properties Source="1796005000053" Target="1796005000054" Trigger="message">
 							<TriggerType>message</TriggerType>
 							<MessageType>String</MessageType>
 							<MessageMode>EQUALS</MessageMode>
 							<Message>"milled"</Message>
+							<FilterType>equalsTo</FilterType>
+							<EqualsExpression>"milled"</EqualsExpression>
+							<DefaultTransition>true</DefaultTransition>
+							<Condition>true</Condition>
+							<SatisfiesExpression>true</SatisfiesExpression>
 						</Properties>
+						<Points>
+							<Point>
+								<X>0</X>
+								<Y>0</Y>
+							</Point>
+							<Point>
+								<X>0</X>
+								<Y>60</Y>
+							</Point>
+						</Points>
+						<IconOffset>30.0</IconOffset>
 					</StatechartElement>
 					<StatechartElement Class="Transition" ParentState="ROOT_NODE">
 						<Id>1796005000062</Id>
@@ -12747,12 +13306,28 @@
 						<ShowLabel>false</ShowLabel>
 						<Source>1796005000054</Source>
 						<Target>1796005000055</Target>
-						<Properties>
+						<Properties Source="1796005000054" Target="1796005000055" Trigger="message">
 							<TriggerType>message</TriggerType>
 							<MessageType>String</MessageType>
 							<MessageMode>EQUALS</MessageMode>
 							<Message>"pickled"</Message>
+							<FilterType>equalsTo</FilterType>
+							<EqualsExpression>"pickled"</EqualsExpression>
+							<DefaultTransition>true</DefaultTransition>
+							<Condition>true</Condition>
+							<SatisfiesExpression>true</SatisfiesExpression>
 						</Properties>
+						<Points>
+							<Point>
+								<X>0</X>
+								<Y>0</Y>
+							</Point>
+							<Point>
+								<X>0</X>
+								<Y>60</Y>
+							</Point>
+						</Points>
+						<IconOffset>30.0</IconOffset>
 					</StatechartElement>
 					<StatechartElement Class="Transition" ParentState="ROOT_NODE">
 						<Id>1796005000063</Id>
@@ -12768,12 +13343,28 @@
 						<ShowLabel>false</ShowLabel>
 						<Source>1796005000055</Source>
 						<Target>1796005000056</Target>
-						<Properties>
+						<Properties Source="1796005000055" Target="1796005000056" Trigger="message">
 							<TriggerType>message</TriggerType>
 							<MessageType>String</MessageType>
 							<MessageMode>EQUALS</MessageMode>
 							<Message>"sheared"</Message>
+							<FilterType>equalsTo</FilterType>
+							<EqualsExpression>"sheared"</EqualsExpression>
+							<DefaultTransition>true</DefaultTransition>
+							<Condition>true</Condition>
+							<SatisfiesExpression>true</SatisfiesExpression>
 						</Properties>
+						<Points>
+							<Point>
+								<X>0</X>
+								<Y>0</Y>
+							</Point>
+							<Point>
+								<X>0</X>
+								<Y>60</Y>
+							</Point>
+						</Points>
+						<IconOffset>30.0</IconOffset>
 					</StatechartElement>
 					<StatechartElement Class="Transition" ParentState="ROOT_NODE">
 						<Id>1796005000064</Id>
@@ -12789,12 +13380,28 @@
 						<ShowLabel>false</ShowLabel>
 						<Source>1796005000055</Source>
 						<Target>1796005000057</Target>
-						<Properties>
+						<Properties Source="1796005000055" Target="1796005000057" Trigger="message">
 							<TriggerType>message</TriggerType>
 							<MessageType>String</MessageType>
 							<MessageMode>EQUALS</MessageMode>
 							<Message>"baf"</Message>
+							<FilterType>equalsTo</FilterType>
+							<EqualsExpression>"baf"</EqualsExpression>
+							<DefaultTransition>true</DefaultTransition>
+							<Condition>true</Condition>
+							<SatisfiesExpression>true</SatisfiesExpression>
 						</Properties>
+						<Points>
+							<Point>
+								<X>0</X>
+								<Y>0</Y>
+							</Point>
+							<Point>
+								<X>0</X>
+								<Y>60</Y>
+							</Point>
+						</Points>
+						<IconOffset>30.0</IconOffset>
 					</StatechartElement>
 					<StatechartElement Class="Transition" ParentState="ROOT_NODE">
 						<Id>1796005000065</Id>
@@ -12810,12 +13417,28 @@
 						<ShowLabel>false</ShowLabel>
 						<Source>1796005000057</Source>
 						<Target>1796005000058</Target>
-						<Properties>
+						<Properties Source="1796005000057" Target="1796005000058" Trigger="message">
 							<TriggerType>message</TriggerType>
 							<MessageType>String</MessageType>
 							<MessageMode>EQUALS</MessageMode>
 							<Message>"spm"</Message>
+							<FilterType>equalsTo</FilterType>
+							<EqualsExpression>"spm"</EqualsExpression>
+							<DefaultTransition>true</DefaultTransition>
+							<Condition>true</Condition>
+							<SatisfiesExpression>true</SatisfiesExpression>
 						</Properties>
+						<Points>
+							<Point>
+								<X>0</X>
+								<Y>0</Y>
+							</Point>
+							<Point>
+								<X>0</X>
+								<Y>60</Y>
+							</Point>
+						</Points>
+						<IconOffset>30.0</IconOffset>
 					</StatechartElement>
 					<StatechartElement Class="Transition" ParentState="ROOT_NODE">
 						<Id>1796005000066</Id>
@@ -12831,12 +13454,28 @@
 						<ShowLabel>false</ShowLabel>
 						<Source>1796005000055</Source>
 						<Target>1796005000059</Target>
-						<Properties>
+						<Properties Source="1796005000055" Target="1796005000059" Trigger="message">
 							<TriggerType>message</TriggerType>
 							<MessageType>String</MessageType>
 							<MessageMode>EQUALS</MessageMode>
 							<Message>"cal"</Message>
+							<FilterType>equalsTo</FilterType>
+							<EqualsExpression>"cal"</EqualsExpression>
+							<DefaultTransition>true</DefaultTransition>
+							<Condition>true</Condition>
+							<SatisfiesExpression>true</SatisfiesExpression>
 						</Properties>
+						<Points>
+							<Point>
+								<X>0</X>
+								<Y>0</Y>
+							</Point>
+							<Point>
+								<X>0</X>
+								<Y>60</Y>
+							</Point>
+						</Points>
+						<IconOffset>30.0</IconOffset>
 					</StatechartElement>
 				</StatechartElements>
 				<Functions />
@@ -12880,7 +13519,14 @@
 				<Id>1796006000012</Id>
 				<Name>Refurbishing</Name>
 				<Generic>false</Generic>
-				<GenericParameter />
+				<GenericParameter>
+					<Id>1796001000018</Id>
+					<Name>1795191968017</Name>
+					<GenericParameterValue Class="CodeValue">
+						<Code>T extends Agent</Code>
+					</GenericParameterValue>
+					<GenericParameterLabel>Generic parameter:</GenericParameterLabel>
+				</GenericParameter>
 				<FlowChartsUsage>ENTITY</FlowChartsUsage>
 				<SamplesToKeep>100</SamplesToKeep>
 				<LimitNumberOfArrayElements>false</LimitNumberOfArrayElements>
@@ -12888,7 +13534,28 @@
 				<MakeDefaultViewArea>true</MakeDefaultViewArea>
 				<SceneGridColor>-1</SceneGridColor>
 				<SceneBackgroundColor>-4144960</SceneBackgroundColor>
-				<AgentProperties />
+				<AgentProperties>
+					<EnvironmentDefinesInitialLocation>true</EnvironmentDefinesInitialLocation>
+					<RotateAnimationTowardsMovement>true</RotateAnimationTowardsMovement>
+					<RotateAnimationVertically>false</RotateAnimationVertically>
+					<VelocityCode Class="CodeUnitValue">
+						<Code>10</Code>
+						<Unit Class="SpeedUnits">MPS</Unit>
+					</VelocityCode>
+					<MessageType>Object</MessageType>
+					<PhysicalLength Class="CodeUnitValue">
+						<Code>1</Code>
+						<Unit Class="LengthUnits">METER</Unit>
+					</PhysicalLength>
+					<PhysicalWidth Class="CodeUnitValue">
+						<Code>1</Code>
+						<Unit Class="LengthUnits">METER</Unit>
+					</PhysicalWidth>
+					<PhysicalHeight Class="CodeUnitValue">
+						<Code>1</Code>
+						<Unit Class="LengthUnits">METER</Unit>
+					</PhysicalHeight>
+				</AgentProperties>
 				<Variables>
 					<Variable Class="Parameter">
 						<Id>1796006000014</Id>

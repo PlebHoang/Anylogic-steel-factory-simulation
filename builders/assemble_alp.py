@@ -1,3 +1,4 @@
+import copy
 import importlib
 import json
 import os
@@ -25,6 +26,78 @@ def copy_base_folder(contract):
             shutil.copytree(s, d)
         else:
             shutil.copy2(s, d)
+
+
+def normalize_anylogic_8910_schema(root):
+    ref_rn = root.find(".//RectangleNode[Name='NodeCraneStorage']")
+    ref_eo = ref_rn.find("EmbeddedObject") if ref_rn is not None else None
+    if ref_eo is not None:
+        for rn in root.findall(".//RectangleNode"):
+            eo = rn.find("EmbeddedObject")
+            if eo is not None and eo.find("ActiveObjectClass") is None:
+                idx = list(rn).index(eo)
+                rn.remove(eo)
+                rn.insert(idx, copy.deepcopy(ref_eo))
+
+    ref_crane = root.find(".//ActiveObjectClasses/ActiveObjectClass[Name='Crane']")
+    ref_gp = ref_crane.find("GenericParameter") if ref_crane is not None else None
+    ref_ap = ref_crane.find("AgentProperties") if ref_crane is not None else None
+    for aoc in root.findall(".//ActiveObjectClasses/ActiveObjectClass"):
+        gp = aoc.find("GenericParameter")
+        if ref_gp is not None and gp is not None and gp.find("Id") is None:
+            idx = list(aoc).index(gp)
+            aoc.remove(gp)
+            aoc.insert(idx, copy.deepcopy(ref_gp))
+        ap = aoc.find("AgentProperties")
+        if ref_ap is not None and ap is not None and len(list(ap)) == 0:
+            idx = list(aoc).index(ap)
+            aoc.remove(ap)
+            aoc.insert(idx, copy.deepcopy(ref_ap))
+
+    for sc in root.findall(".//StatechartElement"):
+        cls = sc.attrib.get("Class")
+        if cls == "EntryPoint":
+            tgt = sc.findtext("Target")
+            if sc.find("Points") is None:
+                pts = ET.SubElement(sc, "Points")
+                for px, py in ((0, 0), (0, 40)):
+                    pt = ET.SubElement(pts, "Point")
+                    ET.SubElement(pt, "X").text = str(px)
+                    ET.SubElement(pt, "Y").text = str(py)
+            props = sc.find("Properties")
+            if props is None:
+                props = ET.SubElement(sc, "Properties")
+            if tgt:
+                props.attrib["Target"] = tgt
+        elif cls == "Transition":
+            src = sc.findtext("Source")
+            tgt = sc.findtext("Target")
+            if sc.find("Points") is None:
+                pts = ET.SubElement(sc, "Points")
+                for px, py in ((0, 0), (0, 60)):
+                    pt = ET.SubElement(pts, "Point")
+                    ET.SubElement(pt, "X").text = str(px)
+                    ET.SubElement(pt, "Y").text = str(py)
+            if sc.find("IconOffset") is None:
+                ET.SubElement(sc, "IconOffset").text = "30.0"
+            props = sc.find("Properties")
+            if props is not None:
+                if src:
+                    props.attrib["Source"] = src
+                if tgt:
+                    props.attrib["Target"] = tgt
+                props.attrib["Trigger"] = "message"
+                msg = props.findtext("Message")
+                if props.find("FilterType") is None:
+                    ET.SubElement(props, "FilterType").text = "equalsTo"
+                if msg and props.find("EqualsExpression") is None:
+                    ET.SubElement(props, "EqualsExpression").text = msg
+                if props.find("DefaultTransition") is None:
+                    ET.SubElement(props, "DefaultTransition").text = "true"
+                if props.find("Condition") is None:
+                    ET.SubElement(props, "Condition").text = "true"
+                if props.find("SatisfiesExpression") is None:
+                    ET.SubElement(props, "SatisfiesExpression").text = "true"
 
 
 def deduplicate_legacy_ids(root):
@@ -90,6 +163,8 @@ def main():
     for mod_name in order:
         mod = importlib.import_module(f"builders.{mod_name}")
         mod.apply(root, contract)
+    normalize_anylogic_8910_schema(root)
+    deduplicate_legacy_ids(root)
     ET.indent(tree, space="\t")
     dst_alp = os.path.join(ROOT_DIR, contract["target_alp"])
     tree.write(dst_alp, encoding="utf-8", xml_declaration=True)
