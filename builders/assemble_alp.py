@@ -99,6 +99,86 @@ def normalize_anylogic_8910_schema(root):
                 if props.find("SatisfiesExpression") is None:
                     ET.SubElement(props, "SatisfiesExpression").text = "true"
 
+    for path in root.findall(".//Path"):
+        if path.find("Width") is None:
+            w = ET.SubElement(path, "Width", {"Class": "UnitValue"})
+            ET.SubElement(w, "Value", {"Class": "Double"}).text = "1"
+            ET.SubElement(w, "Unit", {"Class": "LengthUnits"}).text = "METER"
+        pts = path.find("Points")
+        if pts is not None and len(pts.findall("Point")) == 2:
+            p0, p1 = pts.findall("Point")
+            x1 = int(p1.findtext("X") or "40")
+            y1 = int(p1.findtext("Y") or "0")
+            pts.clear()
+            for px, py in ((0, 0), (0, -10), (0, 10), (x1, y1), (x1, y1 - 10), (x1, y1 + 10)):
+                pt = ET.SubElement(pts, "Point")
+                ET.SubElement(pt, "X").text = str(px)
+                ET.SubElement(pt, "Y").text = str(py)
+                ET.SubElement(pt, "Z").text = "0"
+        if path.find("SpeedLimit") is None:
+            ET.SubElement(path, "SpeedLimit").text = "false"
+            slv = ET.SubElement(path, "SpeedLimitValue", {"Class": "CodeUnitValue"})
+            ET.SubElement(slv, "Code").text = "10.0"
+            ET.SubElement(slv, "Unit", {"Class": "SpeedUnits"}).text = "MPS"
+
+    for pn in root.findall(".//PointNode"):
+        if pn.find("SpeedLimit") is None:
+            ET.SubElement(pn, "SpeedLimit").text = "false"
+            slv = ET.SubElement(pn, "SpeedLimitValue", {"Class": "UnitValue"})
+            ET.SubElement(slv, "Value", {"Class": "Double"}).text = "10"
+            ET.SubElement(slv, "Unit", {"Class": "SpeedUnits"}).text = "MPS"
+
+    for conv in root.findall(".//Conveyor"):
+        pts = conv.find("Points")
+        if pts is not None and len(pts.findall("Point")) == 2:
+            p0, p1 = pts.findall("Point")
+            x1 = int(p1.findtext("X") or "120")
+            y1 = int(p1.findtext("Y") or "0")
+            pts.clear()
+            for px, py in ((0, 0), (0, 0), (0, 0), (x1, y1), (x1, y1), (x1, y1)):
+                pt = ET.SubElement(pts, "Point")
+                ET.SubElement(pt, "X").text = str(px)
+                ET.SubElement(pt, "Y").text = str(py)
+                ET.SubElement(pt, "Z").text = "0"
+
+    for link in root.findall(".//Dependences/Link"):
+        if link.find("Points") is None:
+            pts = ET.SubElement(link, "Points")
+            for px, py in ((0, 0), (40, 0)):
+                pt = ET.SubElement(pts, "Point")
+                ET.SubElement(pt, "X").text = str(px)
+                ET.SubElement(pt, "Y").text = str(py)
+
+    for flow in root.findall(".//Variable[@Class='Flow']"):
+        if flow.find("Points") is None:
+            pts = ET.SubElement(flow, "Points")
+            for px, py in ((0, 0), (100, 0)):
+                pt = ET.SubElement(pts, "Point")
+                ET.SubElement(pt, "X").text = str(px)
+                ET.SubElement(pt, "Y").text = str(py)
+
+    for chart_tag in ("TimePlot", "Histogram", "BarChart"):
+        for ch in root.findall(f".//{chart_tag}"):
+            if ch.find("ChartArea") is None:
+                ca = ET.SubElement(ch, "ChartArea")
+                ET.SubElement(ca, "XOffset").text = "50"
+                ET.SubElement(ca, "YOffset").text = "30"
+                ET.SubElement(ca, "Width").text = "320"
+                ET.SubElement(ca, "Height").text = "160"
+                ET.SubElement(ca, "BackgroundColor").text = "-1"
+                ET.SubElement(ca, "BorderColor").text = "-16777216"
+                ET.SubElement(ca, "GridColor").text = "-12566464"
+            if ch.find("Legend") is None:
+                lg = ET.SubElement(ch, "Legend")
+                ET.SubElement(lg, "Place").text = "SOUTH"
+                ET.SubElement(lg, "TextColor").text = "-16777216"
+                ET.SubElement(lg, "Size").text = "30"
+            if ch.find("Labels") is None:
+                lb = ET.SubElement(ch, "Labels")
+                ET.SubElement(lb, "HorLabelsPosition").text = "DEFAULT"
+                ET.SubElement(lb, "VerLabelsPosition").text = "DEFAULT"
+                ET.SubElement(lb, "TextColor").text = "-12566464"
+
 
 def deduplicate_legacy_ids(root):
     seen = set()
