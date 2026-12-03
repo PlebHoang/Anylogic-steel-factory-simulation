@@ -15530,38 +15530,6 @@
 								</Font>
 								<Alignment>LEFT</Alignment>
 							</Text>
-							<ViewArea>
-								<Id>1796005000013</Id>
-								<Name>viewPlant</Name>
-								<X>20</X>
-								<Y>120</Y>
-								<Label>
-									<X>0</X>
-									<Y>-10</Y>
-								</Label>
-								<PublicFlag>true</PublicFlag>
-								<PresentationFlag>true</PresentationFlag>
-								<ShowLabel>false</ShowLabel>
-								<Title>Plant</Title>
-								<Width>960</Width>
-								<Height>465</Height>
-							</ViewArea>
-							<ViewArea>
-								<Id>1796005000014</Id>
-								<Name>viewCharts</Name>
-								<X>1080</X>
-								<Y>40</Y>
-								<Label>
-									<X>0</X>
-									<Y>-10</Y>
-								</Label>
-								<PublicFlag>true</PublicFlag>
-								<PresentationFlag>true</PresentationFlag>
-								<ShowLabel>false</ShowLabel>
-								<Title>Charts</Title>
-								<Width>880</Width>
-								<Height>880</Height>
-							</ViewArea>
 							<Text>
 								<Id>1796005000036</Id>
 								<Name>textSlabMean</Name>
@@ -17168,127 +17136,7 @@
 						</Presentation>
 					</Level>
 				</Presentation>
-				<AnalysisData>
-					<Output>
-						<Id>1796004000012</Id>
-						<Name>outputHR</Name>
-						<X>2340</X>
-						<Y>720</Y>
-						<Label>
-							<X>15</X>
-							<Y>0</Y>
-						</Label>
-						<PublicFlag>false</PublicFlag>
-						<PresentationFlag>true</PresentationFlag>
-						<ShowLabel>true</ShowLabel>
-						<Type>double</Type>
-						<AutoUpdate>false</AutoUpdate>
-						<Value>HR.count()</Value>
-						<UpdateMode>USER_CONTROL</UpdateMode>
-					</Output>
-					<Output>
-						<Id>1796004000018</Id>
-						<Name>outputHRP</Name>
-						<X>2340</X>
-						<Y>800</Y>
-						<Label>
-							<X>15</X>
-							<Y>0</Y>
-						</Label>
-						<PublicFlag>false</PublicFlag>
-						<PresentationFlag>true</PresentationFlag>
-						<ShowLabel>true</ShowLabel>
-						<Type>double</Type>
-						<AutoUpdate>false</AutoUpdate>
-						<Value>HRP.count()</Value>
-						<UpdateMode>USER_CONTROL</UpdateMode>
-					</Output>
-					<Output>
-						<Id>1796004000024</Id>
-						<Name>outputCRFH</Name>
-						<X>2340</X>
-						<Y>880</Y>
-						<Label>
-							<X>15</X>
-							<Y>0</Y>
-						</Label>
-						<PublicFlag>false</PublicFlag>
-						<PresentationFlag>true</PresentationFlag>
-						<ShowLabel>true</ShowLabel>
-						<Type>double</Type>
-						<AutoUpdate>false</AutoUpdate>
-						<Value>CRFH.count()</Value>
-						<UpdateMode>USER_CONTROL</UpdateMode>
-					</Output>
-					<Output>
-						<Id>1796004000030</Id>
-						<Name>outputCRFP</Name>
-						<X>2340</X>
-						<Y>960</Y>
-						<Label>
-							<X>15</X>
-							<Y>0</Y>
-						</Label>
-						<PublicFlag>false</PublicFlag>
-						<PresentationFlag>true</PresentationFlag>
-						<ShowLabel>true</ShowLabel>
-						<Type>double</Type>
-						<AutoUpdate>false</AutoUpdate>
-						<Value>CRFP.count()</Value>
-						<UpdateMode>USER_CONTROL</UpdateMode>
-					</Output>
-					<Output>
-						<Id>1796004000036</Id>
-						<Name>outputGIGA</Name>
-						<X>2340</X>
-						<Y>1040</Y>
-						<Label>
-							<X>15</X>
-							<Y>0</Y>
-						</Label>
-						<PublicFlag>false</PublicFlag>
-						<PresentationFlag>true</PresentationFlag>
-						<ShowLabel>true</ShowLabel>
-						<Type>double</Type>
-						<AutoUpdate>false</AutoUpdate>
-						<Value>GIGA.count()</Value>
-						<UpdateMode>USER_CONTROL</UpdateMode>
-					</Output>
-					<Output>
-						<Id>1796005000028</Id>
-						<Name>output_slab</Name>
-						<X>760</X>
-						<Y>640</Y>
-						<Label>
-							<X>15</X>
-							<Y>0</Y>
-						</Label>
-						<PublicFlag>false</PublicFlag>
-						<PresentationFlag>true</PresentationFlag>
-						<ShowLabel>true</ShowLabel>
-						<Type>double</Type>
-						<AutoUpdate>false</AutoUpdate>
-						<Value>LadleToSlab.count()</Value>
-						<UpdateMode>USER_CONTROL</UpdateMode>
-					</Output>
-					<Output>
-						<Id>1796005000029</Id>
-						<Name>output_coil</Name>
-						<X>1100</X>
-						<Y>640</Y>
-						<Label>
-							<X>15</X>
-							<Y>0</Y>
-						</Label>
-						<PublicFlag>false</PublicFlag>
-						<PresentationFlag>true</PresentationFlag>
-						<ShowLabel>true</ShowLabel>
-						<Type>double</Type>
-						<AutoUpdate>false</AutoUpdate>
-						<Value>SlabToCoil.count()</Value>
-						<UpdateMode>USER_CONTROL</UpdateMode>
-					</Output>
-				</AnalysisData>
+				<AnalysisData />
 				<Functions>
 					<Function AccessType="default" StaticFunction="false">
 						<ReturnModificator>RETURNS_VALUE</ReturnModificator>
@@ -17355,6 +17203,162 @@
 						<Body>return ((coil) a).product.equals(p);</Body>
 					</Function>
 				</Functions>
+				<Outputs>
+					<Output>
+						<Id>1796291216270</Id>
+						<Name>outputHR</Name>
+						<X>2340</X>
+						<Y>720</Y>
+						<Label>
+							<X>15</X>
+							<Y>0</Y>
+						</Label>
+						<PublicFlag>false</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>true</ShowLabel>
+						<Type>double</Type>
+						<UnitType>NONE</UnitType>
+						<ComputationMoment>USER_CONTROL</ComputationMoment>
+						<ComputationTimeCode Class="CodeUnitValue">
+							<Code />
+							<Unit Class="TimeUnits">SECOND</Unit>
+						</ComputationTimeCode>
+						<ComputationDate>1796371200000</ComputationDate>
+						<Value>HR.count()</Value>
+					</Output>
+					<Output>
+						<Id>1796001000093</Id>
+						<Name>outputHRP</Name>
+						<X>2340</X>
+						<Y>800</Y>
+						<Label>
+							<X>15</X>
+							<Y>0</Y>
+						</Label>
+						<PublicFlag>false</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>true</ShowLabel>
+						<Type>double</Type>
+						<UnitType>NONE</UnitType>
+						<ComputationMoment>USER_CONTROL</ComputationMoment>
+						<ComputationTimeCode Class="CodeUnitValue">
+							<Code />
+							<Unit Class="TimeUnits">SECOND</Unit>
+						</ComputationTimeCode>
+						<ComputationDate>1796371200000</ComputationDate>
+						<Value>HRP.count()</Value>
+					</Output>
+					<Output>
+						<Id>1796001000094</Id>
+						<Name>outputCRFH</Name>
+						<X>2340</X>
+						<Y>880</Y>
+						<Label>
+							<X>15</X>
+							<Y>0</Y>
+						</Label>
+						<PublicFlag>false</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>true</ShowLabel>
+						<Type>double</Type>
+						<UnitType>NONE</UnitType>
+						<ComputationMoment>USER_CONTROL</ComputationMoment>
+						<ComputationTimeCode Class="CodeUnitValue">
+							<Code />
+							<Unit Class="TimeUnits">SECOND</Unit>
+						</ComputationTimeCode>
+						<ComputationDate>1796371200000</ComputationDate>
+						<Value>CRFH.count()</Value>
+					</Output>
+					<Output>
+						<Id>1796001000095</Id>
+						<Name>outputCRFP</Name>
+						<X>2340</X>
+						<Y>960</Y>
+						<Label>
+							<X>15</X>
+							<Y>0</Y>
+						</Label>
+						<PublicFlag>false</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>true</ShowLabel>
+						<Type>double</Type>
+						<UnitType>NONE</UnitType>
+						<ComputationMoment>USER_CONTROL</ComputationMoment>
+						<ComputationTimeCode Class="CodeUnitValue">
+							<Code />
+							<Unit Class="TimeUnits">SECOND</Unit>
+						</ComputationTimeCode>
+						<ComputationDate>1796371200000</ComputationDate>
+						<Value>CRFP.count()</Value>
+					</Output>
+					<Output>
+						<Id>1796001000096</Id>
+						<Name>outputGIGA</Name>
+						<X>2340</X>
+						<Y>1040</Y>
+						<Label>
+							<X>15</X>
+							<Y>0</Y>
+						</Label>
+						<PublicFlag>false</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>true</ShowLabel>
+						<Type>double</Type>
+						<UnitType>NONE</UnitType>
+						<ComputationMoment>USER_CONTROL</ComputationMoment>
+						<ComputationTimeCode Class="CodeUnitValue">
+							<Code />
+							<Unit Class="TimeUnits">SECOND</Unit>
+						</ComputationTimeCode>
+						<ComputationDate>1796371200000</ComputationDate>
+						<Value>GIGA.count()</Value>
+					</Output>
+					<Output>
+						<Id>1796001000097</Id>
+						<Name>output_slab</Name>
+						<X>760</X>
+						<Y>640</Y>
+						<Label>
+							<X>15</X>
+							<Y>0</Y>
+						</Label>
+						<PublicFlag>false</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>true</ShowLabel>
+						<Type>double</Type>
+						<UnitType>NONE</UnitType>
+						<ComputationMoment>USER_CONTROL</ComputationMoment>
+						<ComputationTimeCode Class="CodeUnitValue">
+							<Code />
+							<Unit Class="TimeUnits">SECOND</Unit>
+						</ComputationTimeCode>
+						<ComputationDate>1796371200000</ComputationDate>
+						<Value>LadleToSlab.count()</Value>
+					</Output>
+					<Output>
+						<Id>1796001000098</Id>
+						<Name>output_coil</Name>
+						<X>1100</X>
+						<Y>640</Y>
+						<Label>
+							<X>15</X>
+							<Y>0</Y>
+						</Label>
+						<PublicFlag>false</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>true</ShowLabel>
+						<Type>double</Type>
+						<UnitType>NONE</UnitType>
+						<ComputationMoment>USER_CONTROL</ComputationMoment>
+						<ComputationTimeCode Class="CodeUnitValue">
+							<Code />
+							<Unit Class="TimeUnits">SECOND</Unit>
+						</ComputationTimeCode>
+						<ComputationDate>1796371200000</ComputationDate>
+						<Value>SlabToCoil.count()</Value>
+					</Output>
+				</Outputs>
 			</ActiveObjectClass>
 			<ActiveObjectClass>
 				<Id>1795191968014</Id>
@@ -17865,7 +17869,7 @@
 				<Name>coil</Name>
 				<Generic>false</Generic>
 				<GenericParameter>
-					<Id>1796001000093</Id>
+					<Id>1796001000099</Id>
 					<Name>1795191968017</Name>
 					<GenericParameterValue Class="CodeValue">
 						<Code>T extends Agent</Code>
@@ -18300,7 +18304,7 @@
 						<Y>0</Y>
 						<Presentation>
 							<Oval>
-								<Id>1796002000009</Id>
+								<Id>1796292692228</Id>
 								<Name>oval</Name>
 								<X>0</X>
 								<Y>0</Y>
@@ -18311,26 +18315,88 @@
 								<PublicFlag>true</PublicFlag>
 								<PresentationFlag>true</PresentationFlag>
 								<ShowLabel>false</ShowLabel>
-								<DrawMode>SHAPE_DRAW_2D</DrawMode>
+								<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
 								<EmbeddedIcon>false</EmbeddedIcon>
 								<Z>0</Z>
 								<ZHeight>10</ZHeight>
 								<LineWidth>1</LineWidth>
 								<LineColor>-16777216</LineColor>
-								<FillColor>-65536</FillColor>
+								<LineMaterial>null</LineMaterial>
+								<LineStyle>SOLID</LineStyle>
 								<RadiusX>10</RadiusX>
 								<RadiusY>10</RadiusY>
+								<Rotation>0.0</Rotation>
+								<FillColor>-65536</FillColor>
+								<FillMaterial>null</FillMaterial>
 							</Oval>
 						</Presentation>
 					</Level>
 				</Presentation>
+				<EnvironmentProperties>
+					<EnableSteps>false</EnableSteps>
+					<StepDurationCode Class="CodeUnitValue">
+						<Code>1.0</Code>
+						<Unit Class="TimeUnits">SECOND</Unit>
+					</StepDurationCode>
+					<SpaceType>CONTINUOUS</SpaceType>
+					<WidthCode>500</WidthCode>
+					<HeightCode>500</HeightCode>
+					<ZHeightCode>0</ZHeightCode>
+					<ColumnsCountCode>100</ColumnsCountCode>
+					<RowsCountCode>100</RowsCountCode>
+					<NeigborhoodType>MOORE</NeigborhoodType>
+					<LayoutType>USER_DEF</LayoutType>
+					<NetworkType>USER_DEF</NetworkType>
+					<ConnectionsPerAgentCode>2</ConnectionsPerAgentCode>
+					<ConnectionsRangeCode>50</ConnectionsRangeCode>
+					<NeighborLinkFractionCode>0.95</NeighborLinkFractionCode>
+					<MCode>10</MCode>
+					<LineStyle>SOLID</LineStyle>
+					<LineWidth>1</LineWidth>
+					<LineColor>-16777216</LineColor>
+					<LineZOrder>UNDER_AGENTS</LineZOrder>
+					<LineArrow>NONE</LineArrow>
+					<LineArrowPosition>END</LineArrowPosition>
+				</EnvironmentProperties>
+				<DatasetsCreationProperties>
+					<AutoCreate>true</AutoCreate>
+					<Id>1796001000100</Id>
+					<OccurrenceAtTime>true</OccurrenceAtTime>
+					<OccurrenceDate>1795248000000</OccurrenceDate>
+					<OccurrenceTime Class="CodeUnitValue">
+						<Code>0</Code>
+						<Unit Class="TimeUnits">MILLISECOND</Unit>
+					</OccurrenceTime>
+					<RecurrenceCode Class="CodeUnitValue">
+						<Code>1</Code>
+						<Unit Class="TimeUnits">MILLISECOND</Unit>
+					</RecurrenceCode>
+				</DatasetsCreationProperties>
+				<ScaleRuler>
+					<Id>1796001000101</Id>
+					<Name>scale</Name>
+					<X>0</X>
+					<Y>-150</Y>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>false</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Length>100</Length>
+					<Rotation>0</Rotation>
+					<ScaleType>BASED_ON_LENGTH</ScaleType>
+					<ModelLength>10</ModelLength>
+					<LengthUnits>METER</LengthUnits>
+					<Scale>10</Scale>
+					<InheritedFromParentAgentType>true</InheritedFromParentAgentType>
+				</ScaleRuler>
+				<CurrentLevel>1796002000008</CurrentLevel>
 			</ActiveObjectClass>
 			<ActiveObjectClass>
 				<Id>1796006000012</Id>
 				<Name>Refurbishing</Name>
 				<Generic>false</Generic>
 				<GenericParameter>
-					<Id>1796001000094</Id>
+					<Id>1796001000102</Id>
 					<Name>1795191968017</Name>
 					<GenericParameterValue Class="CodeValue">
 						<Code>T extends Agent</Code>
@@ -18465,9 +18531,10 @@
 						<ShowLabel>true</ShowLabel>
 						<Properties Array="false">
 							<EquationStyle>classic</EquationStyle>
-							<Width>60</Width>
-							<Height>40</Height>
+							<Width>20</Width>
+							<Height>20</Height>
 							<InitialValue>InitialBadSlabs</InitialValue>
+							<Color>-4073239</Color>
 						</Properties>
 					</Variable>
 					<Variable Class="StockVariable">
@@ -18484,9 +18551,10 @@
 						<ShowLabel>true</ShowLabel>
 						<Properties Array="false">
 							<EquationStyle>classic</EquationStyle>
-							<Width>60</Width>
-							<Height>40</Height>
+							<Width>20</Width>
+							<Height>20</Height>
 							<InitialValue>0</InitialValue>
+							<Color>-4073239</Color>
 						</Properties>
 					</Variable>
 					<Variable Class="Flow">
@@ -18501,19 +18569,25 @@
 						<PublicFlag>false</PublicFlag>
 						<PresentationFlag>true</PresentationFlag>
 						<ShowLabel>true</ShowLabel>
-						<Properties SourceId="1796006000020" TargetId="1796006000021">
+						<Properties External="false" Constant="false" Array="false" SourceId="1796006000020" TargetId="1796006000021">
 							<Formula>ManualRefurbishing + AutoRefurbishing</Formula>
+							<Color>-4073239</Color>
+							<ValveIndex>1</ValveIndex>
+							<Points>
+								<Point>
+									<X>0</X>
+									<Y>0</Y>
+								</Point>
+								<Point>
+									<X>100</X>
+									<Y>0</Y>
+								</Point>
+								<Point>
+									<X>200</X>
+									<Y>0</Y>
+								</Point>
+							</Points>
 						</Properties>
-						<Points>
-							<Point>
-								<X>0</X>
-								<Y>0</Y>
-							</Point>
-							<Point>
-								<X>100</X>
-								<Y>0</Y>
-							</Point>
-						</Points>
 					</Variable>
 					<Variable Class="AuxVariable">
 						<Id>1796006000023</Id>
@@ -18527,8 +18601,10 @@
 						<PublicFlag>false</PublicFlag>
 						<PresentationFlag>true</PresentationFlag>
 						<ShowLabel>true</ShowLabel>
-						<Properties>
+						<Properties External="false" Constant="false" Array="false">
 							<Formula>InitialBadSlabs + get_Main().output_slab</Formula>
+							<Value>0</Value>
+							<Color>-4073239</Color>
 						</Properties>
 					</Variable>
 					<Variable Class="AuxVariable">
@@ -18543,8 +18619,10 @@
 						<PublicFlag>false</PublicFlag>
 						<PresentationFlag>true</PresentationFlag>
 						<ShowLabel>true</ShowLabel>
-						<Properties>
+						<Properties External="false" Constant="false" Array="false">
 							<Formula>RefurbProductivity * BadSlabs</Formula>
+							<Value>0</Value>
+							<Color>-4073239</Color>
 						</Properties>
 					</Variable>
 					<Variable Class="AuxVariable">
@@ -18559,8 +18637,10 @@
 						<PublicFlag>false</PublicFlag>
 						<PresentationFlag>true</PresentationFlag>
 						<ShowLabel>true</ShowLabel>
-						<Properties>
+						<Properties External="false" Constant="false" Array="false">
 							<Formula>RefurbLearnFactor * RefurbishedSlabs * BadSlabs / TotalBadSlabs</Formula>
+							<Value>0</Value>
+							<Color>-4073239</Color>
 						</Properties>
 					</Variable>
 				</Variables>
@@ -18579,142 +18659,281 @@
 					</Level>
 				</Presentation>
 				<Dependences>
-					<Link SourceId="1796006000014" TargetId="1796006000023" Polarity="null">
-						<Id>1796006000026</Id>
+					<Link Polarity="null" SourceId="1796006000014" TargetId="1796006000023">
 						<Height>20.0</Height>
+						<PolarityType>NONE</PolarityType>
+						<PolarityCustomChar>x</PolarityCustomChar>
 						<PolarityPosition>0.95</PolarityPosition>
-						<Points>
-							<Point>
-								<X>0</X>
-								<Y>0</Y>
-							</Point>
-							<Point>
-								<X>40</X>
-								<Y>0</Y>
-							</Point>
-						</Points>
+						<Direction>
+							<X>100</X>
+							<Y>0</Y>
+						</Direction>
+						<Id>1796292538989</Id>
+						<Name>link1</Name>
+						<X>400</X>
+						<Y>290</Y>
+						<Label>
+							<X>40</X>
+							<Y>-50</Y>
+						</Label>
+						<PublicFlag>false</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>false</ShowLabel>
+						<Color>-11832691</Color>
+						<LineWidth>1</LineWidth>
+						<Delay>false</Delay>
 					</Link>
-					<Link SourceId="1796006000016" TargetId="1796006000024" Polarity="null">
-						<Id>1796006000027</Id>
+					<Link Polarity="null" SourceId="1796006000016" TargetId="1796006000024">
 						<Height>20.0</Height>
+						<PolarityType>NONE</PolarityType>
+						<PolarityCustomChar>x</PolarityCustomChar>
 						<PolarityPosition>0.95</PolarityPosition>
-						<Points>
-							<Point>
-								<X>0</X>
-								<Y>0</Y>
-							</Point>
-							<Point>
-								<X>40</X>
-								<Y>0</Y>
-							</Point>
-						</Points>
+						<Direction>
+							<X>100</X>
+							<Y>0</Y>
+						</Direction>
+						<Id>1796001000103</Id>
+						<Name>link2</Name>
+						<X>400</X>
+						<Y>290</Y>
+						<Label>
+							<X>40</X>
+							<Y>-50</Y>
+						</Label>
+						<PublicFlag>false</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>false</ShowLabel>
+						<Color>-11832691</Color>
+						<LineWidth>1</LineWidth>
+						<Delay>false</Delay>
 					</Link>
-					<Link SourceId="1796006000020" TargetId="1796006000024" Polarity="null">
-						<Id>1796006000028</Id>
+					<Link Polarity="null" SourceId="1796006000020" TargetId="1796006000024">
 						<Height>20.0</Height>
+						<PolarityType>NONE</PolarityType>
+						<PolarityCustomChar>x</PolarityCustomChar>
 						<PolarityPosition>0.95</PolarityPosition>
-						<Points>
-							<Point>
-								<X>0</X>
-								<Y>0</Y>
-							</Point>
-							<Point>
-								<X>40</X>
-								<Y>0</Y>
-							</Point>
-						</Points>
+						<Direction>
+							<X>100</X>
+							<Y>0</Y>
+						</Direction>
+						<Id>1796001000104</Id>
+						<Name>link3</Name>
+						<X>400</X>
+						<Y>290</Y>
+						<Label>
+							<X>40</X>
+							<Y>-50</Y>
+						</Label>
+						<PublicFlag>false</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>false</ShowLabel>
+						<Color>-11832691</Color>
+						<LineWidth>1</LineWidth>
+						<Delay>false</Delay>
 					</Link>
-					<Link SourceId="1796006000018" TargetId="1796006000025" Polarity="null">
-						<Id>1796006000029</Id>
+					<Link Polarity="null" SourceId="1796006000018" TargetId="1796006000025">
 						<Height>20.0</Height>
+						<PolarityType>NONE</PolarityType>
+						<PolarityCustomChar>x</PolarityCustomChar>
 						<PolarityPosition>0.95</PolarityPosition>
-						<Points>
-							<Point>
-								<X>0</X>
-								<Y>0</Y>
-							</Point>
-							<Point>
-								<X>40</X>
-								<Y>0</Y>
-							</Point>
-						</Points>
+						<Direction>
+							<X>100</X>
+							<Y>0</Y>
+						</Direction>
+						<Id>1796001000105</Id>
+						<Name>link4</Name>
+						<X>400</X>
+						<Y>290</Y>
+						<Label>
+							<X>40</X>
+							<Y>-50</Y>
+						</Label>
+						<PublicFlag>false</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>false</ShowLabel>
+						<Color>-11832691</Color>
+						<LineWidth>1</LineWidth>
+						<Delay>false</Delay>
 					</Link>
-					<Link SourceId="1796006000021" TargetId="1796006000025" Polarity="null">
-						<Id>1796006000030</Id>
+					<Link Polarity="null" SourceId="1796006000021" TargetId="1796006000025">
 						<Height>20.0</Height>
+						<PolarityType>NONE</PolarityType>
+						<PolarityCustomChar>x</PolarityCustomChar>
 						<PolarityPosition>0.95</PolarityPosition>
-						<Points>
-							<Point>
-								<X>0</X>
-								<Y>0</Y>
-							</Point>
-							<Point>
-								<X>40</X>
-								<Y>0</Y>
-							</Point>
-						</Points>
+						<Direction>
+							<X>100</X>
+							<Y>0</Y>
+						</Direction>
+						<Id>1796001000106</Id>
+						<Name>link5</Name>
+						<X>400</X>
+						<Y>290</Y>
+						<Label>
+							<X>40</X>
+							<Y>-50</Y>
+						</Label>
+						<PublicFlag>false</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>false</ShowLabel>
+						<Color>-11832691</Color>
+						<LineWidth>1</LineWidth>
+						<Delay>false</Delay>
 					</Link>
-					<Link SourceId="1796006000020" TargetId="1796006000025" Polarity="null">
-						<Id>1796006000031</Id>
+					<Link Polarity="null" SourceId="1796006000020" TargetId="1796006000025">
 						<Height>20.0</Height>
+						<PolarityType>NONE</PolarityType>
+						<PolarityCustomChar>x</PolarityCustomChar>
 						<PolarityPosition>0.95</PolarityPosition>
-						<Points>
-							<Point>
-								<X>0</X>
-								<Y>0</Y>
-							</Point>
-							<Point>
-								<X>40</X>
-								<Y>0</Y>
-							</Point>
-						</Points>
+						<Direction>
+							<X>100</X>
+							<Y>0</Y>
+						</Direction>
+						<Id>1796001000107</Id>
+						<Name>link6</Name>
+						<X>400</X>
+						<Y>290</Y>
+						<Label>
+							<X>40</X>
+							<Y>-50</Y>
+						</Label>
+						<PublicFlag>false</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>false</ShowLabel>
+						<Color>-11832691</Color>
+						<LineWidth>1</LineWidth>
+						<Delay>false</Delay>
 					</Link>
-					<Link SourceId="1796006000023" TargetId="1796006000025" Polarity="null">
-						<Id>1796006000032</Id>
+					<Link Polarity="null" SourceId="1796006000023" TargetId="1796006000025">
 						<Height>20.0</Height>
+						<PolarityType>NONE</PolarityType>
+						<PolarityCustomChar>x</PolarityCustomChar>
 						<PolarityPosition>0.95</PolarityPosition>
-						<Points>
-							<Point>
-								<X>0</X>
-								<Y>0</Y>
-							</Point>
-							<Point>
-								<X>40</X>
-								<Y>0</Y>
-							</Point>
-						</Points>
+						<Direction>
+							<X>100</X>
+							<Y>0</Y>
+						</Direction>
+						<Id>1796001000108</Id>
+						<Name>link7</Name>
+						<X>400</X>
+						<Y>290</Y>
+						<Label>
+							<X>40</X>
+							<Y>-50</Y>
+						</Label>
+						<PublicFlag>false</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>false</ShowLabel>
+						<Color>-11832691</Color>
+						<LineWidth>1</LineWidth>
+						<Delay>false</Delay>
 					</Link>
-					<Link SourceId="1796006000024" TargetId="1796006000022" Polarity="null">
-						<Id>1796006000033</Id>
+					<Link Polarity="null" SourceId="1796006000024" TargetId="1796006000022">
 						<Height>20.0</Height>
+						<PolarityType>NONE</PolarityType>
+						<PolarityCustomChar>x</PolarityCustomChar>
 						<PolarityPosition>0.95</PolarityPosition>
-						<Points>
-							<Point>
-								<X>0</X>
-								<Y>0</Y>
-							</Point>
-							<Point>
-								<X>40</X>
-								<Y>0</Y>
-							</Point>
-						</Points>
+						<Direction>
+							<X>100</X>
+							<Y>0</Y>
+						</Direction>
+						<Id>1796001000109</Id>
+						<Name>link8</Name>
+						<X>400</X>
+						<Y>290</Y>
+						<Label>
+							<X>40</X>
+							<Y>-50</Y>
+						</Label>
+						<PublicFlag>false</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>false</ShowLabel>
+						<Color>-11832691</Color>
+						<LineWidth>1</LineWidth>
+						<Delay>false</Delay>
 					</Link>
-					<Link SourceId="1796006000025" TargetId="1796006000022" Polarity="null">
-						<Id>1796006000034</Id>
+					<Link Polarity="null" SourceId="1796006000025" TargetId="1796006000022">
 						<Height>20.0</Height>
+						<PolarityType>NONE</PolarityType>
+						<PolarityCustomChar>x</PolarityCustomChar>
 						<PolarityPosition>0.95</PolarityPosition>
-						<Points>
-							<Point>
-								<X>0</X>
-								<Y>0</Y>
-							</Point>
-							<Point>
-								<X>40</X>
-								<Y>0</Y>
-							</Point>
-						</Points>
+						<Direction>
+							<X>100</X>
+							<Y>0</Y>
+						</Direction>
+						<Id>1796001000110</Id>
+						<Name>link9</Name>
+						<X>400</X>
+						<Y>290</Y>
+						<Label>
+							<X>40</X>
+							<Y>-50</Y>
+						</Label>
+						<PublicFlag>false</PublicFlag>
+						<PresentationFlag>true</PresentationFlag>
+						<ShowLabel>false</ShowLabel>
+						<Color>-11832691</Color>
+						<LineWidth>1</LineWidth>
+						<Delay>false</Delay>
 					</Link>
 				</Dependences>
+				<EnvironmentProperties>
+					<EnableSteps>false</EnableSteps>
+					<StepDurationCode Class="CodeUnitValue">
+						<Code>1.0</Code>
+						<Unit Class="TimeUnits">SECOND</Unit>
+					</StepDurationCode>
+					<SpaceType>CONTINUOUS</SpaceType>
+					<WidthCode>500</WidthCode>
+					<HeightCode>500</HeightCode>
+					<ZHeightCode>0</ZHeightCode>
+					<ColumnsCountCode>100</ColumnsCountCode>
+					<RowsCountCode>100</RowsCountCode>
+					<NeigborhoodType>MOORE</NeigborhoodType>
+					<LayoutType>USER_DEF</LayoutType>
+					<NetworkType>USER_DEF</NetworkType>
+					<ConnectionsPerAgentCode>2</ConnectionsPerAgentCode>
+					<ConnectionsRangeCode>50</ConnectionsRangeCode>
+					<NeighborLinkFractionCode>0.95</NeighborLinkFractionCode>
+					<MCode>10</MCode>
+					<LineStyle>SOLID</LineStyle>
+					<LineWidth>1</LineWidth>
+					<LineColor>-16777216</LineColor>
+					<LineZOrder>UNDER_AGENTS</LineZOrder>
+					<LineArrow>NONE</LineArrow>
+					<LineArrowPosition>END</LineArrowPosition>
+				</EnvironmentProperties>
+				<DatasetsCreationProperties>
+					<AutoCreate>true</AutoCreate>
+					<Id>1796001000111</Id>
+					<OccurrenceAtTime>true</OccurrenceAtTime>
+					<OccurrenceDate>1795248000000</OccurrenceDate>
+					<OccurrenceTime Class="CodeUnitValue">
+						<Code>0</Code>
+						<Unit Class="TimeUnits">MILLISECOND</Unit>
+					</OccurrenceTime>
+					<RecurrenceCode Class="CodeUnitValue">
+						<Code>1</Code>
+						<Unit Class="TimeUnits">MILLISECOND</Unit>
+					</RecurrenceCode>
+				</DatasetsCreationProperties>
+				<ScaleRuler>
+					<Id>1796001000112</Id>
+					<Name>scale</Name>
+					<X>0</X>
+					<Y>-150</Y>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>false</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Length>100</Length>
+					<Rotation>0</Rotation>
+					<ScaleType>BASED_ON_LENGTH</ScaleType>
+					<ModelLength>10</ModelLength>
+					<LengthUnits>METER</LengthUnits>
+					<Scale>10</Scale>
+					<InheritedFromParentAgentType>true</InheritedFromParentAgentType>
+				</ScaleRuler>
+				<CurrentLevel>1796006000013</CurrentLevel>
 			</ActiveObjectClass>
 		</ActiveObjectClasses>
 		<DifferentialEquationsMethod>EULER</DifferentialEquationsMethod>
@@ -18883,7 +19102,7 @@
 				</Requirement>
 			</OptimizationExperiment>
 			<SimulationExperiment ActiveObjectClassId="1795189862127">
-				<Id>1796001000095</Id>
+				<Id>1796001000113</Id>
 				<Name>SimRefurbishing</Name>
 				<CommandLineArguments />
 				<MaximumMemory>512</MaximumMemory>
@@ -18895,7 +19114,7 @@
 				<LoadRootFromSnapshot>false</LoadRootFromSnapshot>
 				<Presentation>
 					<Text>
-						<Id>1796001000096</Id>
+						<Id>1796001000114</Id>
 						<Name>text</Name>
 						<X>50</X>
 						<Y>30</Y>

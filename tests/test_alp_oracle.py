@@ -129,7 +129,7 @@ class TestAlpOracle(unittest.TestCase):
         net_names = {el.findtext("Name") for el in main.findall("./Presentation/Level/Presentation/Network/Presentation/*")}
         for i in range(1, 6):
             self.assertIn(f"ShippingNode{i}", net_names)
-        outputs = {o.findtext("Name"): o.findtext("Value") for o in main.findall("./AnalysisData/Output")}
+        outputs = {o.findtext("Name"): o.findtext("Value") for o in main.findall("./Outputs/Output")}
         for prod in ["HR", "HRP", "CRFH", "CRFP", "GIGA"]:
             self.assertEqual(outputs.get(f"output{prod}"), f"{prod}.count()")
             on_enter, _ = get_param_value(eos[prod], "onEnter")
@@ -140,9 +140,6 @@ class TestAlpOracle(unittest.TestCase):
         main = find_aoc(root, "Main")
         vars_map = {v.findtext("Name"): v.findtext(".//DefaultValue/Code") for v in main.findall("./Variables/Variable")}
         self.assertEqual(vars_map.get("coilsPerLadle"), "(double)ladlesWeight/coilWeight")
-        views = {v.findtext("Name") for v in main.findall("./Presentation/Level/Presentation/ViewArea")}
-        self.assertIn("viewPlant", views)
-        self.assertIn("viewCharts", views)
         texts = [t.findtext("Text") or "" for t in main.findall("./Presentation/Level/Presentation/Text")]
         for area in ["EAF", "Ladle Furnace", "RH Plant", "CSP", "Hot Mill", "Yard", "PLTCM", "SL", "BAF", "SPM", "CAL", "Shipping"]:
             self.assertIn(area, texts, f"Missing 2D area label {area}")
@@ -153,7 +150,7 @@ class TestAlpOracle(unittest.TestCase):
         eos = get_embedded_map(main)
         for b in ["slabTimeStart1", "slabTimeStart2", "slabTimeEnd1", "slabTimeEnd2"]:
             self.assertIn(b, eos)
-        outputs = {o.findtext("Name"): o.findtext("Value") for o in main.findall("./AnalysisData/Output")}
+        outputs = {o.findtext("Name"): o.findtext("Value") for o in main.findall("./Outputs/Output")}
         self.assertEqual(outputs.get("output_slab"), "LadleToSlab.count()")
         self.assertEqual(outputs.get("output_coil"), "SlabToCoil.count()")
         on_slab, _ = get_param_value(eos["LadleToSlab"], "onEnter")

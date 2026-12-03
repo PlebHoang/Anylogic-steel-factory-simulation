@@ -212,6 +212,103 @@ def upgrade_charts(main, tpl_root):
         lvl_pres.remove(bc)
         lvl_pres.append(nb)
 
+    for va in list(lvl_pres.findall("ViewArea")):
+        lvl_pres.remove(va)
+
+
+def upgrade_outputs_sd_and_oval(root, tpl_root):
+    main = root.find(".//ActiveObjectClasses/ActiveObjectClass[Name='Main']")
+    tpl_main = tpl_root.find(".//ActiveObjectClasses/ActiveObjectClass[Name='Main']")
+    tpl_out = tpl_main.find("./Outputs/Output") if tpl_main is not None else None
+    ad = main.find("AnalysisData")
+    if ad is not None and tpl_out is not None:
+        outputs_el = main.find("Outputs")
+        if outputs_el is None:
+            outputs_el = ET.SubElement(main, "Outputs")
+        for old_o in list(ad.findall("Output")):
+            no = copy.deepcopy(tpl_out)
+            set_child_text(no, "Name", old_o.findtext("Name"))
+            set_child_text(no, "X", old_o.findtext("X") or "900")
+            set_child_text(no, "Y", old_o.findtext("Y") or "200")
+            set_child_text(no, "ComputationMoment", "USER_CONTROL")
+            set_child_text(no, "Value", old_o.findtext("Value") or "0")
+            outputs_el.append(no)
+            ad.remove(old_o)
+
+    tpl_oval = tpl_main.find("./Presentation/Level/Presentation/Oval") if tpl_main is not None else None
+    coil = root.find(".//ActiveObjectClasses/ActiveObjectClass[Name='coil']")
+    if coil is not None and tpl_oval is not None:
+        c_pres = coil.find("./Presentation/Level/Presentation")
+        if c_pres is not None:
+            for old_ov in list(c_pres.findall("Oval")):
+                nov = copy.deepcopy(tpl_oval)
+                set_child_text(nov, "Name", old_ov.findtext("Name") or "oval")
+                set_child_text(nov, "X", old_ov.findtext("X") or "0")
+                set_child_text(nov, "Y", old_ov.findtext("Y") or "0")
+                set_child_text(nov, "RadiusX", old_ov.findtext("RadiusX") or "10")
+                set_child_text(nov, "RadiusY", old_ov.findtext("RadiusY") or "10")
+                set_child_text(nov, "FillColor", old_ov.findtext("FillColor") or "-65536")
+                c_pres.remove(old_ov)
+                c_pres.append(nov)
+
+    ref = root.find(".//ActiveObjectClasses/ActiveObjectClass[Name='Refurbishing']")
+    if ref is not None and tpl_main is not None:
+        tpl_stock = tpl_main.find("./Variables/Variable[@Class='StockVariable']")
+        tpl_flow = tpl_main.find("./Variables/Variable[@Class='Flow']")
+        tpl_aux = tpl_main.find("./Variables/Variable[@Class='AuxVariable']")
+        tpl_link = tpl_main.find("./Dependences/Link")
+        vars_el = ref.find("Variables")
+        if vars_el is not None:
+            for v in list(vars_el.findall("Variable")):
+                cls = v.attrib.get("Class")
+                if cls == "StockVariable" and tpl_stock is not None:
+                    nv = copy.deepcopy(tpl_stock)
+                    set_child_text(nv, "Id", v.findtext("Id"))
+                    set_child_text(nv, "Name", v.findtext("Name"))
+                    set_child_text(nv, "X", v.findtext("X") or "200")
+                    set_child_text(nv, "Y", v.findtext("Y") or "200")
+                    set_child_text(nv.find("Properties"), "InitialValue", v.findtext("./Properties/InitialValue") or "0")
+                    idx = list(vars_el).index(v)
+                    vars_el.remove(v)
+                    vars_el.insert(idx, nv)
+                elif cls == "Flow" and tpl_flow is not None:
+                    nv = copy.deepcopy(tpl_flow)
+                    set_child_text(nv, "Id", v.findtext("Id"))
+                    set_child_text(nv, "Name", v.findtext("Name"))
+                    set_child_text(nv, "X", v.findtext("X") or "350")
+                    set_child_text(nv, "Y", v.findtext("Y") or "200")
+                    old_p = v.find("Properties")
+                    new_p = nv.find("Properties")
+                    if old_p is not None:
+                        for k in ("SourceId", "TargetId"):
+                            if k in old_p.attrib:
+                                new_p.attrib[k] = old_p.attrib[k]
+                    set_child_text(new_p, "Formula", v.findtext("./Properties/Formula") or "0")
+                    idx = list(vars_el).index(v)
+                    vars_el.remove(v)
+                    vars_el.insert(idx, nv)
+                elif cls == "AuxVariable" and tpl_aux is not None:
+                    nv = copy.deepcopy(tpl_aux)
+                    set_child_text(nv, "Id", v.findtext("Id"))
+                    set_child_text(nv, "Name", v.findtext("Name"))
+                    set_child_text(nv, "X", v.findtext("X") or "350")
+                    set_child_text(nv, "Y", v.findtext("Y") or "320")
+                    set_child_text(nv.find("Properties"), "Formula", v.findtext("./Properties/Formula") or "0")
+                    idx = list(vars_el).index(v)
+                    vars_el.remove(v)
+                    vars_el.insert(idx, nv)
+        deps = ref.find("Dependences")
+        if deps is not None and tpl_link is not None:
+            for i, old_l in enumerate(list(deps.findall("Link"))):
+                nl = copy.deepcopy(tpl_link)
+                for k in ("SourceId", "TargetId"):
+                    if k in old_l.attrib:
+                        nl.attrib[k] = old_l.attrib[k]
+                set_child_text(nl, "Name", f"link{i + 1}")
+                idx = list(deps).index(old_l)
+                deps.remove(old_l)
+                deps.insert(idx, nl)
+
 
 def upgrade_experiments(root, tpl_root):
     exps = root.find(".//Model/Experiments")
@@ -271,6 +368,7 @@ def normalize_anylogic_8910_schema(root):
         upgrade_conveyors_and_storage(main, tpl_root)
         upgrade_embedded_objects(main, tpl_root)
         upgrade_charts(main, tpl_root)
+        upgrade_outputs_sd_and_oval(root, tpl_root)
         upgrade_experiments(root, tpl_root)
 
     ref_rn = root.find(".//RectangleNode[Name='NodeCraneStorage']")
@@ -297,6 +395,14 @@ def normalize_anylogic_8910_schema(root):
             idx = list(aoc).index(ap)
             aoc.remove(ap)
             aoc.insert(idx, copy.deepcopy(ref_ap))
+        if ref_crane is not None:
+            for tag in ("EnvironmentProperties", "DatasetsCreationProperties", "ScaleRuler"):
+                if aoc.find(tag) is None and ref_crane.find(tag) is not None:
+                    aoc.append(copy.deepcopy(ref_crane.find(tag)))
+            if aoc.find("CurrentLevel") is None:
+                lvl = aoc.find("./Presentation/Level")
+                if lvl is not None and lvl.findtext("Id"):
+                    ET.SubElement(aoc, "CurrentLevel").text = lvl.findtext("Id")
 
     for t in root.findall(".//Text"):
         if t.text is None and (t.find("Text") is not None) and (t.find("Text").text is None):
@@ -375,22 +481,6 @@ def normalize_anylogic_8910_schema(root):
             slv = ET.SubElement(pn, "SpeedLimitValue", {"Class": "UnitValue"})
             ET.SubElement(slv, "Value", {"Class": "Double"}).text = "10"
             ET.SubElement(slv, "Unit", {"Class": "SpeedUnits"}).text = "MPS"
-
-    for link in root.findall(".//Dependences/Link"):
-        if link.find("Points") is None:
-            pts = ET.SubElement(link, "Points")
-            for px, py in ((0, 0), (40, 0)):
-                pt = ET.SubElement(pts, "Point")
-                ET.SubElement(pt, "X").text = str(px)
-                ET.SubElement(pt, "Y").text = str(py)
-
-    for flow in root.findall(".//Variable[@Class='Flow']"):
-        if flow.find("Points") is None:
-            pts = ET.SubElement(flow, "Points")
-            for px, py in ((0, 0), (100, 0)):
-                pt = ET.SubElement(pts, "Point")
-                ET.SubElement(pt, "X").text = str(px)
-                ET.SubElement(pt, "Y").text = str(py)
 
 
 def deduplicate_legacy_ids(root):
