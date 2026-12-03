@@ -77,9 +77,10 @@ class TestAlpOracle(unittest.TestCase):
         ]
         for b in required_blocks:
             self.assertIn(b, eos, f"Missing Phase 2 block {b}")
-        pres_names = {el.findtext("Name") for el in main.findall("./Presentation/Level/Presentation/*")}
+        pres_names = {el.findtext("Name") for el in main.findall("./Presentation/Level/Presentation//*") if el.findtext("Name")}
         for m in ["PCSPCaster1", "PCSPCaster2", "PMillConveyor1", "PMillConveyor2", "ConveyorEnd1", "ConveyorEnd2"]:
             self.assertIn(m, pres_names, f"Missing Phase 2 markup {m}")
+        self.assertIsNotNone(main.find("./Presentation/Level/Presentation/ConveyorNetwork"))
         coil = find_aoc(root, "coil")
         ovals = [o for o in coil.findall("./Presentation/Level/Presentation/Oval") if o.findtext("Name") == "oval"]
         self.assertEqual(len(ovals), 1, "coil agent must have oval")
@@ -103,7 +104,7 @@ class TestAlpOracle(unittest.TestCase):
         net_names = {el.findtext("Name") for el in main.findall("./Presentation/Level/Presentation/Network/Presentation/*")}
         for n in ["NodeReceiving", "NodeInputPLTCM", "NodeBAFCoils", "NodeInputSPM", "NodeInputCAL"]:
             self.assertIn(n, net_names, f"Missing Phase 3 node {n}")
-        storages = [s for s in main.findall("./Presentation/Level/Presentation/Storage") if s.findtext("Name") == "storageCoils"]
+        storages = [s for s in main.findall("./Presentation/Level/Presentation/RackStorage") if s.findtext("Name") == "storageCoils"]
         self.assertEqual(len(storages), 1)
         self.assertEqual(storages[0].findtext("NumberOfBays"), "150")
         b_size, _ = get_param_value(eos["batch"], "batchSize")
@@ -216,8 +217,8 @@ class TestAlpOracle(unittest.TestCase):
         opt = root.find(".//Experiments/OptimizationExperiment[Name='OptTotalProduction']")
         self.assertIsNotNone(opt, "Missing OptTotalProduction experiment")
         self.assertEqual(opt.findtext(".//ObjectiveFunctionCode"), "root.totalProduction()")
-        self.assertEqual(opt.findtext(".//Maximize"), "true")
-        self.assertEqual(opt.findtext(".//MaximumIterations"), "100")
+        self.assertEqual(opt.findtext(".//Objective"), "MAXIMIZE")
+        self.assertEqual(opt.findtext(".//IterationCount"), "100")
         self.assertEqual(opt.findtext(".//FinalTime"), "100000.0")
         req_expr = opt.findtext(".//Requirement/Expression")
         req_bound = opt.findtext(".//Requirement/Bound")
@@ -284,6 +285,20 @@ class TestAlpOracle(unittest.TestCase):
             self.assertIn(heading, text, f"DECISION_LOG.md missing section {heading}")
         for field in ["What Changed", "Why This Step", "Why Not Alternatives", "Verification Proof"]:
             self.assertGreaterEqual(text.count(field), 9, f"DECISION_LOG.md must include '{field}' for each section")
+
+    def test_13_native_anylogic_8910_invariants(self):
+        root = load_alp()
+        libs = {r.findtext("LibraryName") for r in root.findall(".//Model/RequiredLibraryReference")}
+        self.assertIn("com.anylogic.libraries.modules.rack_system_module", libs)
+        missing_aoc = [eo for eo in root.findall(".//EmbeddedObject") if eo.find("ActiveObjectClass") is None]
+        self.assertEqual(len(missing_aoc), 0, "Every EmbeddedObject must have ActiveObjectClass")
+        for tp in root.findall(".//TimePlot"):
+            self.assertIsNotNone(tp.find("TimeWindowExpression"))
+            self.assertIsNotNone(tp.find("ChartArea"))
+        for path in root.findall(".//Path"):
+            pts = path.findall("./Points/Point")
+            self.assertGreaterEqual(len(pts), 6)
+            self.assertEqual(len(pts) % 3, 0)
 
 
 if __name__ == "__main__":

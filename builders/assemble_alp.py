@@ -10,6 +10,8 @@ ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 
+TEMPLATE_ALP = os.path.join(ROOT_DIR, "PMS_Steel_Mfg_Group8", "Model", "Model.alp")
+
 
 def copy_base_folder(contract):
     src_dir = os.path.join(ROOT_DIR, contract["source_dir"])
@@ -28,7 +30,249 @@ def copy_base_folder(contract):
             shutil.copy2(s, d)
 
 
+def set_child_text(parent, tag, text):
+    el = parent.find(tag)
+    if el is None:
+        el = ET.SubElement(parent, tag)
+    el.text = str(text)
+    return el
+
+
+def upgrade_conveyors_and_storage(main, tpl_root):
+    lvl_pres = main.find("./Presentation/Level/Presentation")
+    if lvl_pres is None:
+        return
+    tpl_cn = tpl_root.find(".//ConveyorNetwork")
+    tpl_conv = tpl_cn.find("./Presentation/Conveyor") if tpl_cn is not None else None
+    tpl_pos = tpl_conv.find("./Presentation/PositionOnConveyor") if tpl_conv is not None else None
+    tpl_rack = tpl_root.find(".//RackStorage")
+
+    old_convs = list(lvl_pres.findall("Conveyor"))
+    old_pos = list(lvl_pres.findall("PositionOnConveyor"))
+    pos_by_conv = {}
+    for p in old_pos:
+        cname = p.findtext("ConveyorName") or ""
+        pos_by_conv.setdefault(cname, []).append(p)
+        lvl_pres.remove(p)
+
+    if old_convs and tpl_cn is not None and tpl_conv is not None:
+        cn = copy.deepcopy(tpl_cn)
+        cn_pres = cn.find("Presentation")
+        cn_pres.clear()
+        for oc in old_convs:
+            nc = copy.deepcopy(tpl_conv)
+            set_child_text(nc, "Name", oc.findtext("Name"))
+            set_child_text(nc, "X", oc.findtext("X") or "250")
+            set_child_text(nc, "Y", oc.findtext("Y") or "200")
+            nc_pres = nc.find("Presentation")
+            if nc_pres is not None:
+                nc_pres.clear()
+                for op in pos_by_conv.get(oc.findtext("Name"), []):
+                    if tpl_pos is not None:
+                        np = copy.deepcopy(tpl_pos)
+                        set_child_text(np, "Name", op.findtext("Name"))
+                        set_child_text(np, "X", op.findtext("X") or "350")
+                        set_child_text(np, "Y", op.findtext("Y") or "200")
+                        nc_pres.append(np)
+            cn_pres.append(nc)
+            lvl_pres.remove(oc)
+        lvl_pres.append(cn)
+
+    for st in list(lvl_pres.findall("Storage")):
+        if tpl_rack is not None:
+            nr = copy.deepcopy(tpl_rack)
+            set_child_text(nr, "Name", st.findtext("Name") or "storageCoils")
+            set_child_text(nr, "X", st.findtext("X") or "700")
+            set_child_text(nr, "Y", st.findtext("Y") or "250")
+            set_child_text(nr, "NumberOfUnits", "1")
+            set_child_text(nr, "NumberOfBays", st.findtext("NumberOfBays") or "150")
+            set_child_text(nr, "NumberOfCells", "1")
+            set_child_text(nr, "NumberOfShelves", "1")
+            lvl_pres.remove(st)
+            lvl_pres.append(nr)
+
+
+def upgrade_embedded_objects(main, tpl_root):
+    tpl_by_cls = {}
+    for eo in tpl_root.findall(".//ActiveObjectClass[Name='Main']/EmbeddedObjects/EmbeddedObject"):
+        cls = eo.findtext("./ActiveObjectClass/ClassName")
+        if cls:
+            tpl_by_cls[cls] = eo
+
+    eos = main.find("EmbeddedObjects")
+    if eos is None:
+        return
+    for eo in list(eos.findall("EmbeddedObject")):
+        cls = eo.findtext("./ActiveObjectClass/ClassName")
+        if eo.find("GenericParameterSubstitute") is not None or cls not in tpl_by_cls:
+            continue
+        cloned = copy.deepcopy(tpl_by_cls[cls])
+        set_child_text(cloned, "Name", eo.findtext("Name"))
+        set_child_text(cloned, "X", eo.findtext("X") or "100")
+        set_child_text(cloned, "Y", eo.findtext("Y") or "100")
+        c_params = cloned.find("Parameters")
+        c_map = {p.findtext("Name"): p for p in c_params.findall("Parameter")} if c_params is not None else {}
+        for p in eo.findall("./Parameters/Parameter"):
+            pname = p.findtext("Name")
+            val = p.find("Value")
+            if val is None or pname not in c_map:
+                continue
+            target_p = c_map[pname]
+            for old_v in list(target_p.findall("Value")):
+                target_p.remove(old_v)
+            target_p.append(copy.deepcopy(val))
+        idx = list(eos).index(eo)
+        eos.remove(eo)
+        eos.insert(idx, cloned)
+
+
+def upgrade_charts(main, tpl_root):
+    lvl_pres = main.find("./Presentation/Level/Presentation")
+    if lvl_pres is None:
+        return
+    tpl_tp = tpl_root.find(".//TimePlot")
+    tpl_hg = tpl_root.find(".//Histogram")
+    tpl_bc = tpl_root.find(".//BarChart")
+
+    for tp in list(lvl_pres.findall("TimePlot")):
+        if tpl_tp is None:
+            continue
+        nt = copy.deepcopy(tpl_tp)
+        set_child_text(nt, "Name", tp.findtext("Name"))
+        set_child_text(nt, "X", tp.findtext("X") or "1100")
+        set_child_text(nt, "Y", tp.findtext("Y") or "100")
+        set_child_text(nt, "Width", tp.findtext("Width") or "400")
+        set_child_text(nt, "Height", tp.findtext("Height") or "250")
+        set_child_text(nt, "TimeWindowExpression", tp.findtext("TimeWindow") or "100000")
+        set_child_text(nt, "SamplesToKeep", tp.findtext("SamplesToKeep") or "500")
+        rc = nt.find("./RecurrenceProperties/RecurrenceCode")
+        old_rc = tp.find("./RecurrenceProperties/RecurrenceCode")
+        if rc is not None and old_rc is not None:
+            set_child_text(rc, "Code", old_rc.findtext("Code") or "1")
+            u = rc.find("Unit")
+            if u is not None:
+                u.text = "MILLISECOND"
+        ot = nt.find("./RecurrenceProperties/OccurrenceTime/Unit")
+        if ot is not None:
+            ot.text = "MILLISECOND"
+        tpl_de = copy.deepcopy(nt.find("DatasetExpression"))
+        for old_de in list(nt.findall("DatasetExpression")):
+            nt.remove(old_de)
+        insert_pos = list(nt).index(nt.find("SamplesToKeep"))
+        for de in tp.findall("DatasetExpression"):
+            nde = copy.deepcopy(tpl_de)
+            set_child_text(nde, "Title", de.findtext("Title") or "Series")
+            set_child_text(nde, "Expression", "my_dataset")
+            set_child_text(nde, "Expression2", de.findtext("Expression") or "0")
+            set_child_text(nde, "Expression2Flag", "true")
+            nt.insert(insert_pos, nde)
+            insert_pos += 1
+        lvl_pres.remove(tp)
+        lvl_pres.append(nt)
+
+    for hg in list(lvl_pres.findall("Histogram")):
+        if tpl_hg is None:
+            continue
+        nh = copy.deepcopy(tpl_hg)
+        set_child_text(nh, "Name", hg.findtext("Name"))
+        set_child_text(nh, "X", hg.findtext("X") or "1100")
+        set_child_text(nh, "Y", hg.findtext("Y") or "400")
+        set_child_text(nh, "Width", hg.findtext("Width") or "400")
+        set_child_text(nh, "Height", hg.findtext("Height") or "250")
+        tpl_hd = copy.deepcopy(nh.find("HistogramDataExpression"))
+        for old_hd in list(nh.findall("HistogramDataExpression")):
+            nh.remove(old_hd)
+        for hd in hg.findall("HistogramDataExpression"):
+            nhd = copy.deepcopy(tpl_hd)
+            set_child_text(nhd, "Title", hd.findtext("Title") or "Data")
+            set_child_text(nhd, "Expression", hd.findtext("Expression") or "data")
+            nh.append(nhd)
+        lvl_pres.remove(hg)
+        lvl_pres.append(nh)
+
+    for bc in list(lvl_pres.findall("BarChart")):
+        if tpl_bc is None:
+            continue
+        nb = copy.deepcopy(tpl_bc)
+        set_child_text(nb, "Name", bc.findtext("Name"))
+        set_child_text(nb, "X", bc.findtext("X") or "1100")
+        set_child_text(nb, "Y", bc.findtext("Y") or "700")
+        set_child_text(nb, "Width", bc.findtext("Width") or "400")
+        set_child_text(nb, "Height", bc.findtext("Height") or "250")
+        tpl_di = copy.deepcopy(nb.find("DataItem"))
+        for old_di in list(nb.findall("DataItem")):
+            nb.remove(old_di)
+        insert_pos = list(nb).index(nb.find("ScaleFromExpression"))
+        for di in bc.findall("DataItem"):
+            ndi = copy.deepcopy(tpl_di)
+            set_child_text(ndi, "Title", di.findtext("Title") or "Item")
+            set_child_text(ndi, "Expression", di.findtext("Expression") or "0")
+            nb.insert(insert_pos, ndi)
+            insert_pos += 1
+        lvl_pres.remove(bc)
+        lvl_pres.append(nb)
+
+
+def upgrade_experiments(root, tpl_root):
+    exps = root.find(".//Model/Experiments")
+    if exps is None:
+        return
+    tpl_opt = tpl_root.find(".//OptimizationExperiment")
+    old_opt = exps.find("OptimizationExperiment")
+    if old_opt is not None and tpl_opt is not None:
+        nopt = copy.deepcopy(tpl_opt)
+        nopt.attrib["ActiveObjectClassId"] = old_opt.attrib.get("ActiveObjectClassId", "1795189862127")
+        set_child_text(nopt, "Name", old_opt.findtext("Name") or "OptTotalProduction")
+        set_child_text(nopt, "ObjectiveFunctionCode", old_opt.findtext("ObjectiveFunctionCode") or "root.totalProduction()")
+        set_child_text(nopt, "Objective", "MAXIMIZE")
+        for p in list(nopt.findall("Parameter")):
+            nopt.remove(p)
+        mtp = nopt.find("ModelTimeProperties")
+        if mtp is not None:
+            set_child_text(mtp, "StopOption", "Stop at specified time")
+            set_child_text(mtp, "InitialTime", "0.0")
+            set_child_text(mtp, "FinalTime", "100000.0")
+            set_child_text(mtp, "StopAfterIterationCount", "true")
+            set_child_text(mtp, "IterationCount", "100")
+            set_child_text(mtp, "AutomaticStop", "false")
+        req = ET.SubElement(nopt, "Requirement")
+        set_child_text(req, "Expression", "root.totalProduction()")
+        set_child_text(req, "Type", "GREATER_OR_EQUAL")
+        set_child_text(req, "Bound", "2000")
+        exps.remove(old_opt)
+        exps.append(nopt)
+
+    tpl_sim = exps.find("SimulationExperiment[Name='Simulation']")
+    sim_ref = exps.find("SimulationExperiment[Name='SimRefurbishing']")
+    if tpl_sim is not None and sim_ref is not None:
+        nsim = copy.deepcopy(tpl_sim)
+        set_child_text(nsim, "Name", "SimRefurbishing")
+        mtp = nsim.find("ModelTimeProperties")
+        if mtp is not None:
+            set_child_text(mtp, "StopOption", "Stop at specified time")
+            set_child_text(mtp, "FinalTime", "100.0")
+        exps.remove(sim_ref)
+        exps.append(nsim)
+
+
 def normalize_anylogic_8910_schema(root):
+    model = root.find(".//Model")
+    libs = {r.findtext("LibraryName") for r in model.findall("RequiredLibraryReference")}
+    if "com.anylogic.libraries.modules.rack_system_module" not in libs:
+        ref = ET.SubElement(model, "RequiredLibraryReference")
+        set_child_text(ref, "LibraryName", "com.anylogic.libraries.modules.rack_system_module")
+        set_child_text(ref, "VersionMajor", "1")
+        set_child_text(ref, "VersionMinor", "0")
+        set_child_text(ref, "VersionBuild", "0")
+
+    main = root.find(".//ActiveObjectClasses/ActiveObjectClass[Name='Main']")
+    if os.path.isfile(TEMPLATE_ALP):
+        tpl_root = ET.parse(TEMPLATE_ALP).getroot()
+        upgrade_conveyors_and_storage(main, tpl_root)
+        upgrade_embedded_objects(main, tpl_root)
+        upgrade_charts(main, tpl_root)
+        upgrade_experiments(root, tpl_root)
+
     ref_rn = root.find(".//RectangleNode[Name='NodeCraneStorage']")
     ref_eo = ref_rn.find("EmbeddedObject") if ref_rn is not None else None
     if ref_eo is not None:
@@ -53,6 +297,10 @@ def normalize_anylogic_8910_schema(root):
             idx = list(aoc).index(ap)
             aoc.remove(ap)
             aoc.insert(idx, copy.deepcopy(ref_ap))
+
+    for t in root.findall(".//Text"):
+        if t.text is None and (t.find("Text") is not None) and (t.find("Text").text is None):
+            t.find("Text").text = "Mean: 0 ms"
 
     for sc in root.findall(".//StatechartElement"):
         cls = sc.attrib.get("Class")
@@ -128,19 +376,6 @@ def normalize_anylogic_8910_schema(root):
             ET.SubElement(slv, "Value", {"Class": "Double"}).text = "10"
             ET.SubElement(slv, "Unit", {"Class": "SpeedUnits"}).text = "MPS"
 
-    for conv in root.findall(".//Conveyor"):
-        pts = conv.find("Points")
-        if pts is not None and len(pts.findall("Point")) == 2:
-            p0, p1 = pts.findall("Point")
-            x1 = int(p1.findtext("X") or "120")
-            y1 = int(p1.findtext("Y") or "0")
-            pts.clear()
-            for px, py in ((0, 0), (0, 0), (0, 0), (x1, y1), (x1, y1), (x1, y1)):
-                pt = ET.SubElement(pts, "Point")
-                ET.SubElement(pt, "X").text = str(px)
-                ET.SubElement(pt, "Y").text = str(py)
-                ET.SubElement(pt, "Z").text = "0"
-
     for link in root.findall(".//Dependences/Link"):
         if link.find("Points") is None:
             pts = ET.SubElement(link, "Points")
@@ -156,28 +391,6 @@ def normalize_anylogic_8910_schema(root):
                 pt = ET.SubElement(pts, "Point")
                 ET.SubElement(pt, "X").text = str(px)
                 ET.SubElement(pt, "Y").text = str(py)
-
-    for chart_tag in ("TimePlot", "Histogram", "BarChart"):
-        for ch in root.findall(f".//{chart_tag}"):
-            if ch.find("ChartArea") is None:
-                ca = ET.SubElement(ch, "ChartArea")
-                ET.SubElement(ca, "XOffset").text = "50"
-                ET.SubElement(ca, "YOffset").text = "30"
-                ET.SubElement(ca, "Width").text = "320"
-                ET.SubElement(ca, "Height").text = "160"
-                ET.SubElement(ca, "BackgroundColor").text = "-1"
-                ET.SubElement(ca, "BorderColor").text = "-16777216"
-                ET.SubElement(ca, "GridColor").text = "-12566464"
-            if ch.find("Legend") is None:
-                lg = ET.SubElement(ch, "Legend")
-                ET.SubElement(lg, "Place").text = "SOUTH"
-                ET.SubElement(lg, "TextColor").text = "-16777216"
-                ET.SubElement(lg, "Size").text = "30"
-            if ch.find("Labels") is None:
-                lb = ET.SubElement(ch, "Labels")
-                ET.SubElement(lb, "HorLabelsPosition").text = "DEFAULT"
-                ET.SubElement(lb, "VerLabelsPosition").text = "DEFAULT"
-                ET.SubElement(lb, "TextColor").text = "-12566464"
 
 
 def deduplicate_legacy_ids(root):
