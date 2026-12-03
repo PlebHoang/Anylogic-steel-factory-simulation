@@ -1,0 +1,234 @@
+diff --git a/builders/assemble_alp.py b/builders/assemble_alp.py
+index db545ce..58762fe 100644
+--- a/builders/assemble_alp.py
++++ b/builders/assemble_alp.py
+@@ -352,6 +352,74 @@ def upgrade_experiments(root, tpl_root):
+         exps.append(nsim)
+ 
+ 
++def link_generic_substitutes(root):
++    gp_by_cls = {}
++    for aoc in root.findall(".//ActiveObjectClasses/ActiveObjectClass"):
++        gp = aoc.find("GenericParameter")
++        if gp is not None and gp.findtext("Name"):
++            gp_by_cls[aoc.findtext("Name")] = gp.findtext("Name")
++    pkg = root.findtext(".//Model/JavaPackageName")
++    for eeo in root.iter("EntityEmbeddedObject"):
++        cls = eeo.findtext("./ActiveObjectClass/ClassName")
++        gps = eeo.find("GenericParameterSubstitute")
++        if gps is None or cls not in gp_by_cls or len(gps) > 0:
++            continue
++        ref = ET.SubElement(gps, "GenericParameterSubstituteReference")
++        ET.SubElement(ref, "PackageName").text = pkg
++        ET.SubElement(ref, "ClassName").text = cls
++        ET.SubElement(ref, "ItemName").text = gp_by_cls[cls]
++
++
++def rebuild_rectangle_nodes(root):
++    tpl = root.find(".//RectangleNode[Name='NodeInputToEAF']")
++    if tpl is None:
++        return
++    next_id = [1796009000001]
++
++    def new_id():
++        next_id[0] += 1
++        return str(next_id[0])
++
++    for rn in root.findall(".//RectangleNode"):
++        if rn.find("AttractorsCount") is None:
++            continue
++        count = int(rn.findtext("AttractorsCount") or "0")
++        name = rn.findtext("Name")
++        x0 = int(float(rn.findtext("X") or "0"))
++        y0 = int(float(rn.findtext("Y") or "0"))
++        w = int(float(rn.findtext("Width") or "40"))
++        h = int(float(rn.findtext("Height") or "40"))
++        fresh = copy.deepcopy(tpl)
++        for tag in ("Id", "Name", "X", "Y", "Width", "Height"):
++            fresh.find(tag).text = rn.findtext(tag)
++        old_eo = rn.find("EmbeddedObject")
++        tpl_eo = fresh.find("EmbeddedObject")
++        if old_eo is not None and tpl_eo is not None:
++            idx = list(fresh).index(tpl_eo)
++            fresh.remove(tpl_eo)
++            fresh.insert(idx, old_eo)
++        slope_id = fresh.find("./Slope/Id")
++        if slope_id is not None:
++            slope_id.text = new_id()
++        pres = fresh.find("Presentation")
++        att_tpl = copy.deepcopy(pres.find("Attractor"))
++        for a in list(pres):
++            pres.remove(a)
++        cols = max(1, min(count, 6))
++        rows = max(1, -(-count // cols))
++        for i in range(count):
++            a = copy.deepcopy(att_tpl)
++            a.find("Id").text = new_id()
++            a.find("Name").text = "attr" + name + str(i + 1)
++            a.find("X").text = str(x0 + int((i % cols + 0.5) * w / cols))
++            a.find("Y").text = str(y0 + int((i // cols + 0.5) * h / rows))
++            pres.append(a)
++        parent = next(p for p in root.iter() if rn in list(p))
++        idx = list(parent).index(rn)
++        parent.remove(rn)
++        parent.insert(idx, fresh)
++
++
+ def normalize_anylogic_8910_schema(root):
+     model = root.find(".//Model")
+     libs = {r.findtext("LibraryName") for r in model.findall("RequiredLibraryReference")}
+@@ -389,7 +457,10 @@ def normalize_anylogic_8910_schema(root):
+         if ref_gp is not None and gp is not None and gp.find("Id") is None:
+             idx = list(aoc).index(gp)
+             aoc.remove(gp)
+-            aoc.insert(idx, copy.deepcopy(ref_gp))
++            new_gp = copy.deepcopy(ref_gp)
++            new_gp.find("Id").text = aoc.findtext("Id") + "1"
++            new_gp.find("Name").text = new_gp.findtext("Id")
++            aoc.insert(idx, new_gp)
+         ap = aoc.find("AgentProperties")
+         if ref_ap is not None and ap is not None and len(list(ap)) == 0:
+             idx = list(aoc).index(ap)
+@@ -404,6 +475,9 @@ def normalize_anylogic_8910_schema(root):
+                 if lvl is not None and lvl.findtext("Id"):
+                     ET.SubElement(aoc, "CurrentLevel").text = lvl.findtext("Id")
+ 
++    link_generic_substitutes(root)
++    rebuild_rectangle_nodes(root)
++
+     for t in root.findall(".//Text"):
+         if t.text is None and (t.find("Text") is not None) and (t.find("Text").text is None):
+             t.find("Text").text = "Mean: 0 ms"
+diff --git a/orchestration/xml_helpers.py b/orchestration/xml_helpers.py
+index bb16ce3..60a8a50 100644
+--- a/orchestration/xml_helpers.py
++++ b/orchestration/xml_helpers.py
+@@ -21,6 +21,25 @@ def sub(parent, tag, text=None, attrib=None):
+     return el
+ 
+ 
++def add_code_value(parent, tag, code):
++    el = sub(parent, tag, attrib={"Class": "CodeValue"})
++    sub(el, "Code", code)
++    return el
++
++
++def add_location_codes(parent):
++    add_code_value(parent, "ColumnCode", "0")
++    add_code_value(parent, "RowCode", "0")
++    add_code_value(parent, "LocationNameCode", '""')
++
++
++def add_table_query(parent, id_gen):
++    q = sub(parent, "InitializationDatabaseTableQuery")
++    sub(q, "Id", id_gen.next())
++    sub(q, "TableReference")
++    return q
++
++
+ def ensure_child(parent, tag):
+     el = parent.find(tag)
+     if el is None:
+@@ -106,14 +125,9 @@ def set_param_entity(eo, param_name, id_gen, pkg, class_name):
+     sub(rep, "Code", "100")
+     sub(eeo, "CollectionType", "ARRAY_LIST_BASED")
+     sub(eeo, "InitialLocationType", "XYZ")
+-    sub(eeo, "XCode", "0")
+-    sub(eeo, "YCode", "0")
+-    sub(eeo, "ZCode", "0")
+-    sub(eeo, "ColumnCode", "0")
+-    sub(eeo, "RowCode", "0")
+-    sub(eeo, "LocationNameCode", "")
++    add_location_codes(eeo)
+     sub(eeo, "InitializationType", "SPECIFIED_NUMBER")
+-    sub(eeo, "InitializationDatabaseTableQuery")
++    add_table_query(eeo, id_gen)
+     sub(eeo, "InitializationDatabaseType", "ONE_AGENT_PER_DATABASE_RECORD")
+     sub(eeo, "QuantityColumn")
+     return target
+@@ -235,14 +249,9 @@ def add_embedded_object(aoc, id_gen, name, pkg, class_name, x, y, params=None, u
+     sub(rep, "Code", "100")
+     sub(eo, "CollectionType", "ARRAY_LIST_BASED")
+     sub(eo, "InitialLocationType", "XYZ")
+-    sub(eo, "XCode", "0")
+-    sub(eo, "YCode", "0")
+-    sub(eo, "ZCode", "0")
+-    sub(eo, "ColumnCode", "0")
+-    sub(eo, "RowCode", "0")
+-    sub(eo, "LocationNameCode", "")
++    add_location_codes(eo)
+     sub(eo, "InitializationType", "SPECIFIED_NUMBER")
+-    sub(eo, "InitializationDatabaseTableQuery")
++    add_table_query(eo, id_gen)
+     sub(eo, "InitializationDatabaseType", "ONE_AGENT_PER_DATABASE_RECORD")
+     sub(eo, "QuantityColumn")
+     return eo
+diff --git a/tests/test_native_format.py b/tests/test_native_format.py
+new file mode 100644
+index 0000000..ea36a52
+--- /dev/null
++++ b/tests/test_native_format.py
+@@ -0,0 +1,63 @@
++import json
++import os
++import unittest
++import xml.etree.ElementTree as ET
++
++ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++with open(os.path.join(ROOT_DIR, "orchestration", "contract.json"), "r", encoding="utf-8") as f:
++    CONTRACT = json.load(f)
++TARGET_ALP = os.path.join(ROOT_DIR, CONTRACT["target_alp"])
++
++
++class TestNativeFormat(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.root = ET.parse(TARGET_ALP).getroot()
++
++    def test_01_location_codes_are_code_values(self):
++        for tag in ("XCode", "YCode", "ZCode"):
++            self.assertEqual(len(list(self.root.iter(tag))), 0, tag)
++        for tag in ("ColumnCode", "RowCode", "LocationNameCode"):
++            for el in self.root.iter(tag):
++                self.assertEqual(el.get("Class"), "CodeValue", tag)
++                self.assertIsNotNone(el.find("Code"), tag)
++
++    def test_02_table_queries_have_ids(self):
++        for q in self.root.iter("InitializationDatabaseTableQuery"):
++            self.assertTrue(q.findtext("Id"))
++            self.assertIsNotNone(q.find("TableReference"))
++
++    def test_03_generic_parameter_name_equals_id(self):
++        for aoc in self.root.findall(".//ActiveObjectClasses/ActiveObjectClass"):
++            gp = aoc.find("GenericParameter")
++            if gp is not None and gp.find("Id") is not None:
++                self.assertEqual(gp.findtext("Name"), gp.findtext("Id"), aoc.findtext("Name"))
++
++    def test_04_entity_substitutes_point_to_class_parameter(self):
++        gp = {}
++        for aoc in self.root.findall(".//ActiveObjectClasses/ActiveObjectClass"):
++            if aoc.find("GenericParameter/Name") is not None:
++                gp[aoc.findtext("Name")] = aoc.findtext("GenericParameter/Name")
++        for eeo in self.root.iter("EntityEmbeddedObject"):
++            ref = eeo.find("GenericParameterSubstitute/GenericParameterSubstituteReference")
++            self.assertIsNotNone(ref, eeo.findtext("ActiveObjectClass/ClassName"))
++            cls = ref.findtext("ClassName")
++            if cls in gp:
++                self.assertEqual(ref.findtext("ItemName"), gp[cls])
++
++    def test_05_rectangle_nodes_use_attractor_elements(self):
++        self.assertEqual(len(list(self.root.iter("AttractorsCount"))), 0)
++        expected = {"NodeReceiving": 6, "NodeInputPLTCM": 2, "NodeBAFCoils": 24, "NodeInputSPM": 1, "NodeInputCAL": 3}
++        for rn in self.root.iter("RectangleNode"):
++            name = rn.findtext("Name")
++            self.assertIsNotNone(rn.find("Slope"), name)
++            if name in expected:
++                self.assertEqual(len(rn.findall("./Presentation/Attractor")), expected[name])
++
++    def test_06_ids_unique(self):
++        ids = [e.text for e in self.root.iter("Id") if e.text]
++        self.assertEqual(len(ids), len(set(ids)))
++
++
++if __name__ == "__main__":
++    unittest.main()

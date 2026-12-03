@@ -21,6 +21,25 @@ def sub(parent, tag, text=None, attrib=None):
     return el
 
 
+def add_code_value(parent, tag, code):
+    el = sub(parent, tag, attrib={"Class": "CodeValue"})
+    sub(el, "Code", code)
+    return el
+
+
+def add_location_codes(parent):
+    add_code_value(parent, "ColumnCode", "0")
+    add_code_value(parent, "RowCode", "0")
+    add_code_value(parent, "LocationNameCode", '""')
+
+
+def add_table_query(parent, id_gen):
+    q = sub(parent, "InitializationDatabaseTableQuery")
+    sub(q, "Id", id_gen.next())
+    sub(q, "TableReference")
+    return q
+
+
 def ensure_child(parent, tag):
     el = parent.find(tag)
     if el is None:
@@ -106,14 +125,9 @@ def set_param_entity(eo, param_name, id_gen, pkg, class_name):
     sub(rep, "Code", "100")
     sub(eeo, "CollectionType", "ARRAY_LIST_BASED")
     sub(eeo, "InitialLocationType", "XYZ")
-    sub(eeo, "XCode", "0")
-    sub(eeo, "YCode", "0")
-    sub(eeo, "ZCode", "0")
-    sub(eeo, "ColumnCode", "0")
-    sub(eeo, "RowCode", "0")
-    sub(eeo, "LocationNameCode", "")
+    add_location_codes(eeo)
     sub(eeo, "InitializationType", "SPECIFIED_NUMBER")
-    sub(eeo, "InitializationDatabaseTableQuery")
+    add_table_query(eeo, id_gen)
     sub(eeo, "InitializationDatabaseType", "ONE_AGENT_PER_DATABASE_RECORD")
     sub(eeo, "QuantityColumn")
     return target
@@ -235,14 +249,9 @@ def add_embedded_object(aoc, id_gen, name, pkg, class_name, x, y, params=None, u
     sub(rep, "Code", "100")
     sub(eo, "CollectionType", "ARRAY_LIST_BASED")
     sub(eo, "InitialLocationType", "XYZ")
-    sub(eo, "XCode", "0")
-    sub(eo, "YCode", "0")
-    sub(eo, "ZCode", "0")
-    sub(eo, "ColumnCode", "0")
-    sub(eo, "RowCode", "0")
-    sub(eo, "LocationNameCode", "")
+    add_location_codes(eo)
     sub(eo, "InitializationType", "SPECIFIED_NUMBER")
-    sub(eo, "InitializationDatabaseTableQuery")
+    add_table_query(eo, id_gen)
     sub(eo, "InitializationDatabaseType", "ONE_AGENT_PER_DATABASE_RECORD")
     sub(eo, "QuantityColumn")
     return eo

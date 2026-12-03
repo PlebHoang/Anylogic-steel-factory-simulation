@@ -352,6 +352,74 @@ def upgrade_experiments(root, tpl_root):
         exps.append(nsim)
 
 
+def link_generic_substitutes(root):
+    gp_by_cls = {}
+    for aoc in root.findall(".//ActiveObjectClasses/ActiveObjectClass"):
+        gp = aoc.find("GenericParameter")
+        if gp is not None and gp.findtext("Name"):
+            gp_by_cls[aoc.findtext("Name")] = gp.findtext("Name")
+    pkg = root.findtext(".//Model/JavaPackageName")
+    for eeo in root.iter("EntityEmbeddedObject"):
+        cls = eeo.findtext("./ActiveObjectClass/ClassName")
+        gps = eeo.find("GenericParameterSubstitute")
+        if gps is None or cls not in gp_by_cls or len(gps) > 0:
+            continue
+        ref = ET.SubElement(gps, "GenericParameterSubstituteReference")
+        ET.SubElement(ref, "PackageName").text = pkg
+        ET.SubElement(ref, "ClassName").text = cls
+        ET.SubElement(ref, "ItemName").text = gp_by_cls[cls]
+
+
+def rebuild_rectangle_nodes(root):
+    tpl = root.find(".//RectangleNode[Name='NodeInputToEAF']")
+    if tpl is None:
+        return
+    next_id = [1796009000001]
+
+    def new_id():
+        next_id[0] += 1
+        return str(next_id[0])
+
+    for rn in root.findall(".//RectangleNode"):
+        if rn.find("AttractorsCount") is None:
+            continue
+        count = int(rn.findtext("AttractorsCount") or "0")
+        name = rn.findtext("Name")
+        x0 = int(float(rn.findtext("X") or "0"))
+        y0 = int(float(rn.findtext("Y") or "0"))
+        w = int(float(rn.findtext("Width") or "40"))
+        h = int(float(rn.findtext("Height") or "40"))
+        fresh = copy.deepcopy(tpl)
+        for tag in ("Id", "Name", "X", "Y", "Width", "Height"):
+            fresh.find(tag).text = rn.findtext(tag)
+        old_eo = rn.find("EmbeddedObject")
+        tpl_eo = fresh.find("EmbeddedObject")
+        if old_eo is not None and tpl_eo is not None:
+            idx = list(fresh).index(tpl_eo)
+            fresh.remove(tpl_eo)
+            fresh.insert(idx, old_eo)
+        slope_id = fresh.find("./Slope/Id")
+        if slope_id is not None:
+            slope_id.text = new_id()
+        pres = fresh.find("Presentation")
+        att_tpl = copy.deepcopy(pres.find("Attractor"))
+        for a in list(pres):
+            pres.remove(a)
+        cols = max(1, min(count, 6))
+        rows = max(1, -(-count // cols))
+        for i in range(count):
+            a = copy.deepcopy(att_tpl)
+            a.find("Id").text = new_id()
+            a.find("Name").text = "attr" + name + str(i + 1)
+            a.find("X").text = str(x0 + int((i % cols + 0.5) * w / cols))
+            a.find("Y").text = str(y0 + int((i // cols + 0.5) * h / rows))
+            pres.append(a)
+        parent = next(p for p in root.iter() if rn in list(p))
+        idx = list(parent).index(rn)
+        parent.remove(rn)
+        parent.insert(idx, fresh)
+
+
 def normalize_anylogic_8910_schema(root):
     model = root.find(".//Model")
     libs = {r.findtext("LibraryName") for r in model.findall("RequiredLibraryReference")}
@@ -389,7 +457,10 @@ def normalize_anylogic_8910_schema(root):
         if ref_gp is not None and gp is not None and gp.find("Id") is None:
             idx = list(aoc).index(gp)
             aoc.remove(gp)
-            aoc.insert(idx, copy.deepcopy(ref_gp))
+            new_gp = copy.deepcopy(ref_gp)
+            new_gp.find("Id").text = aoc.findtext("Id") + "1"
+            new_gp.find("Name").text = new_gp.findtext("Id")
+            aoc.insert(idx, new_gp)
         ap = aoc.find("AgentProperties")
         if ref_ap is not None and ap is not None and len(list(ap)) == 0:
             idx = list(aoc).index(ap)
@@ -403,6 +474,9 @@ def normalize_anylogic_8910_schema(root):
                 lvl = aoc.find("./Presentation/Level")
                 if lvl is not None and lvl.findtext("Id"):
                     ET.SubElement(aoc, "CurrentLevel").text = lvl.findtext("Id")
+
+    link_generic_substitutes(root)
+    rebuild_rectangle_nodes(root)
 
     for t in root.findall(".//Text"):
         if t.text is None and (t.find("Text") is not None) and (t.find("Text").text is None):

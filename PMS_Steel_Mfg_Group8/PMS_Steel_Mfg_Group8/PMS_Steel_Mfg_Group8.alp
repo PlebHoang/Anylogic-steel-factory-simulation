@@ -959,7 +959,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796002000029</Id>
+						<Id>1796002000047</Id>
 						<Name>p2_conn_2</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -1002,7 +1002,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796002000030</Id>
+						<Id>1796002000048</Id>
 						<Name>p2_conn_3</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -1045,7 +1045,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796002000032</Id>
+						<Id>1796002000050</Id>
 						<Name>p2_conn_5</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -1088,7 +1088,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796002000033</Id>
+						<Id>1796002000051</Id>
 						<Name>p2_conn_6</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -1131,7 +1131,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796002000034</Id>
+						<Id>1796002000052</Id>
 						<Name>p2_conn_7</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -1174,7 +1174,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796002000035</Id>
+						<Id>1796002000053</Id>
 						<Name>p2_conn_8</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -1217,7 +1217,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796002000036</Id>
+						<Id>1796002000054</Id>
 						<Name>p2_conn_9</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -1260,7 +1260,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796002000038</Id>
+						<Id>1796002000056</Id>
 						<Name>p2_conn_11</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -1303,7 +1303,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796002000039</Id>
+						<Id>1796002000057</Id>
 						<Name>p2_conn_12</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -1346,7 +1346,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796002000041</Id>
+						<Id>1796002000059</Id>
 						<Name>p2_conn_14</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -1389,7 +1389,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796002000042</Id>
+						<Id>1796002000060</Id>
 						<Name>p2_conn_15</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -1432,7 +1432,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796002000043</Id>
+						<Id>1796002000061</Id>
 						<Name>p2_conn_16</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -1475,7 +1475,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796002000044</Id>
+						<Id>1796002000062</Id>
 						<Name>p2_conn_17</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -1518,7 +1518,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796002000045</Id>
+						<Id>1796002000063</Id>
 						<Name>p2_conn_18</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -1561,7 +1561,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796003000033</Id>
+						<Id>1796003000051</Id>
 						<Name>conn_p3_01</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -1604,7 +1604,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796003000034</Id>
+						<Id>1796003000052</Id>
 						<Name>conn_p3_02</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -1647,7 +1647,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796003000035</Id>
+						<Id>1796003000053</Id>
 						<Name>conn_p3_03</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -1690,7 +1690,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796003000036</Id>
+						<Id>1796003000054</Id>
 						<Name>conn_p3_04</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -1733,7 +1733,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796003000037</Id>
+						<Id>1796003000055</Id>
 						<Name>conn_p3_05</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -1776,7 +1776,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796003000038</Id>
+						<Id>1796003000056</Id>
 						<Name>conn_p3_06</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -1819,7 +1819,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796003000039</Id>
+						<Id>1796003000057</Id>
 						<Name>conn_p3_07</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -1862,7 +1862,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796003000040</Id>
+						<Id>1796003000058</Id>
 						<Name>conn_p3_08</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -1905,7 +1905,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796003000041</Id>
+						<Id>1796003000059</Id>
 						<Name>conn_p3_09</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -1948,7 +1948,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796003000042</Id>
+						<Id>1796003000060</Id>
 						<Name>conn_p3_10</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -1991,7 +1991,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796003000043</Id>
+						<Id>1796003000061</Id>
 						<Name>conn_p3_11</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -2034,7 +2034,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796003000044</Id>
+						<Id>1796003000062</Id>
 						<Name>conn_p3_12</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -2077,7 +2077,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796003000045</Id>
+						<Id>1796003000063</Id>
 						<Name>conn_p3_13</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -2120,7 +2120,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796003000046</Id>
+						<Id>1796003000064</Id>
 						<Name>conn_p3_14</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -2163,7 +2163,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796003000047</Id>
+						<Id>1796003000065</Id>
 						<Name>conn_p3_15</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -2206,7 +2206,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796003000048</Id>
+						<Id>1796003000066</Id>
 						<Name>conn_p3_16</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -2249,7 +2249,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796003000049</Id>
+						<Id>1796003000067</Id>
 						<Name>conn_p3_17</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -2292,7 +2292,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796003000050</Id>
+						<Id>1796003000068</Id>
 						<Name>conn_p3_18</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -2335,7 +2335,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796003000051</Id>
+						<Id>1796003000069</Id>
 						<Name>conn_p3_19</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -2378,7 +2378,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796003000052</Id>
+						<Id>1796003000070</Id>
 						<Name>conn_p3_20</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -2421,7 +2421,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796003000053</Id>
+						<Id>1796003000071</Id>
 						<Name>conn_p3_21</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -2464,7 +2464,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796003000054</Id>
+						<Id>1796003000072</Id>
 						<Name>conn_p3_22</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -2507,7 +2507,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796004000008</Id>
+						<Id>1796004000009</Id>
 						<Name>conn_yard_to_soi</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -2550,7 +2550,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796004000013</Id>
+						<Id>1796004000017</Id>
 						<Name>conn_so_to_ret_1</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -2593,7 +2593,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796004000014</Id>
+						<Id>1796004000018</Id>
 						<Name>conn_ret_to_sink_1</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -2636,7 +2636,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796004000019</Id>
+						<Id>1796004000026</Id>
 						<Name>conn_so_to_ret_2</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -2679,7 +2679,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796004000020</Id>
+						<Id>1796004000027</Id>
 						<Name>conn_ret_to_sink_2</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -2722,7 +2722,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796004000025</Id>
+						<Id>1796004000035</Id>
 						<Name>conn_so_to_ret_3</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -2765,7 +2765,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796004000026</Id>
+						<Id>1796004000036</Id>
 						<Name>conn_ret_to_sink_3</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -2808,7 +2808,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796004000031</Id>
+						<Id>1796004000044</Id>
 						<Name>conn_so_to_ret_4</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -2851,7 +2851,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796004000032</Id>
+						<Id>1796004000045</Id>
 						<Name>conn_ret_to_sink_4</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -2894,7 +2894,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796004000037</Id>
+						<Id>1796004000053</Id>
 						<Name>conn_so_to_ret_5</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -2937,7 +2937,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796004000038</Id>
+						<Id>1796004000054</Id>
 						<Name>conn_ret_to_sink_5</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -2980,7 +2980,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796005000017</Id>
+						<Id>1796005000018</Id>
 						<Name>connSlabStart1A</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -3023,7 +3023,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796005000018</Id>
+						<Id>1796005000019</Id>
 						<Name>connSlabStart1B</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -3066,7 +3066,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796005000020</Id>
+						<Id>1796005000022</Id>
 						<Name>connSlabStart2A</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -3109,7 +3109,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796005000021</Id>
+						<Id>1796005000023</Id>
 						<Name>connSlabStart2B</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -3152,7 +3152,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796005000023</Id>
+						<Id>1796005000026</Id>
 						<Name>connSlabEnd1A</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -3195,7 +3195,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796005000024</Id>
+						<Id>1796005000027</Id>
 						<Name>connSlabEnd1B</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -3238,7 +3238,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796005000026</Id>
+						<Id>1796005000030</Id>
 						<Name>connSlabEnd2A</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -3281,7 +3281,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796005000027</Id>
+						<Id>1796005000031</Id>
 						<Name>connSlabEnd2B</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -3324,7 +3324,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796006000008</Id>
+						<Id>1796006000013</Id>
 						<Name>connMaint1</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -3367,7 +3367,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796006000009</Id>
+						<Id>1796006000014</Id>
 						<Name>connMaint2</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -3410,7 +3410,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796006000010</Id>
+						<Id>1796006000015</Id>
 						<Name>connMaint3</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -3453,7 +3453,7 @@
 						</Points>
 					</Connector>
 					<Connector>
-						<Id>1796006000011</Id>
+						<Id>1796006000016</Id>
 						<Name>connMaint4</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -6664,7 +6664,7 @@
 					</QuantityColumn>
 					</EmbeddedObject>
 					<EmbeddedObject>
-						<Id>1796002000016</Id>
+						<Id>1796002000022</Id>
 						<Name>coil_1</Name>
 						<X>1040</X>
 						<Y>830</Y>
@@ -6691,12 +6691,18 @@
 								<Value Class="EntityCodeValue">
 									<IsAgentEntity>true</IsAgentEntity>
 									<EntityEmbeddedObject>
-										<Id>1796002000017</Id>
+										<Id>1796002000024</Id>
 										<ActiveObjectClass>
 											<PackageName>pms_steel_mfg_group8</PackageName>
 											<ClassName>coil</ClassName>
 										</ActiveObjectClass>
-										<GenericParameterSubstitute />
+										<GenericParameterSubstitute>
+											<GenericParameterSubstituteReference>
+												<PackageName>pms_steel_mfg_group8</PackageName>
+												<ClassName>coil</ClassName>
+												<ItemName>17960020000071</ItemName>
+											</GenericParameterSubstituteReference>
+										</GenericParameterSubstitute>
 										<Parameters />
 										<ReplicationFlag>true</ReplicationFlag>
 										<Replication Class="CodeValue">
@@ -6704,14 +6710,20 @@
 										</Replication>
 										<CollectionType>ARRAY_LIST_BASED</CollectionType>
 										<InitialLocationType>XYZ</InitialLocationType>
-										<XCode>0</XCode>
-										<YCode>0</YCode>
-										<ZCode>0</ZCode>
-										<ColumnCode>0</ColumnCode>
-										<RowCode>0</RowCode>
-										<LocationNameCode />
+										<ColumnCode Class="CodeValue">
+											<Code>0</Code>
+										</ColumnCode>
+										<RowCode Class="CodeValue">
+											<Code>0</Code>
+										</RowCode>
+										<LocationNameCode Class="CodeValue">
+											<Code>""</Code>
+										</LocationNameCode>
 										<InitializationType>SPECIFIED_NUMBER</InitializationType>
-										<InitializationDatabaseTableQuery />
+										<InitializationDatabaseTableQuery>
+											<Id>1796002000025</Id>
+											<TableReference />
+										</InitializationDatabaseTableQuery>
 										<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
 										<QuantityColumn />
 									</EntityEmbeddedObject>
@@ -6724,19 +6736,25 @@
 						</Replication>
 						<CollectionType>ARRAY_LIST_BASED</CollectionType>
 						<InitialLocationType>XYZ</InitialLocationType>
-						<XCode>0</XCode>
-						<YCode>0</YCode>
-						<ZCode>0</ZCode>
-						<ColumnCode>0</ColumnCode>
-						<RowCode>0</RowCode>
-						<LocationNameCode />
+						<ColumnCode Class="CodeValue">
+							<Code>0</Code>
+						</ColumnCode>
+						<RowCode Class="CodeValue">
+							<Code>0</Code>
+						</RowCode>
+						<LocationNameCode Class="CodeValue">
+							<Code>""</Code>
+						</LocationNameCode>
 						<InitializationType>SPECIFIED_NUMBER</InitializationType>
-						<InitializationDatabaseTableQuery />
+						<InitializationDatabaseTableQuery>
+							<Id>1796002000023</Id>
+							<TableReference />
+						</InitializationDatabaseTableQuery>
 						<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
 						<QuantityColumn />
 					</EmbeddedObject>
 					<EmbeddedObject>
-						<Id>1796002000018</Id>
+						<Id>1796002000026</Id>
 						<Name>coil_2</Name>
 						<X>1040</X>
 						<Y>940</Y>
@@ -6763,12 +6781,18 @@
 								<Value Class="EntityCodeValue">
 									<IsAgentEntity>true</IsAgentEntity>
 									<EntityEmbeddedObject>
-										<Id>1796002000019</Id>
+										<Id>1796002000028</Id>
 										<ActiveObjectClass>
 											<PackageName>pms_steel_mfg_group8</PackageName>
 											<ClassName>coil</ClassName>
 										</ActiveObjectClass>
-										<GenericParameterSubstitute />
+										<GenericParameterSubstitute>
+											<GenericParameterSubstituteReference>
+												<PackageName>pms_steel_mfg_group8</PackageName>
+												<ClassName>coil</ClassName>
+												<ItemName>17960020000071</ItemName>
+											</GenericParameterSubstituteReference>
+										</GenericParameterSubstitute>
 										<Parameters />
 										<ReplicationFlag>true</ReplicationFlag>
 										<Replication Class="CodeValue">
@@ -6776,14 +6800,20 @@
 										</Replication>
 										<CollectionType>ARRAY_LIST_BASED</CollectionType>
 										<InitialLocationType>XYZ</InitialLocationType>
-										<XCode>0</XCode>
-										<YCode>0</YCode>
-										<ZCode>0</ZCode>
-										<ColumnCode>0</ColumnCode>
-										<RowCode>0</RowCode>
-										<LocationNameCode />
+										<ColumnCode Class="CodeValue">
+											<Code>0</Code>
+										</ColumnCode>
+										<RowCode Class="CodeValue">
+											<Code>0</Code>
+										</RowCode>
+										<LocationNameCode Class="CodeValue">
+											<Code>""</Code>
+										</LocationNameCode>
 										<InitializationType>SPECIFIED_NUMBER</InitializationType>
-										<InitializationDatabaseTableQuery />
+										<InitializationDatabaseTableQuery>
+											<Id>1796002000029</Id>
+											<TableReference />
+										</InitializationDatabaseTableQuery>
 										<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
 										<QuantityColumn />
 									</EntityEmbeddedObject>
@@ -6796,19 +6826,25 @@
 						</Replication>
 						<CollectionType>ARRAY_LIST_BASED</CollectionType>
 						<InitialLocationType>XYZ</InitialLocationType>
-						<XCode>0</XCode>
-						<YCode>0</YCode>
-						<ZCode>0</ZCode>
-						<ColumnCode>0</ColumnCode>
-						<RowCode>0</RowCode>
-						<LocationNameCode />
+						<ColumnCode Class="CodeValue">
+							<Code>0</Code>
+						</ColumnCode>
+						<RowCode Class="CodeValue">
+							<Code>0</Code>
+						</RowCode>
+						<LocationNameCode Class="CodeValue">
+							<Code>""</Code>
+						</LocationNameCode>
 						<InitializationType>SPECIFIED_NUMBER</InitializationType>
-						<InitializationDatabaseTableQuery />
+						<InitializationDatabaseTableQuery>
+							<Id>1796002000027</Id>
+							<TableReference />
+						</InitializationDatabaseTableQuery>
 						<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
 						<QuantityColumn />
 					</EmbeddedObject>
 					<EmbeddedObject>
-						<Id>1796002000020</Id>
+						<Id>1796002000030</Id>
 						<Name>SlabToCoil</Name>
 						<X>1120</X>
 						<Y>700</Y>
@@ -6837,14 +6873,20 @@
 						</Replication>
 						<CollectionType>ARRAY_LIST_BASED</CollectionType>
 						<InitialLocationType>XYZ</InitialLocationType>
-						<XCode>0</XCode>
-						<YCode>0</YCode>
-						<ZCode>0</ZCode>
-						<ColumnCode>0</ColumnCode>
-						<RowCode>0</RowCode>
-						<LocationNameCode />
+						<ColumnCode Class="CodeValue">
+							<Code>0</Code>
+						</ColumnCode>
+						<RowCode Class="CodeValue">
+							<Code>0</Code>
+						</RowCode>
+						<LocationNameCode Class="CodeValue">
+							<Code>""</Code>
+						</LocationNameCode>
 						<InitializationType>SPECIFIED_NUMBER</InitializationType>
-						<InitializationDatabaseTableQuery />
+						<InitializationDatabaseTableQuery>
+							<Id>1796002000031</Id>
+							<TableReference />
+						</InitializationDatabaseTableQuery>
 						<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
 						<QuantityColumn />
 					</EmbeddedObject>
@@ -7538,14 +7580,20 @@
 						</Replication>
 						<CollectionType>ARRAY_LIST_BASED</CollectionType>
 						<InitialLocationType>XYZ</InitialLocationType>
-						<XCode>0</XCode>
-						<YCode>0</YCode>
-						<ZCode>0</ZCode>
-						<ColumnCode>0</ColumnCode>
-						<RowCode>0</RowCode>
-						<LocationNameCode />
+						<ColumnCode Class="CodeValue">
+							<Code>0</Code>
+						</ColumnCode>
+						<RowCode Class="CodeValue">
+							<Code>0</Code>
+						</RowCode>
+						<LocationNameCode Class="CodeValue">
+							<Code>""</Code>
+						</LocationNameCode>
 						<InitializationType>SPECIFIED_NUMBER</InitializationType>
-						<InitializationDatabaseTableQuery />
+						<InitializationDatabaseTableQuery>
+							<Id>1796003000016</Id>
+							<TableReference />
+						</InitializationDatabaseTableQuery>
 						<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
 						<QuantityColumn />
 					</EmbeddedObject>
@@ -8188,7 +8236,7 @@
 					</QuantityColumn>
 					</EmbeddedObject>
 					<EmbeddedObject>
-						<Id>1796003000020</Id>
+						<Id>1796003000025</Id>
 						<Name>PLTCM</Name>
 						<X>1300</X>
 						<Y>860</Y>
@@ -8250,14 +8298,20 @@
 						</Replication>
 						<CollectionType>ARRAY_LIST_BASED</CollectionType>
 						<InitialLocationType>XYZ</InitialLocationType>
-						<XCode>0</XCode>
-						<YCode>0</YCode>
-						<ZCode>0</ZCode>
-						<ColumnCode>0</ColumnCode>
-						<RowCode>0</RowCode>
-						<LocationNameCode />
+						<ColumnCode Class="CodeValue">
+							<Code>0</Code>
+						</ColumnCode>
+						<RowCode Class="CodeValue">
+							<Code>0</Code>
+						</RowCode>
+						<LocationNameCode Class="CodeValue">
+							<Code>""</Code>
+						</LocationNameCode>
 						<InitializationType>SPECIFIED_NUMBER</InitializationType>
-						<InitializationDatabaseTableQuery />
+						<InitializationDatabaseTableQuery>
+							<Id>1796003000026</Id>
+							<TableReference />
+						</InitializationDatabaseTableQuery>
 						<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
 						<QuantityColumn />
 					</EmbeddedObject>
@@ -8651,7 +8705,7 @@
 					</QuantityColumn>
 					</EmbeddedObject>
 					<EmbeddedObject>
-						<Id>1796003000025</Id>
+						<Id>1796003000035</Id>
 						<Name>SL</Name>
 						<X>1580</X>
 						<Y>920</Y>
@@ -8687,14 +8741,20 @@
 						</Replication>
 						<CollectionType>ARRAY_LIST_BASED</CollectionType>
 						<InitialLocationType>XYZ</InitialLocationType>
-						<XCode>0</XCode>
-						<YCode>0</YCode>
-						<ZCode>0</ZCode>
-						<ColumnCode>0</ColumnCode>
-						<RowCode>0</RowCode>
-						<LocationNameCode />
+						<ColumnCode Class="CodeValue">
+							<Code>0</Code>
+						</ColumnCode>
+						<RowCode Class="CodeValue">
+							<Code>0</Code>
+						</RowCode>
+						<LocationNameCode Class="CodeValue">
+							<Code>""</Code>
+						</LocationNameCode>
 						<InitializationType>SPECIFIED_NUMBER</InitializationType>
-						<InitializationDatabaseTableQuery />
+						<InitializationDatabaseTableQuery>
+							<Id>1796003000036</Id>
+							<TableReference />
+						</InitializationDatabaseTableQuery>
 						<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
 						<QuantityColumn />
 					</EmbeddedObject>
@@ -8928,7 +8988,7 @@
 					</QuantityColumn>
 					</EmbeddedObject>
 					<EmbeddedObject>
-						<Id>1796003000028</Id>
+						<Id>1796003000041</Id>
 						<Name>BAF</Name>
 						<X>1680</X>
 						<Y>1000</Y>
@@ -8976,19 +9036,25 @@
 						</Replication>
 						<CollectionType>ARRAY_LIST_BASED</CollectionType>
 						<InitialLocationType>XYZ</InitialLocationType>
-						<XCode>0</XCode>
-						<YCode>0</YCode>
-						<ZCode>0</ZCode>
-						<ColumnCode>0</ColumnCode>
-						<RowCode>0</RowCode>
-						<LocationNameCode />
+						<ColumnCode Class="CodeValue">
+							<Code>0</Code>
+						</ColumnCode>
+						<RowCode Class="CodeValue">
+							<Code>0</Code>
+						</RowCode>
+						<LocationNameCode Class="CodeValue">
+							<Code>""</Code>
+						</LocationNameCode>
 						<InitializationType>SPECIFIED_NUMBER</InitializationType>
-						<InitializationDatabaseTableQuery />
+						<InitializationDatabaseTableQuery>
+							<Id>1796003000042</Id>
+							<TableReference />
+						</InitializationDatabaseTableQuery>
 						<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
 						<QuantityColumn />
 					</EmbeddedObject>
 					<EmbeddedObject>
-						<Id>1796003000029</Id>
+						<Id>1796003000043</Id>
 						<Name>SPM</Name>
 						<X>1780</X>
 						<Y>1000</Y>
@@ -9042,14 +9108,20 @@
 						</Replication>
 						<CollectionType>ARRAY_LIST_BASED</CollectionType>
 						<InitialLocationType>XYZ</InitialLocationType>
-						<XCode>0</XCode>
-						<YCode>0</YCode>
-						<ZCode>0</ZCode>
-						<ColumnCode>0</ColumnCode>
-						<RowCode>0</RowCode>
-						<LocationNameCode />
+						<ColumnCode Class="CodeValue">
+							<Code>0</Code>
+						</ColumnCode>
+						<RowCode Class="CodeValue">
+							<Code>0</Code>
+						</RowCode>
+						<LocationNameCode Class="CodeValue">
+							<Code>""</Code>
+						</LocationNameCode>
 						<InitializationType>SPECIFIED_NUMBER</InitializationType>
-						<InitializationDatabaseTableQuery />
+						<InitializationDatabaseTableQuery>
+							<Id>1796003000044</Id>
+							<TableReference />
+						</InitializationDatabaseTableQuery>
 						<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
 						<QuantityColumn />
 					</EmbeddedObject>
@@ -9203,7 +9275,7 @@
 					</QuantityColumn>
 					</EmbeddedObject>
 					<EmbeddedObject>
-						<Id>1796003000031</Id>
+						<Id>1796003000047</Id>
 						<Name>CAL</Name>
 						<X>1680</X>
 						<Y>1080</Y>
@@ -9257,14 +9329,20 @@
 						</Replication>
 						<CollectionType>ARRAY_LIST_BASED</CollectionType>
 						<InitialLocationType>XYZ</InitialLocationType>
-						<XCode>0</XCode>
-						<YCode>0</YCode>
-						<ZCode>0</ZCode>
-						<ColumnCode>0</ColumnCode>
-						<RowCode>0</RowCode>
-						<LocationNameCode />
+						<ColumnCode Class="CodeValue">
+							<Code>0</Code>
+						</ColumnCode>
+						<RowCode Class="CodeValue">
+							<Code>0</Code>
+						</RowCode>
+						<LocationNameCode Class="CodeValue">
+							<Code>""</Code>
+						</LocationNameCode>
 						<InitializationType>SPECIFIED_NUMBER</InitializationType>
-						<InitializationDatabaseTableQuery />
+						<InitializationDatabaseTableQuery>
+							<Id>1796003000048</Id>
+							<TableReference />
+						</InitializationDatabaseTableQuery>
 						<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
 						<QuantityColumn />
 					</EmbeddedObject>
@@ -9447,19 +9525,25 @@
 						</Replication>
 						<CollectionType>ARRAY_LIST_BASED</CollectionType>
 						<InitialLocationType>XYZ</InitialLocationType>
-						<XCode>0</XCode>
-						<YCode>0</YCode>
-						<ZCode>0</ZCode>
-						<ColumnCode>0</ColumnCode>
-						<RowCode>0</RowCode>
-						<LocationNameCode />
+						<ColumnCode Class="CodeValue">
+							<Code>0</Code>
+						</ColumnCode>
+						<RowCode Class="CodeValue">
+							<Code>0</Code>
+						</RowCode>
+						<LocationNameCode Class="CodeValue">
+							<Code>""</Code>
+						</LocationNameCode>
 						<InitializationType>SPECIFIED_NUMBER</InitializationType>
-						<InitializationDatabaseTableQuery />
+						<InitializationDatabaseTableQuery>
+							<Id>1796004000008</Id>
+							<TableReference />
+						</InitializationDatabaseTableQuery>
 						<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
 						<QuantityColumn />
 					</EmbeddedObject>
 					<EmbeddedObject>
-						<Id>1796004000009</Id>
+						<Id>1796004000010</Id>
 						<Name>selectOutputOut</Name>
 						<X>2050</X>
 						<Y>720</Y>
@@ -9500,14 +9584,20 @@
 						</Replication>
 						<CollectionType>ARRAY_LIST_BASED</CollectionType>
 						<InitialLocationType>XYZ</InitialLocationType>
-						<XCode>0</XCode>
-						<YCode>0</YCode>
-						<ZCode>0</ZCode>
-						<ColumnCode>0</ColumnCode>
-						<RowCode>0</RowCode>
-						<LocationNameCode />
+						<ColumnCode Class="CodeValue">
+							<Code>0</Code>
+						</ColumnCode>
+						<RowCode Class="CodeValue">
+							<Code>0</Code>
+						</RowCode>
+						<LocationNameCode Class="CodeValue">
+							<Code>""</Code>
+						</LocationNameCode>
 						<InitializationType>SPECIFIED_NUMBER</InitializationType>
-						<InitializationDatabaseTableQuery />
+						<InitializationDatabaseTableQuery>
+							<Id>1796004000011</Id>
+							<TableReference />
+						</InitializationDatabaseTableQuery>
 						<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
 						<QuantityColumn />
 					</EmbeddedObject>
@@ -9883,7 +9973,7 @@
 					</QuantityColumn>
 					</EmbeddedObject>
 					<EmbeddedObject>
-						<Id>1796004000011</Id>
+						<Id>1796004000014</Id>
 						<Name>HR</Name>
 						<X>2250</X>
 						<Y>720</Y>
@@ -9912,19 +10002,25 @@
 						</Replication>
 						<CollectionType>ARRAY_LIST_BASED</CollectionType>
 						<InitialLocationType>XYZ</InitialLocationType>
-						<XCode>0</XCode>
-						<YCode>0</YCode>
-						<ZCode>0</ZCode>
-						<ColumnCode>0</ColumnCode>
-						<RowCode>0</RowCode>
-						<LocationNameCode />
+						<ColumnCode Class="CodeValue">
+							<Code>0</Code>
+						</ColumnCode>
+						<RowCode Class="CodeValue">
+							<Code>0</Code>
+						</RowCode>
+						<LocationNameCode Class="CodeValue">
+							<Code>""</Code>
+						</LocationNameCode>
 						<InitializationType>SPECIFIED_NUMBER</InitializationType>
-						<InitializationDatabaseTableQuery />
+						<InitializationDatabaseTableQuery>
+							<Id>1796004000015</Id>
+							<TableReference />
+						</InitializationDatabaseTableQuery>
 						<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
 						<QuantityColumn />
 					</EmbeddedObject>
 					<EmbeddedObject>
-						<Id>1796004000015</Id>
+						<Id>1796004000019</Id>
 						<Name>selectOutputOut1</Name>
 						<X>2050</X>
 						<Y>800</Y>
@@ -9965,14 +10061,20 @@
 						</Replication>
 						<CollectionType>ARRAY_LIST_BASED</CollectionType>
 						<InitialLocationType>XYZ</InitialLocationType>
-						<XCode>0</XCode>
-						<YCode>0</YCode>
-						<ZCode>0</ZCode>
-						<ColumnCode>0</ColumnCode>
-						<RowCode>0</RowCode>
-						<LocationNameCode />
+						<ColumnCode Class="CodeValue">
+							<Code>0</Code>
+						</ColumnCode>
+						<RowCode Class="CodeValue">
+							<Code>0</Code>
+						</RowCode>
+						<LocationNameCode Class="CodeValue">
+							<Code>""</Code>
+						</LocationNameCode>
 						<InitializationType>SPECIFIED_NUMBER</InitializationType>
-						<InitializationDatabaseTableQuery />
+						<InitializationDatabaseTableQuery>
+							<Id>1796004000020</Id>
+							<TableReference />
+						</InitializationDatabaseTableQuery>
 						<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
 						<QuantityColumn />
 					</EmbeddedObject>
@@ -10348,7 +10450,7 @@
 					</QuantityColumn>
 					</EmbeddedObject>
 					<EmbeddedObject>
-						<Id>1796004000017</Id>
+						<Id>1796004000023</Id>
 						<Name>HRP</Name>
 						<X>2250</X>
 						<Y>800</Y>
@@ -10377,19 +10479,25 @@
 						</Replication>
 						<CollectionType>ARRAY_LIST_BASED</CollectionType>
 						<InitialLocationType>XYZ</InitialLocationType>
-						<XCode>0</XCode>
-						<YCode>0</YCode>
-						<ZCode>0</ZCode>
-						<ColumnCode>0</ColumnCode>
-						<RowCode>0</RowCode>
-						<LocationNameCode />
+						<ColumnCode Class="CodeValue">
+							<Code>0</Code>
+						</ColumnCode>
+						<RowCode Class="CodeValue">
+							<Code>0</Code>
+						</RowCode>
+						<LocationNameCode Class="CodeValue">
+							<Code>""</Code>
+						</LocationNameCode>
 						<InitializationType>SPECIFIED_NUMBER</InitializationType>
-						<InitializationDatabaseTableQuery />
+						<InitializationDatabaseTableQuery>
+							<Id>1796004000024</Id>
+							<TableReference />
+						</InitializationDatabaseTableQuery>
 						<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
 						<QuantityColumn />
 					</EmbeddedObject>
 					<EmbeddedObject>
-						<Id>1796004000021</Id>
+						<Id>1796004000028</Id>
 						<Name>selectOutputOut2</Name>
 						<X>2050</X>
 						<Y>880</Y>
@@ -10430,14 +10538,20 @@
 						</Replication>
 						<CollectionType>ARRAY_LIST_BASED</CollectionType>
 						<InitialLocationType>XYZ</InitialLocationType>
-						<XCode>0</XCode>
-						<YCode>0</YCode>
-						<ZCode>0</ZCode>
-						<ColumnCode>0</ColumnCode>
-						<RowCode>0</RowCode>
-						<LocationNameCode />
+						<ColumnCode Class="CodeValue">
+							<Code>0</Code>
+						</ColumnCode>
+						<RowCode Class="CodeValue">
+							<Code>0</Code>
+						</RowCode>
+						<LocationNameCode Class="CodeValue">
+							<Code>""</Code>
+						</LocationNameCode>
 						<InitializationType>SPECIFIED_NUMBER</InitializationType>
-						<InitializationDatabaseTableQuery />
+						<InitializationDatabaseTableQuery>
+							<Id>1796004000029</Id>
+							<TableReference />
+						</InitializationDatabaseTableQuery>
 						<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
 						<QuantityColumn />
 					</EmbeddedObject>
@@ -10813,7 +10927,7 @@
 					</QuantityColumn>
 					</EmbeddedObject>
 					<EmbeddedObject>
-						<Id>1796004000023</Id>
+						<Id>1796004000032</Id>
 						<Name>CRFH</Name>
 						<X>2250</X>
 						<Y>880</Y>
@@ -10842,19 +10956,25 @@
 						</Replication>
 						<CollectionType>ARRAY_LIST_BASED</CollectionType>
 						<InitialLocationType>XYZ</InitialLocationType>
-						<XCode>0</XCode>
-						<YCode>0</YCode>
-						<ZCode>0</ZCode>
-						<ColumnCode>0</ColumnCode>
-						<RowCode>0</RowCode>
-						<LocationNameCode />
+						<ColumnCode Class="CodeValue">
+							<Code>0</Code>
+						</ColumnCode>
+						<RowCode Class="CodeValue">
+							<Code>0</Code>
+						</RowCode>
+						<LocationNameCode Class="CodeValue">
+							<Code>""</Code>
+						</LocationNameCode>
 						<InitializationType>SPECIFIED_NUMBER</InitializationType>
-						<InitializationDatabaseTableQuery />
+						<InitializationDatabaseTableQuery>
+							<Id>1796004000033</Id>
+							<TableReference />
+						</InitializationDatabaseTableQuery>
 						<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
 						<QuantityColumn />
 					</EmbeddedObject>
 					<EmbeddedObject>
-						<Id>1796004000027</Id>
+						<Id>1796004000037</Id>
 						<Name>selectOutputOut3</Name>
 						<X>2050</X>
 						<Y>960</Y>
@@ -10895,14 +11015,20 @@
 						</Replication>
 						<CollectionType>ARRAY_LIST_BASED</CollectionType>
 						<InitialLocationType>XYZ</InitialLocationType>
-						<XCode>0</XCode>
-						<YCode>0</YCode>
-						<ZCode>0</ZCode>
-						<ColumnCode>0</ColumnCode>
-						<RowCode>0</RowCode>
-						<LocationNameCode />
+						<ColumnCode Class="CodeValue">
+							<Code>0</Code>
+						</ColumnCode>
+						<RowCode Class="CodeValue">
+							<Code>0</Code>
+						</RowCode>
+						<LocationNameCode Class="CodeValue">
+							<Code>""</Code>
+						</LocationNameCode>
 						<InitializationType>SPECIFIED_NUMBER</InitializationType>
-						<InitializationDatabaseTableQuery />
+						<InitializationDatabaseTableQuery>
+							<Id>1796004000038</Id>
+							<TableReference />
+						</InitializationDatabaseTableQuery>
 						<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
 						<QuantityColumn />
 					</EmbeddedObject>
@@ -11278,7 +11404,7 @@
 					</QuantityColumn>
 					</EmbeddedObject>
 					<EmbeddedObject>
-						<Id>1796004000029</Id>
+						<Id>1796004000041</Id>
 						<Name>CRFP</Name>
 						<X>2250</X>
 						<Y>960</Y>
@@ -11307,19 +11433,25 @@
 						</Replication>
 						<CollectionType>ARRAY_LIST_BASED</CollectionType>
 						<InitialLocationType>XYZ</InitialLocationType>
-						<XCode>0</XCode>
-						<YCode>0</YCode>
-						<ZCode>0</ZCode>
-						<ColumnCode>0</ColumnCode>
-						<RowCode>0</RowCode>
-						<LocationNameCode />
+						<ColumnCode Class="CodeValue">
+							<Code>0</Code>
+						</ColumnCode>
+						<RowCode Class="CodeValue">
+							<Code>0</Code>
+						</RowCode>
+						<LocationNameCode Class="CodeValue">
+							<Code>""</Code>
+						</LocationNameCode>
 						<InitializationType>SPECIFIED_NUMBER</InitializationType>
-						<InitializationDatabaseTableQuery />
+						<InitializationDatabaseTableQuery>
+							<Id>1796004000042</Id>
+							<TableReference />
+						</InitializationDatabaseTableQuery>
 						<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
 						<QuantityColumn />
 					</EmbeddedObject>
 					<EmbeddedObject>
-						<Id>1796004000033</Id>
+						<Id>1796004000046</Id>
 						<Name>selectOutputOut4</Name>
 						<X>2050</X>
 						<Y>1040</Y>
@@ -11360,14 +11492,20 @@
 						</Replication>
 						<CollectionType>ARRAY_LIST_BASED</CollectionType>
 						<InitialLocationType>XYZ</InitialLocationType>
-						<XCode>0</XCode>
-						<YCode>0</YCode>
-						<ZCode>0</ZCode>
-						<ColumnCode>0</ColumnCode>
-						<RowCode>0</RowCode>
-						<LocationNameCode />
+						<ColumnCode Class="CodeValue">
+							<Code>0</Code>
+						</ColumnCode>
+						<RowCode Class="CodeValue">
+							<Code>0</Code>
+						</RowCode>
+						<LocationNameCode Class="CodeValue">
+							<Code>""</Code>
+						</LocationNameCode>
 						<InitializationType>SPECIFIED_NUMBER</InitializationType>
-						<InitializationDatabaseTableQuery />
+						<InitializationDatabaseTableQuery>
+							<Id>1796004000047</Id>
+							<TableReference />
+						</InitializationDatabaseTableQuery>
 						<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
 						<QuantityColumn />
 					</EmbeddedObject>
@@ -11743,7 +11881,7 @@
 					</QuantityColumn>
 					</EmbeddedObject>
 					<EmbeddedObject>
-						<Id>1796004000035</Id>
+						<Id>1796004000050</Id>
 						<Name>GIGA</Name>
 						<X>2250</X>
 						<Y>1040</Y>
@@ -11772,14 +11910,20 @@
 						</Replication>
 						<CollectionType>ARRAY_LIST_BASED</CollectionType>
 						<InitialLocationType>XYZ</InitialLocationType>
-						<XCode>0</XCode>
-						<YCode>0</YCode>
-						<ZCode>0</ZCode>
-						<ColumnCode>0</ColumnCode>
-						<RowCode>0</RowCode>
-						<LocationNameCode />
+						<ColumnCode Class="CodeValue">
+							<Code>0</Code>
+						</ColumnCode>
+						<RowCode Class="CodeValue">
+							<Code>0</Code>
+						</RowCode>
+						<LocationNameCode Class="CodeValue">
+							<Code>""</Code>
+						</LocationNameCode>
 						<InitializationType>SPECIFIED_NUMBER</InitializationType>
-						<InitializationDatabaseTableQuery />
+						<InitializationDatabaseTableQuery>
+							<Id>1796004000051</Id>
+							<TableReference />
+						</InitializationDatabaseTableQuery>
 						<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
 						<QuantityColumn />
 					</EmbeddedObject>
@@ -12050,14 +12194,20 @@
 						</Replication>
 						<CollectionType>ARRAY_LIST_BASED</CollectionType>
 						<InitialLocationType>XYZ</InitialLocationType>
-						<XCode>0</XCode>
-						<YCode>0</YCode>
-						<ZCode>0</ZCode>
-						<ColumnCode>0</ColumnCode>
-						<RowCode>0</RowCode>
-						<LocationNameCode />
+						<ColumnCode Class="CodeValue">
+							<Code>0</Code>
+						</ColumnCode>
+						<RowCode Class="CodeValue">
+							<Code>0</Code>
+						</RowCode>
+						<LocationNameCode Class="CodeValue">
+							<Code>""</Code>
+						</LocationNameCode>
 						<InitializationType>SPECIFIED_NUMBER</InitializationType>
-						<InitializationDatabaseTableQuery />
+						<InitializationDatabaseTableQuery>
+							<Id>1796006000004</Id>
+							<TableReference />
+						</InitializationDatabaseTableQuery>
 						<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
 						<QuantityColumn />
 					</EmbeddedObject>
@@ -12280,7 +12430,7 @@
 					</QuantityColumn>
 					</EmbeddedObject>
 					<EmbeddedObject>
-						<Id>1796006000005</Id>
+						<Id>1796006000007</Id>
 						<Name>Maintenance</Name>
 						<X>280</X>
 						<Y>1180</Y>
@@ -12316,14 +12466,20 @@
 						</Replication>
 						<CollectionType>ARRAY_LIST_BASED</CollectionType>
 						<InitialLocationType>XYZ</InitialLocationType>
-						<XCode>0</XCode>
-						<YCode>0</YCode>
-						<ZCode>0</ZCode>
-						<ColumnCode>0</ColumnCode>
-						<RowCode>0</RowCode>
-						<LocationNameCode />
+						<ColumnCode Class="CodeValue">
+							<Code>0</Code>
+						</ColumnCode>
+						<RowCode Class="CodeValue">
+							<Code>0</Code>
+						</RowCode>
+						<LocationNameCode Class="CodeValue">
+							<Code>""</Code>
+						</LocationNameCode>
 						<InitializationType>SPECIFIED_NUMBER</InitializationType>
-						<InitializationDatabaseTableQuery />
+						<InitializationDatabaseTableQuery>
+							<Id>1796006000008</Id>
+							<TableReference />
+						</InitializationDatabaseTableQuery>
 						<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
 						<QuantityColumn />
 					</EmbeddedObject>
@@ -12423,7 +12579,7 @@
 					</QuantityColumn>
 					</EmbeddedObject>
 					<EmbeddedObject>
-						<Id>1796006000007</Id>
+						<Id>1796006000011</Id>
 						<Name>MaintDone</Name>
 						<X>520</X>
 						<Y>1180</Y>
@@ -12445,19 +12601,25 @@
 						</Replication>
 						<CollectionType>ARRAY_LIST_BASED</CollectionType>
 						<InitialLocationType>XYZ</InitialLocationType>
-						<XCode>0</XCode>
-						<YCode>0</YCode>
-						<ZCode>0</ZCode>
-						<ColumnCode>0</ColumnCode>
-						<RowCode>0</RowCode>
-						<LocationNameCode />
+						<ColumnCode Class="CodeValue">
+							<Code>0</Code>
+						</ColumnCode>
+						<RowCode Class="CodeValue">
+							<Code>0</Code>
+						</RowCode>
+						<LocationNameCode Class="CodeValue">
+							<Code>""</Code>
+						</LocationNameCode>
 						<InitializationType>SPECIFIED_NUMBER</InitializationType>
-						<InitializationDatabaseTableQuery />
+						<InitializationDatabaseTableQuery>
+							<Id>1796006000012</Id>
+							<TableReference />
+						</InitializationDatabaseTableQuery>
 						<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
 						<QuantityColumn />
 					</EmbeddedObject>
 					<EmbeddedObject>
-						<Id>1796006000035</Id>
+						<Id>1796006000040</Id>
 						<Name>refurbishing</Name>
 						<X>40</X>
 						<Y>1260</Y>
@@ -12479,14 +12641,20 @@
 						</Replication>
 						<CollectionType>ARRAY_LIST_BASED</CollectionType>
 						<InitialLocationType>XYZ</InitialLocationType>
-						<XCode>0</XCode>
-						<YCode>0</YCode>
-						<ZCode>0</ZCode>
-						<ColumnCode>0</ColumnCode>
-						<RowCode>0</RowCode>
-						<LocationNameCode />
+						<ColumnCode Class="CodeValue">
+							<Code>0</Code>
+						</ColumnCode>
+						<RowCode Class="CodeValue">
+							<Code>0</Code>
+						</RowCode>
+						<LocationNameCode Class="CodeValue">
+							<Code>""</Code>
+						</LocationNameCode>
 						<InitializationType>SPECIFIED_NUMBER</InitializationType>
-						<InitializationDatabaseTableQuery />
+						<InitializationDatabaseTableQuery>
+							<Id>1796006000041</Id>
+							<TableReference />
+						</InitializationDatabaseTableQuery>
 						<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
 						<QuantityColumn />
 					</EmbeddedObject>
@@ -14084,17 +14252,130 @@
 											<QuantityColumn>
 						</QuantityColumn>
 										</EmbeddedObject>
-										<ZHeight>10</ZHeight>
-										<LineWidth>1</LineWidth>
 										<LineColor>-14774017</LineColor>
+										<FillColor />
+										<LineWidth>1</LineWidth>
 										<LineMaterial>null</LineMaterial>
+										<FillMaterial>null</FillMaterial>
 										<LineStyle>DASHED</LineStyle>
+										<AttractorsLayout>random</AttractorsLayout>
+										<Presentation>
+											<Attractor>
+												<Id>1796009000003</Id>
+												<Name>attrNodeReceiving1</Name>
+												<X>485</X>
+												<Y>260</Y>
+												<Label>
+													<X>10</X>
+													<Y>0</Y>
+												</Label>
+												<PublicFlag>true</PublicFlag>
+												<PresentationFlag>true</PresentationFlag>
+												<ShowLabel>false</ShowLabel>
+												<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+												<Z>0</Z>
+												<Rotation>0.0</Rotation>
+											</Attractor>
+											<Attractor>
+												<Id>1796009000004</Id>
+												<Name>attrNodeReceiving2</Name>
+												<X>495</X>
+												<Y>260</Y>
+												<Label>
+													<X>10</X>
+													<Y>0</Y>
+												</Label>
+												<PublicFlag>true</PublicFlag>
+												<PresentationFlag>true</PresentationFlag>
+												<ShowLabel>false</ShowLabel>
+												<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+												<Z>0</Z>
+												<Rotation>0.0</Rotation>
+											</Attractor>
+											<Attractor>
+												<Id>1796009000005</Id>
+												<Name>attrNodeReceiving3</Name>
+												<X>505</X>
+												<Y>260</Y>
+												<Label>
+													<X>10</X>
+													<Y>0</Y>
+												</Label>
+												<PublicFlag>true</PublicFlag>
+												<PresentationFlag>true</PresentationFlag>
+												<ShowLabel>false</ShowLabel>
+												<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+												<Z>0</Z>
+												<Rotation>0.0</Rotation>
+											</Attractor>
+											<Attractor>
+												<Id>1796009000006</Id>
+												<Name>attrNodeReceiving4</Name>
+												<X>515</X>
+												<Y>260</Y>
+												<Label>
+													<X>10</X>
+													<Y>0</Y>
+												</Label>
+												<PublicFlag>true</PublicFlag>
+												<PresentationFlag>true</PresentationFlag>
+												<ShowLabel>false</ShowLabel>
+												<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+												<Z>0</Z>
+												<Rotation>0.0</Rotation>
+											</Attractor>
+											<Attractor>
+												<Id>1796009000007</Id>
+												<Name>attrNodeReceiving5</Name>
+												<X>525</X>
+												<Y>260</Y>
+												<Label>
+													<X>10</X>
+													<Y>0</Y>
+												</Label>
+												<PublicFlag>true</PublicFlag>
+												<PresentationFlag>true</PresentationFlag>
+												<ShowLabel>false</ShowLabel>
+												<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+												<Z>0</Z>
+												<Rotation>0.0</Rotation>
+											</Attractor>
+											<Attractor>
+												<Id>1796009000008</Id>
+												<Name>attrNodeReceiving6</Name>
+												<X>535</X>
+												<Y>260</Y>
+												<Label>
+													<X>10</X>
+													<Y>0</Y>
+												</Label>
+												<PublicFlag>true</PublicFlag>
+												<PresentationFlag>true</PresentationFlag>
+												<ShowLabel>false</ShowLabel>
+												<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+												<Z>0</Z>
+												<Rotation>0.0</Rotation>
+											</Attractor>
+										</Presentation>
+										<Sloped>false</Sloped>
+										<Slope>
+											<Id>1796009000002</Id>
+											<Name>NodeInputToEAF</Name>
+											<X>0</X>
+											<Y>10</Y>
+											<PublicFlag>false</PublicFlag>
+											<PresentationFlag>true</PresentationFlag>
+											<ShowLabel>true</ShowLabel>
+											<Dx>20</Dx>
+											<Dy>0</Dy>
+											<Dz>0</Dz>
+											<AngleX>30</AngleX>
+											<AngleZ>0</AngleZ>
+											<SlopeType>angle</SlopeType>
+										</Slope>
 										<Width>60</Width>
 										<Height>60</Height>
 										<Rotation>0.0</Rotation>
-										<FillColor>-1</FillColor>
-										<FillMaterial>null</FillMaterial>
-										<AttractorsCount>6</AttractorsCount>
 									</RectangleNode>
 									<RectangleNode>
 										<Id>1796003000002</Id>
@@ -14195,17 +14476,66 @@
 											<QuantityColumn>
 						</QuantityColumn>
 										</EmbeddedObject>
-										<ZHeight>10</ZHeight>
-										<LineWidth>1</LineWidth>
 										<LineColor>-14774017</LineColor>
+										<FillColor />
+										<LineWidth>1</LineWidth>
 										<LineMaterial>null</LineMaterial>
+										<FillMaterial>null</FillMaterial>
 										<LineStyle>DASHED</LineStyle>
+										<AttractorsLayout>random</AttractorsLayout>
+										<Presentation>
+											<Attractor>
+												<Id>1796009000010</Id>
+												<Name>attrNodeInputPLTCM1</Name>
+												<X>592</X>
+												<Y>205</Y>
+												<Label>
+													<X>10</X>
+													<Y>0</Y>
+												</Label>
+												<PublicFlag>true</PublicFlag>
+												<PresentationFlag>true</PresentationFlag>
+												<ShowLabel>false</ShowLabel>
+												<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+												<Z>0</Z>
+												<Rotation>0.0</Rotation>
+											</Attractor>
+											<Attractor>
+												<Id>1796009000011</Id>
+												<Name>attrNodeInputPLTCM2</Name>
+												<X>617</X>
+												<Y>205</Y>
+												<Label>
+													<X>10</X>
+													<Y>0</Y>
+												</Label>
+												<PublicFlag>true</PublicFlag>
+												<PresentationFlag>true</PresentationFlag>
+												<ShowLabel>false</ShowLabel>
+												<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+												<Z>0</Z>
+												<Rotation>0.0</Rotation>
+											</Attractor>
+										</Presentation>
+										<Sloped>false</Sloped>
+										<Slope>
+											<Id>1796009000009</Id>
+											<Name>NodeInputToEAF</Name>
+											<X>0</X>
+											<Y>10</Y>
+											<PublicFlag>false</PublicFlag>
+											<PresentationFlag>true</PresentationFlag>
+											<ShowLabel>true</ShowLabel>
+											<Dx>20</Dx>
+											<Dy>0</Dy>
+											<Dz>0</Dz>
+											<AngleX>30</AngleX>
+											<AngleZ>0</AngleZ>
+											<SlopeType>angle</SlopeType>
+										</Slope>
 										<Width>50</Width>
 										<Height>50</Height>
 										<Rotation>0.0</Rotation>
-										<FillColor>-1</FillColor>
-										<FillMaterial>null</FillMaterial>
-										<AttractorsCount>2</AttractorsCount>
 									</RectangleNode>
 									<RectangleNode>
 										<Id>1796003000003</Id>
@@ -14306,17 +14636,418 @@
 											<QuantityColumn>
 						</QuantityColumn>
 										</EmbeddedObject>
-										<ZHeight>10</ZHeight>
-										<LineWidth>1</LineWidth>
 										<LineColor>-14774017</LineColor>
+										<FillColor />
+										<LineWidth>1</LineWidth>
 										<LineMaterial>null</LineMaterial>
+										<FillMaterial>null</FillMaterial>
 										<LineStyle>DASHED</LineStyle>
+										<AttractorsLayout>random</AttractorsLayout>
+										<Presentation>
+											<Attractor>
+												<Id>1796009000013</Id>
+												<Name>attrNodeBAFCoils1</Name>
+												<X>676</X>
+												<Y>177</Y>
+												<Label>
+													<X>10</X>
+													<Y>0</Y>
+												</Label>
+												<PublicFlag>true</PublicFlag>
+												<PresentationFlag>true</PresentationFlag>
+												<ShowLabel>false</ShowLabel>
+												<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+												<Z>0</Z>
+												<Rotation>0.0</Rotation>
+											</Attractor>
+											<Attractor>
+												<Id>1796009000014</Id>
+												<Name>attrNodeBAFCoils2</Name>
+												<X>690</X>
+												<Y>177</Y>
+												<Label>
+													<X>10</X>
+													<Y>0</Y>
+												</Label>
+												<PublicFlag>true</PublicFlag>
+												<PresentationFlag>true</PresentationFlag>
+												<ShowLabel>false</ShowLabel>
+												<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+												<Z>0</Z>
+												<Rotation>0.0</Rotation>
+											</Attractor>
+											<Attractor>
+												<Id>1796009000015</Id>
+												<Name>attrNodeBAFCoils3</Name>
+												<X>703</X>
+												<Y>177</Y>
+												<Label>
+													<X>10</X>
+													<Y>0</Y>
+												</Label>
+												<PublicFlag>true</PublicFlag>
+												<PresentationFlag>true</PresentationFlag>
+												<ShowLabel>false</ShowLabel>
+												<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+												<Z>0</Z>
+												<Rotation>0.0</Rotation>
+											</Attractor>
+											<Attractor>
+												<Id>1796009000016</Id>
+												<Name>attrNodeBAFCoils4</Name>
+												<X>716</X>
+												<Y>177</Y>
+												<Label>
+													<X>10</X>
+													<Y>0</Y>
+												</Label>
+												<PublicFlag>true</PublicFlag>
+												<PresentationFlag>true</PresentationFlag>
+												<ShowLabel>false</ShowLabel>
+												<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+												<Z>0</Z>
+												<Rotation>0.0</Rotation>
+											</Attractor>
+											<Attractor>
+												<Id>1796009000017</Id>
+												<Name>attrNodeBAFCoils5</Name>
+												<X>730</X>
+												<Y>177</Y>
+												<Label>
+													<X>10</X>
+													<Y>0</Y>
+												</Label>
+												<PublicFlag>true</PublicFlag>
+												<PresentationFlag>true</PresentationFlag>
+												<ShowLabel>false</ShowLabel>
+												<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+												<Z>0</Z>
+												<Rotation>0.0</Rotation>
+											</Attractor>
+											<Attractor>
+												<Id>1796009000018</Id>
+												<Name>attrNodeBAFCoils6</Name>
+												<X>743</X>
+												<Y>177</Y>
+												<Label>
+													<X>10</X>
+													<Y>0</Y>
+												</Label>
+												<PublicFlag>true</PublicFlag>
+												<PresentationFlag>true</PresentationFlag>
+												<ShowLabel>false</ShowLabel>
+												<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+												<Z>0</Z>
+												<Rotation>0.0</Rotation>
+											</Attractor>
+											<Attractor>
+												<Id>1796009000019</Id>
+												<Name>attrNodeBAFCoils7</Name>
+												<X>676</X>
+												<Y>192</Y>
+												<Label>
+													<X>10</X>
+													<Y>0</Y>
+												</Label>
+												<PublicFlag>true</PublicFlag>
+												<PresentationFlag>true</PresentationFlag>
+												<ShowLabel>false</ShowLabel>
+												<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+												<Z>0</Z>
+												<Rotation>0.0</Rotation>
+											</Attractor>
+											<Attractor>
+												<Id>1796009000020</Id>
+												<Name>attrNodeBAFCoils8</Name>
+												<X>690</X>
+												<Y>192</Y>
+												<Label>
+													<X>10</X>
+													<Y>0</Y>
+												</Label>
+												<PublicFlag>true</PublicFlag>
+												<PresentationFlag>true</PresentationFlag>
+												<ShowLabel>false</ShowLabel>
+												<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+												<Z>0</Z>
+												<Rotation>0.0</Rotation>
+											</Attractor>
+											<Attractor>
+												<Id>1796009000021</Id>
+												<Name>attrNodeBAFCoils9</Name>
+												<X>703</X>
+												<Y>192</Y>
+												<Label>
+													<X>10</X>
+													<Y>0</Y>
+												</Label>
+												<PublicFlag>true</PublicFlag>
+												<PresentationFlag>true</PresentationFlag>
+												<ShowLabel>false</ShowLabel>
+												<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+												<Z>0</Z>
+												<Rotation>0.0</Rotation>
+											</Attractor>
+											<Attractor>
+												<Id>1796009000022</Id>
+												<Name>attrNodeBAFCoils10</Name>
+												<X>716</X>
+												<Y>192</Y>
+												<Label>
+													<X>10</X>
+													<Y>0</Y>
+												</Label>
+												<PublicFlag>true</PublicFlag>
+												<PresentationFlag>true</PresentationFlag>
+												<ShowLabel>false</ShowLabel>
+												<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+												<Z>0</Z>
+												<Rotation>0.0</Rotation>
+											</Attractor>
+											<Attractor>
+												<Id>1796009000023</Id>
+												<Name>attrNodeBAFCoils11</Name>
+												<X>730</X>
+												<Y>192</Y>
+												<Label>
+													<X>10</X>
+													<Y>0</Y>
+												</Label>
+												<PublicFlag>true</PublicFlag>
+												<PresentationFlag>true</PresentationFlag>
+												<ShowLabel>false</ShowLabel>
+												<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+												<Z>0</Z>
+												<Rotation>0.0</Rotation>
+											</Attractor>
+											<Attractor>
+												<Id>1796009000024</Id>
+												<Name>attrNodeBAFCoils12</Name>
+												<X>743</X>
+												<Y>192</Y>
+												<Label>
+													<X>10</X>
+													<Y>0</Y>
+												</Label>
+												<PublicFlag>true</PublicFlag>
+												<PresentationFlag>true</PresentationFlag>
+												<ShowLabel>false</ShowLabel>
+												<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+												<Z>0</Z>
+												<Rotation>0.0</Rotation>
+											</Attractor>
+											<Attractor>
+												<Id>1796009000025</Id>
+												<Name>attrNodeBAFCoils13</Name>
+												<X>676</X>
+												<Y>207</Y>
+												<Label>
+													<X>10</X>
+													<Y>0</Y>
+												</Label>
+												<PublicFlag>true</PublicFlag>
+												<PresentationFlag>true</PresentationFlag>
+												<ShowLabel>false</ShowLabel>
+												<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+												<Z>0</Z>
+												<Rotation>0.0</Rotation>
+											</Attractor>
+											<Attractor>
+												<Id>1796009000026</Id>
+												<Name>attrNodeBAFCoils14</Name>
+												<X>690</X>
+												<Y>207</Y>
+												<Label>
+													<X>10</X>
+													<Y>0</Y>
+												</Label>
+												<PublicFlag>true</PublicFlag>
+												<PresentationFlag>true</PresentationFlag>
+												<ShowLabel>false</ShowLabel>
+												<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+												<Z>0</Z>
+												<Rotation>0.0</Rotation>
+											</Attractor>
+											<Attractor>
+												<Id>1796009000027</Id>
+												<Name>attrNodeBAFCoils15</Name>
+												<X>703</X>
+												<Y>207</Y>
+												<Label>
+													<X>10</X>
+													<Y>0</Y>
+												</Label>
+												<PublicFlag>true</PublicFlag>
+												<PresentationFlag>true</PresentationFlag>
+												<ShowLabel>false</ShowLabel>
+												<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+												<Z>0</Z>
+												<Rotation>0.0</Rotation>
+											</Attractor>
+											<Attractor>
+												<Id>1796009000028</Id>
+												<Name>attrNodeBAFCoils16</Name>
+												<X>716</X>
+												<Y>207</Y>
+												<Label>
+													<X>10</X>
+													<Y>0</Y>
+												</Label>
+												<PublicFlag>true</PublicFlag>
+												<PresentationFlag>true</PresentationFlag>
+												<ShowLabel>false</ShowLabel>
+												<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+												<Z>0</Z>
+												<Rotation>0.0</Rotation>
+											</Attractor>
+											<Attractor>
+												<Id>1796009000029</Id>
+												<Name>attrNodeBAFCoils17</Name>
+												<X>730</X>
+												<Y>207</Y>
+												<Label>
+													<X>10</X>
+													<Y>0</Y>
+												</Label>
+												<PublicFlag>true</PublicFlag>
+												<PresentationFlag>true</PresentationFlag>
+												<ShowLabel>false</ShowLabel>
+												<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+												<Z>0</Z>
+												<Rotation>0.0</Rotation>
+											</Attractor>
+											<Attractor>
+												<Id>1796009000030</Id>
+												<Name>attrNodeBAFCoils18</Name>
+												<X>743</X>
+												<Y>207</Y>
+												<Label>
+													<X>10</X>
+													<Y>0</Y>
+												</Label>
+												<PublicFlag>true</PublicFlag>
+												<PresentationFlag>true</PresentationFlag>
+												<ShowLabel>false</ShowLabel>
+												<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+												<Z>0</Z>
+												<Rotation>0.0</Rotation>
+											</Attractor>
+											<Attractor>
+												<Id>1796009000031</Id>
+												<Name>attrNodeBAFCoils19</Name>
+												<X>676</X>
+												<Y>222</Y>
+												<Label>
+													<X>10</X>
+													<Y>0</Y>
+												</Label>
+												<PublicFlag>true</PublicFlag>
+												<PresentationFlag>true</PresentationFlag>
+												<ShowLabel>false</ShowLabel>
+												<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+												<Z>0</Z>
+												<Rotation>0.0</Rotation>
+											</Attractor>
+											<Attractor>
+												<Id>1796009000032</Id>
+												<Name>attrNodeBAFCoils20</Name>
+												<X>690</X>
+												<Y>222</Y>
+												<Label>
+													<X>10</X>
+													<Y>0</Y>
+												</Label>
+												<PublicFlag>true</PublicFlag>
+												<PresentationFlag>true</PresentationFlag>
+												<ShowLabel>false</ShowLabel>
+												<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+												<Z>0</Z>
+												<Rotation>0.0</Rotation>
+											</Attractor>
+											<Attractor>
+												<Id>1796009000033</Id>
+												<Name>attrNodeBAFCoils21</Name>
+												<X>703</X>
+												<Y>222</Y>
+												<Label>
+													<X>10</X>
+													<Y>0</Y>
+												</Label>
+												<PublicFlag>true</PublicFlag>
+												<PresentationFlag>true</PresentationFlag>
+												<ShowLabel>false</ShowLabel>
+												<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+												<Z>0</Z>
+												<Rotation>0.0</Rotation>
+											</Attractor>
+											<Attractor>
+												<Id>1796009000034</Id>
+												<Name>attrNodeBAFCoils22</Name>
+												<X>716</X>
+												<Y>222</Y>
+												<Label>
+													<X>10</X>
+													<Y>0</Y>
+												</Label>
+												<PublicFlag>true</PublicFlag>
+												<PresentationFlag>true</PresentationFlag>
+												<ShowLabel>false</ShowLabel>
+												<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+												<Z>0</Z>
+												<Rotation>0.0</Rotation>
+											</Attractor>
+											<Attractor>
+												<Id>1796009000035</Id>
+												<Name>attrNodeBAFCoils23</Name>
+												<X>730</X>
+												<Y>222</Y>
+												<Label>
+													<X>10</X>
+													<Y>0</Y>
+												</Label>
+												<PublicFlag>true</PublicFlag>
+												<PresentationFlag>true</PresentationFlag>
+												<ShowLabel>false</ShowLabel>
+												<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+												<Z>0</Z>
+												<Rotation>0.0</Rotation>
+											</Attractor>
+											<Attractor>
+												<Id>1796009000036</Id>
+												<Name>attrNodeBAFCoils24</Name>
+												<X>743</X>
+												<Y>222</Y>
+												<Label>
+													<X>10</X>
+													<Y>0</Y>
+												</Label>
+												<PublicFlag>true</PublicFlag>
+												<PresentationFlag>true</PresentationFlag>
+												<ShowLabel>false</ShowLabel>
+												<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+												<Z>0</Z>
+												<Rotation>0.0</Rotation>
+											</Attractor>
+										</Presentation>
+										<Sloped>false</Sloped>
+										<Slope>
+											<Id>1796009000012</Id>
+											<Name>NodeInputToEAF</Name>
+											<X>0</X>
+											<Y>10</Y>
+											<PublicFlag>false</PublicFlag>
+											<PresentationFlag>true</PresentationFlag>
+											<ShowLabel>true</ShowLabel>
+											<Dx>20</Dx>
+											<Dy>0</Dy>
+											<Dz>0</Dz>
+											<AngleX>30</AngleX>
+											<AngleZ>0</AngleZ>
+											<SlopeType>angle</SlopeType>
+										</Slope>
 										<Width>80</Width>
 										<Height>60</Height>
 										<Rotation>0.0</Rotation>
-										<FillColor>-1</FillColor>
-										<FillMaterial>null</FillMaterial>
-										<AttractorsCount>24</AttractorsCount>
 									</RectangleNode>
 									<RectangleNode>
 										<Id>1796003000004</Id>
@@ -14417,17 +15148,50 @@
 											<QuantityColumn>
 						</QuantityColumn>
 										</EmbeddedObject>
-										<ZHeight>10</ZHeight>
-										<LineWidth>1</LineWidth>
 										<LineColor>-14774017</LineColor>
+										<FillColor />
+										<LineWidth>1</LineWidth>
 										<LineMaterial>null</LineMaterial>
+										<FillMaterial>null</FillMaterial>
 										<LineStyle>DASHED</LineStyle>
+										<AttractorsLayout>random</AttractorsLayout>
+										<Presentation>
+											<Attractor>
+												<Id>1796009000038</Id>
+												<Name>attrNodeInputSPM1</Name>
+												<X>815</X>
+												<Y>205</Y>
+												<Label>
+													<X>10</X>
+													<Y>0</Y>
+												</Label>
+												<PublicFlag>true</PublicFlag>
+												<PresentationFlag>true</PresentationFlag>
+												<ShowLabel>false</ShowLabel>
+												<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+												<Z>0</Z>
+												<Rotation>0.0</Rotation>
+											</Attractor>
+										</Presentation>
+										<Sloped>false</Sloped>
+										<Slope>
+											<Id>1796009000037</Id>
+											<Name>NodeInputToEAF</Name>
+											<X>0</X>
+											<Y>10</Y>
+											<PublicFlag>false</PublicFlag>
+											<PresentationFlag>true</PresentationFlag>
+											<ShowLabel>true</ShowLabel>
+											<Dx>20</Dx>
+											<Dy>0</Dy>
+											<Dz>0</Dz>
+											<AngleX>30</AngleX>
+											<AngleZ>0</AngleZ>
+											<SlopeType>angle</SlopeType>
+										</Slope>
 										<Width>50</Width>
 										<Height>50</Height>
 										<Rotation>0.0</Rotation>
-										<FillColor>-1</FillColor>
-										<FillMaterial>null</FillMaterial>
-										<AttractorsCount>1</AttractorsCount>
 									</RectangleNode>
 									<RectangleNode>
 										<Id>1796003000005</Id>
@@ -14528,17 +15292,82 @@
 											<QuantityColumn>
 						</QuantityColumn>
 										</EmbeddedObject>
-										<ZHeight>10</ZHeight>
-										<LineWidth>1</LineWidth>
 										<LineColor>-14774017</LineColor>
+										<FillColor />
+										<LineWidth>1</LineWidth>
 										<LineMaterial>null</LineMaterial>
+										<FillMaterial>null</FillMaterial>
 										<LineStyle>DASHED</LineStyle>
+										<AttractorsLayout>random</AttractorsLayout>
+										<Presentation>
+											<Attractor>
+												<Id>1796009000040</Id>
+												<Name>attrNodeInputCAL1</Name>
+												<X>680</X>
+												<Y>295</Y>
+												<Label>
+													<X>10</X>
+													<Y>0</Y>
+												</Label>
+												<PublicFlag>true</PublicFlag>
+												<PresentationFlag>true</PresentationFlag>
+												<ShowLabel>false</ShowLabel>
+												<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+												<Z>0</Z>
+												<Rotation>0.0</Rotation>
+											</Attractor>
+											<Attractor>
+												<Id>1796009000041</Id>
+												<Name>attrNodeInputCAL2</Name>
+												<X>700</X>
+												<Y>295</Y>
+												<Label>
+													<X>10</X>
+													<Y>0</Y>
+												</Label>
+												<PublicFlag>true</PublicFlag>
+												<PresentationFlag>true</PresentationFlag>
+												<ShowLabel>false</ShowLabel>
+												<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+												<Z>0</Z>
+												<Rotation>0.0</Rotation>
+											</Attractor>
+											<Attractor>
+												<Id>1796009000042</Id>
+												<Name>attrNodeInputCAL3</Name>
+												<X>720</X>
+												<Y>295</Y>
+												<Label>
+													<X>10</X>
+													<Y>0</Y>
+												</Label>
+												<PublicFlag>true</PublicFlag>
+												<PresentationFlag>true</PresentationFlag>
+												<ShowLabel>false</ShowLabel>
+												<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+												<Z>0</Z>
+												<Rotation>0.0</Rotation>
+											</Attractor>
+										</Presentation>
+										<Sloped>false</Sloped>
+										<Slope>
+											<Id>1796009000039</Id>
+											<Name>NodeInputToEAF</Name>
+											<X>0</X>
+											<Y>10</Y>
+											<PublicFlag>false</PublicFlag>
+											<PresentationFlag>true</PresentationFlag>
+											<ShowLabel>true</ShowLabel>
+											<Dx>20</Dx>
+											<Dy>0</Dy>
+											<Dz>0</Dz>
+											<AngleX>30</AngleX>
+											<AngleZ>0</AngleZ>
+											<SlopeType>angle</SlopeType>
+										</Slope>
 										<Width>60</Width>
 										<Height>50</Height>
 										<Rotation>0.0</Rotation>
-										<FillColor>-1</FillColor>
-										<FillMaterial>null</FillMaterial>
-										<AttractorsCount>3</AttractorsCount>
 									</RectangleNode>
 									<Path SourceId="1796003000001" TargetId="1796003000002">
 										<Id>1796003000006</Id>
@@ -14883,17 +15712,34 @@
 											<QuantityColumn>
 						</QuantityColumn>
 										</EmbeddedObject>
-										<ZHeight>10</ZHeight>
-										<LineWidth>1</LineWidth>
 										<LineColor>-14774017</LineColor>
+										<FillColor />
+										<LineWidth>1</LineWidth>
 										<LineMaterial>null</LineMaterial>
+										<FillMaterial>null</FillMaterial>
 										<LineStyle>DASHED</LineStyle>
+										<AttractorsLayout>random</AttractorsLayout>
+										<Presentation>
+				</Presentation>
+										<Sloped>false</Sloped>
+										<Slope>
+											<Id>1796009000043</Id>
+											<Name>NodeInputToEAF</Name>
+											<X>0</X>
+											<Y>10</Y>
+											<PublicFlag>false</PublicFlag>
+											<PresentationFlag>true</PresentationFlag>
+											<ShowLabel>true</ShowLabel>
+											<Dx>20</Dx>
+											<Dy>0</Dy>
+											<Dz>0</Dz>
+											<AngleX>30</AngleX>
+											<AngleZ>0</AngleZ>
+											<SlopeType>angle</SlopeType>
+										</Slope>
 										<Width>100</Width>
 										<Height>200</Height>
 										<Rotation>0.0</Rotation>
-										<FillColor>-1</FillColor>
-										<FillMaterial>null</FillMaterial>
-										<AttractorsCount>0</AttractorsCount>
 									</RectangleNode>
 									<PointNode>
 										<Id>1796004000002</Id>
@@ -15531,7 +16377,7 @@
 								<Alignment>LEFT</Alignment>
 							</Text>
 							<Text>
-								<Id>1796005000036</Id>
+								<Id>1796005000040</Id>
 								<Name>textSlabMean</Name>
 								<X>1530</X>
 								<Y>310</Y>
@@ -17157,7 +18003,7 @@
 					<Function AccessType="default" StaticFunction="false">
 						<ReturnModificator>VOID</ReturnModificator>
 						<ReturnType>void</ReturnType>
-						<Id>1796005000067</Id>
+						<Id>1796005000071</Id>
 						<Name>markStep</Name>
 						<X>820</X>
 						<Y>660</Y>
@@ -17181,7 +18027,7 @@
 					<Function AccessType="default" StaticFunction="false">
 						<ReturnModificator>RETURNS_VALUE</ReturnModificator>
 						<ReturnType>boolean</ReturnType>
-						<Id>1796005000068</Id>
+						<Id>1796005000072</Id>
 						<Name>isProduct</Name>
 						<X>820</X>
 						<Y>700</Y>
@@ -17869,8 +18715,8 @@
 				<Name>coil</Name>
 				<Generic>false</Generic>
 				<GenericParameter>
-					<Id>1796001000099</Id>
-					<Name>1795191968017</Name>
+					<Id>17960020000071</Id>
+					<Name>17960020000071</Name>
 					<GenericParameterValue Class="CodeValue">
 						<Code>T extends Agent</Code>
 					</GenericParameterValue>
@@ -17907,7 +18753,7 @@
 				</AgentProperties>
 				<Variables>
 					<Variable Class="PlainVariable">
-						<Id>1796005000052</Id>
+						<Id>1796005000056</Id>
 						<Name>product</Name>
 						<X>50</X>
 						<Y>50</Y>
@@ -17926,7 +18772,7 @@
 				</Variables>
 				<StatechartElements>
 					<StatechartElement Class="State" ParentState="ROOT_NODE">
-						<Id>1796005000053</Id>
+						<Id>1796005000057</Id>
 						<Name>Cast</Name>
 						<X>200</X>
 						<Y>120</Y>
@@ -17943,7 +18789,7 @@
 						</Properties>
 					</StatechartElement>
 					<StatechartElement Class="State" ParentState="ROOT_NODE">
-						<Id>1796005000054</Id>
+						<Id>1796005000058</Id>
 						<Name>HotMilled</Name>
 						<X>200</X>
 						<Y>190</Y>
@@ -17960,7 +18806,7 @@
 						</Properties>
 					</StatechartElement>
 					<StatechartElement Class="State" ParentState="ROOT_NODE">
-						<Id>1796005000055</Id>
+						<Id>1796005000059</Id>
 						<Name>Pickled</Name>
 						<X>200</X>
 						<Y>260</Y>
@@ -17977,7 +18823,7 @@
 						</Properties>
 					</StatechartElement>
 					<StatechartElement Class="State" ParentState="ROOT_NODE">
-						<Id>1796005000056</Id>
+						<Id>1796005000060</Id>
 						<Name>Sheared</Name>
 						<X>60</X>
 						<Y>340</Y>
@@ -17994,7 +18840,7 @@
 						</Properties>
 					</StatechartElement>
 					<StatechartElement Class="State" ParentState="ROOT_NODE">
-						<Id>1796005000057</Id>
+						<Id>1796005000061</Id>
 						<Name>BatchAnnealed</Name>
 						<X>200</X>
 						<Y>340</Y>
@@ -18011,7 +18857,7 @@
 						</Properties>
 					</StatechartElement>
 					<StatechartElement Class="State" ParentState="ROOT_NODE">
-						<Id>1796005000058</Id>
+						<Id>1796005000062</Id>
 						<Name>SkinPassed</Name>
 						<X>200</X>
 						<Y>420</Y>
@@ -18028,7 +18874,7 @@
 						</Properties>
 					</StatechartElement>
 					<StatechartElement Class="State" ParentState="ROOT_NODE">
-						<Id>1796005000059</Id>
+						<Id>1796005000063</Id>
 						<Name>Galvanized</Name>
 						<X>340</X>
 						<Y>340</Y>
@@ -18045,7 +18891,7 @@
 						</Properties>
 					</StatechartElement>
 					<StatechartElement Class="EntryPoint" ParentState="ROOT_NODE">
-						<Id>1796005000060</Id>
+						<Id>1796005000064</Id>
 						<Name>statechart</Name>
 						<X>260</X>
 						<Y>70</Y>
@@ -18056,7 +18902,7 @@
 						<PublicFlag>false</PublicFlag>
 						<PresentationFlag>true</PresentationFlag>
 						<ShowLabel>true</ShowLabel>
-						<Target>1796005000053</Target>
+						<Target>1796005000057</Target>
 						<Points>
 							<Point>
 								<X>0</X>
@@ -18067,10 +18913,10 @@
 								<Y>40</Y>
 							</Point>
 						</Points>
-						<Properties Target="1796005000053" />
+						<Properties Target="1796005000057" />
 					</StatechartElement>
 					<StatechartElement Class="Transition" ParentState="ROOT_NODE">
-						<Id>1796005000061</Id>
+						<Id>1796005000065</Id>
 						<Name>trMilled</Name>
 						<X>260</X>
 						<Y>155</Y>
@@ -18081,9 +18927,9 @@
 						<PublicFlag>false</PublicFlag>
 						<PresentationFlag>true</PresentationFlag>
 						<ShowLabel>false</ShowLabel>
-						<Source>1796005000053</Source>
-						<Target>1796005000054</Target>
-						<Properties Source="1796005000053" Target="1796005000054" Trigger="message">
+						<Source>1796005000057</Source>
+						<Target>1796005000058</Target>
+						<Properties Source="1796005000057" Target="1796005000058" Trigger="message">
 							<TriggerType>message</TriggerType>
 							<MessageType>String</MessageType>
 							<MessageMode>EQUALS</MessageMode>
@@ -18107,7 +18953,7 @@
 						<IconOffset>30.0</IconOffset>
 					</StatechartElement>
 					<StatechartElement Class="Transition" ParentState="ROOT_NODE">
-						<Id>1796005000062</Id>
+						<Id>1796005000066</Id>
 						<Name>trPickled</Name>
 						<X>260</X>
 						<Y>225</Y>
@@ -18118,9 +18964,9 @@
 						<PublicFlag>false</PublicFlag>
 						<PresentationFlag>true</PresentationFlag>
 						<ShowLabel>false</ShowLabel>
-						<Source>1796005000054</Source>
-						<Target>1796005000055</Target>
-						<Properties Source="1796005000054" Target="1796005000055" Trigger="message">
+						<Source>1796005000058</Source>
+						<Target>1796005000059</Target>
+						<Properties Source="1796005000058" Target="1796005000059" Trigger="message">
 							<TriggerType>message</TriggerType>
 							<MessageType>String</MessageType>
 							<MessageMode>EQUALS</MessageMode>
@@ -18144,7 +18990,7 @@
 						<IconOffset>30.0</IconOffset>
 					</StatechartElement>
 					<StatechartElement Class="Transition" ParentState="ROOT_NODE">
-						<Id>1796005000063</Id>
+						<Id>1796005000067</Id>
 						<Name>trSheared</Name>
 						<X>140</X>
 						<Y>295</Y>
@@ -18155,9 +19001,9 @@
 						<PublicFlag>false</PublicFlag>
 						<PresentationFlag>true</PresentationFlag>
 						<ShowLabel>false</ShowLabel>
-						<Source>1796005000055</Source>
-						<Target>1796005000056</Target>
-						<Properties Source="1796005000055" Target="1796005000056" Trigger="message">
+						<Source>1796005000059</Source>
+						<Target>1796005000060</Target>
+						<Properties Source="1796005000059" Target="1796005000060" Trigger="message">
 							<TriggerType>message</TriggerType>
 							<MessageType>String</MessageType>
 							<MessageMode>EQUALS</MessageMode>
@@ -18181,7 +19027,7 @@
 						<IconOffset>30.0</IconOffset>
 					</StatechartElement>
 					<StatechartElement Class="Transition" ParentState="ROOT_NODE">
-						<Id>1796005000064</Id>
+						<Id>1796005000068</Id>
 						<Name>trBaf</Name>
 						<X>260</X>
 						<Y>295</Y>
@@ -18192,9 +19038,9 @@
 						<PublicFlag>false</PublicFlag>
 						<PresentationFlag>true</PresentationFlag>
 						<ShowLabel>false</ShowLabel>
-						<Source>1796005000055</Source>
-						<Target>1796005000057</Target>
-						<Properties Source="1796005000055" Target="1796005000057" Trigger="message">
+						<Source>1796005000059</Source>
+						<Target>1796005000061</Target>
+						<Properties Source="1796005000059" Target="1796005000061" Trigger="message">
 							<TriggerType>message</TriggerType>
 							<MessageType>String</MessageType>
 							<MessageMode>EQUALS</MessageMode>
@@ -18218,7 +19064,7 @@
 						<IconOffset>30.0</IconOffset>
 					</StatechartElement>
 					<StatechartElement Class="Transition" ParentState="ROOT_NODE">
-						<Id>1796005000065</Id>
+						<Id>1796005000069</Id>
 						<Name>trSpm</Name>
 						<X>260</X>
 						<Y>375</Y>
@@ -18229,9 +19075,9 @@
 						<PublicFlag>false</PublicFlag>
 						<PresentationFlag>true</PresentationFlag>
 						<ShowLabel>false</ShowLabel>
-						<Source>1796005000057</Source>
-						<Target>1796005000058</Target>
-						<Properties Source="1796005000057" Target="1796005000058" Trigger="message">
+						<Source>1796005000061</Source>
+						<Target>1796005000062</Target>
+						<Properties Source="1796005000061" Target="1796005000062" Trigger="message">
 							<TriggerType>message</TriggerType>
 							<MessageType>String</MessageType>
 							<MessageMode>EQUALS</MessageMode>
@@ -18255,7 +19101,7 @@
 						<IconOffset>30.0</IconOffset>
 					</StatechartElement>
 					<StatechartElement Class="Transition" ParentState="ROOT_NODE">
-						<Id>1796005000066</Id>
+						<Id>1796005000070</Id>
 						<Name>trCal</Name>
 						<X>340</X>
 						<Y>295</Y>
@@ -18266,9 +19112,9 @@
 						<PublicFlag>false</PublicFlag>
 						<PresentationFlag>true</PresentationFlag>
 						<ShowLabel>false</ShowLabel>
-						<Source>1796005000055</Source>
-						<Target>1796005000059</Target>
-						<Properties Source="1796005000055" Target="1796005000059" Trigger="message">
+						<Source>1796005000059</Source>
+						<Target>1796005000063</Target>
+						<Properties Source="1796005000059" Target="1796005000063" Trigger="message">
 							<TriggerType>message</TriggerType>
 							<MessageType>String</MessageType>
 							<MessageMode>EQUALS</MessageMode>
@@ -18360,7 +19206,7 @@
 				</EnvironmentProperties>
 				<DatasetsCreationProperties>
 					<AutoCreate>true</AutoCreate>
-					<Id>1796001000100</Id>
+					<Id>1796001000099</Id>
 					<OccurrenceAtTime>true</OccurrenceAtTime>
 					<OccurrenceDate>1795248000000</OccurrenceDate>
 					<OccurrenceTime Class="CodeUnitValue">
@@ -18373,7 +19219,7 @@
 					</RecurrenceCode>
 				</DatasetsCreationProperties>
 				<ScaleRuler>
-					<Id>1796001000101</Id>
+					<Id>1796001000100</Id>
 					<Name>scale</Name>
 					<X>0</X>
 					<Y>-150</Y>
@@ -18392,12 +19238,12 @@
 				<CurrentLevel>1796002000008</CurrentLevel>
 			</ActiveObjectClass>
 			<ActiveObjectClass>
-				<Id>1796006000012</Id>
+				<Id>1796006000017</Id>
 				<Name>Refurbishing</Name>
 				<Generic>false</Generic>
 				<GenericParameter>
-					<Id>1796001000102</Id>
-					<Name>1795191968017</Name>
+					<Id>17960060000171</Id>
+					<Name>17960060000171</Name>
 					<GenericParameterValue Class="CodeValue">
 						<Code>T extends Agent</Code>
 					</GenericParameterValue>
@@ -18434,7 +19280,7 @@
 				</AgentProperties>
 				<Variables>
 					<Variable Class="Parameter">
-						<Id>1796006000014</Id>
+						<Id>1796006000019</Id>
 						<Name>InitialBadSlabs</Name>
 						<X>60</X>
 						<Y>80</Y>
@@ -18453,7 +19299,7 @@
 								<Code>10000</Code>
 							</DefaultValue>
 							<ParameterEditor>
-								<Id>1796006000015</Id>
+								<Id>1796006000020</Id>
 								<EditorContolType>TEXT_BOX</EditorContolType>
 								<MinSliderValue>0</MinSliderValue>
 								<MaxSliderValue>100</MaxSliderValue>
@@ -18462,7 +19308,7 @@
 						</Properties>
 					</Variable>
 					<Variable Class="Parameter">
-						<Id>1796006000016</Id>
+						<Id>1796006000021</Id>
 						<Name>RefurbProductivity</Name>
 						<X>60</X>
 						<Y>140</Y>
@@ -18481,7 +19327,7 @@
 								<Code>0.01</Code>
 							</DefaultValue>
 							<ParameterEditor>
-								<Id>1796006000017</Id>
+								<Id>1796006000022</Id>
 								<EditorContolType>TEXT_BOX</EditorContolType>
 								<MinSliderValue>0</MinSliderValue>
 								<MaxSliderValue>100</MaxSliderValue>
@@ -18490,7 +19336,7 @@
 						</Properties>
 					</Variable>
 					<Variable Class="Parameter">
-						<Id>1796006000018</Id>
+						<Id>1796006000023</Id>
 						<Name>RefurbLearnFactor</Name>
 						<X>60</X>
 						<Y>200</Y>
@@ -18509,7 +19355,7 @@
 								<Code>0.15</Code>
 							</DefaultValue>
 							<ParameterEditor>
-								<Id>1796006000019</Id>
+								<Id>1796006000024</Id>
 								<EditorContolType>TEXT_BOX</EditorContolType>
 								<MinSliderValue>0</MinSliderValue>
 								<MaxSliderValue>100</MaxSliderValue>
@@ -18518,7 +19364,7 @@
 						</Properties>
 					</Variable>
 					<Variable Class="StockVariable">
-						<Id>1796006000020</Id>
+						<Id>1796006000025</Id>
 						<Name>BadSlabs</Name>
 						<X>220</X>
 						<Y>140</Y>
@@ -18538,7 +19384,7 @@
 						</Properties>
 					</Variable>
 					<Variable Class="StockVariable">
-						<Id>1796006000021</Id>
+						<Id>1796006000026</Id>
 						<Name>RefurbishedSlabs</Name>
 						<X>440</X>
 						<Y>140</Y>
@@ -18558,7 +19404,7 @@
 						</Properties>
 					</Variable>
 					<Variable Class="Flow">
-						<Id>1796006000022</Id>
+						<Id>1796006000027</Id>
 						<Name>refurbishingRate</Name>
 						<X>330</X>
 						<Y>140</Y>
@@ -18569,7 +19415,7 @@
 						<PublicFlag>false</PublicFlag>
 						<PresentationFlag>true</PresentationFlag>
 						<ShowLabel>true</ShowLabel>
-						<Properties External="false" Constant="false" Array="false" SourceId="1796006000020" TargetId="1796006000021">
+						<Properties External="false" Constant="false" Array="false" SourceId="1796006000025" TargetId="1796006000026">
 							<Formula>ManualRefurbishing + AutoRefurbishing</Formula>
 							<Color>-4073239</Color>
 							<ValveIndex>1</ValveIndex>
@@ -18590,7 +19436,7 @@
 						</Properties>
 					</Variable>
 					<Variable Class="AuxVariable">
-						<Id>1796006000023</Id>
+						<Id>1796006000028</Id>
 						<Name>TotalBadSlabs</Name>
 						<X>220</X>
 						<Y>60</Y>
@@ -18608,7 +19454,7 @@
 						</Properties>
 					</Variable>
 					<Variable Class="AuxVariable">
-						<Id>1796006000024</Id>
+						<Id>1796006000029</Id>
 						<Name>ManualRefurbishing</Name>
 						<X>220</X>
 						<Y>240</Y>
@@ -18626,7 +19472,7 @@
 						</Properties>
 					</Variable>
 					<Variable Class="AuxVariable">
-						<Id>1796006000025</Id>
+						<Id>1796006000030</Id>
 						<Name>AutoRefurbishing</Name>
 						<X>400</X>
 						<Y>240</Y>
@@ -18651,7 +19497,7 @@
 				<EmbeddedObjects />
 				<Presentation>
 					<Level>
-						<Id>1796006000013</Id>
+						<Id>1796006000018</Id>
 						<Name>level</Name>
 						<X>0</X>
 						<Y>0</Y>
@@ -18659,7 +19505,7 @@
 					</Level>
 				</Presentation>
 				<Dependences>
-					<Link Polarity="null" SourceId="1796006000014" TargetId="1796006000023">
+					<Link Polarity="null" SourceId="1796006000019" TargetId="1796006000028">
 						<Height>20.0</Height>
 						<PolarityType>NONE</PolarityType>
 						<PolarityCustomChar>x</PolarityCustomChar>
@@ -18683,7 +19529,7 @@
 						<LineWidth>1</LineWidth>
 						<Delay>false</Delay>
 					</Link>
-					<Link Polarity="null" SourceId="1796006000016" TargetId="1796006000024">
+					<Link Polarity="null" SourceId="1796006000021" TargetId="1796006000029">
 						<Height>20.0</Height>
 						<PolarityType>NONE</PolarityType>
 						<PolarityCustomChar>x</PolarityCustomChar>
@@ -18692,7 +19538,7 @@
 							<X>100</X>
 							<Y>0</Y>
 						</Direction>
-						<Id>1796001000103</Id>
+						<Id>1796001000101</Id>
 						<Name>link2</Name>
 						<X>400</X>
 						<Y>290</Y>
@@ -18707,7 +19553,7 @@
 						<LineWidth>1</LineWidth>
 						<Delay>false</Delay>
 					</Link>
-					<Link Polarity="null" SourceId="1796006000020" TargetId="1796006000024">
+					<Link Polarity="null" SourceId="1796006000025" TargetId="1796006000029">
 						<Height>20.0</Height>
 						<PolarityType>NONE</PolarityType>
 						<PolarityCustomChar>x</PolarityCustomChar>
@@ -18716,7 +19562,7 @@
 							<X>100</X>
 							<Y>0</Y>
 						</Direction>
-						<Id>1796001000104</Id>
+						<Id>1796001000102</Id>
 						<Name>link3</Name>
 						<X>400</X>
 						<Y>290</Y>
@@ -18731,7 +19577,7 @@
 						<LineWidth>1</LineWidth>
 						<Delay>false</Delay>
 					</Link>
-					<Link Polarity="null" SourceId="1796006000018" TargetId="1796006000025">
+					<Link Polarity="null" SourceId="1796006000023" TargetId="1796006000030">
 						<Height>20.0</Height>
 						<PolarityType>NONE</PolarityType>
 						<PolarityCustomChar>x</PolarityCustomChar>
@@ -18740,7 +19586,7 @@
 							<X>100</X>
 							<Y>0</Y>
 						</Direction>
-						<Id>1796001000105</Id>
+						<Id>1796001000103</Id>
 						<Name>link4</Name>
 						<X>400</X>
 						<Y>290</Y>
@@ -18755,7 +19601,7 @@
 						<LineWidth>1</LineWidth>
 						<Delay>false</Delay>
 					</Link>
-					<Link Polarity="null" SourceId="1796006000021" TargetId="1796006000025">
+					<Link Polarity="null" SourceId="1796006000026" TargetId="1796006000030">
 						<Height>20.0</Height>
 						<PolarityType>NONE</PolarityType>
 						<PolarityCustomChar>x</PolarityCustomChar>
@@ -18764,7 +19610,7 @@
 							<X>100</X>
 							<Y>0</Y>
 						</Direction>
-						<Id>1796001000106</Id>
+						<Id>1796001000104</Id>
 						<Name>link5</Name>
 						<X>400</X>
 						<Y>290</Y>
@@ -18779,7 +19625,7 @@
 						<LineWidth>1</LineWidth>
 						<Delay>false</Delay>
 					</Link>
-					<Link Polarity="null" SourceId="1796006000020" TargetId="1796006000025">
+					<Link Polarity="null" SourceId="1796006000025" TargetId="1796006000030">
 						<Height>20.0</Height>
 						<PolarityType>NONE</PolarityType>
 						<PolarityCustomChar>x</PolarityCustomChar>
@@ -18788,7 +19634,7 @@
 							<X>100</X>
 							<Y>0</Y>
 						</Direction>
-						<Id>1796001000107</Id>
+						<Id>1796001000105</Id>
 						<Name>link6</Name>
 						<X>400</X>
 						<Y>290</Y>
@@ -18803,7 +19649,7 @@
 						<LineWidth>1</LineWidth>
 						<Delay>false</Delay>
 					</Link>
-					<Link Polarity="null" SourceId="1796006000023" TargetId="1796006000025">
+					<Link Polarity="null" SourceId="1796006000028" TargetId="1796006000030">
 						<Height>20.0</Height>
 						<PolarityType>NONE</PolarityType>
 						<PolarityCustomChar>x</PolarityCustomChar>
@@ -18812,7 +19658,7 @@
 							<X>100</X>
 							<Y>0</Y>
 						</Direction>
-						<Id>1796001000108</Id>
+						<Id>1796001000106</Id>
 						<Name>link7</Name>
 						<X>400</X>
 						<Y>290</Y>
@@ -18827,7 +19673,7 @@
 						<LineWidth>1</LineWidth>
 						<Delay>false</Delay>
 					</Link>
-					<Link Polarity="null" SourceId="1796006000024" TargetId="1796006000022">
+					<Link Polarity="null" SourceId="1796006000029" TargetId="1796006000027">
 						<Height>20.0</Height>
 						<PolarityType>NONE</PolarityType>
 						<PolarityCustomChar>x</PolarityCustomChar>
@@ -18836,7 +19682,7 @@
 							<X>100</X>
 							<Y>0</Y>
 						</Direction>
-						<Id>1796001000109</Id>
+						<Id>1796001000107</Id>
 						<Name>link8</Name>
 						<X>400</X>
 						<Y>290</Y>
@@ -18851,7 +19697,7 @@
 						<LineWidth>1</LineWidth>
 						<Delay>false</Delay>
 					</Link>
-					<Link Polarity="null" SourceId="1796006000025" TargetId="1796006000022">
+					<Link Polarity="null" SourceId="1796006000030" TargetId="1796006000027">
 						<Height>20.0</Height>
 						<PolarityType>NONE</PolarityType>
 						<PolarityCustomChar>x</PolarityCustomChar>
@@ -18860,7 +19706,7 @@
 							<X>100</X>
 							<Y>0</Y>
 						</Direction>
-						<Id>1796001000110</Id>
+						<Id>1796001000108</Id>
 						<Name>link9</Name>
 						<X>400</X>
 						<Y>290</Y>
@@ -18904,7 +19750,7 @@
 				</EnvironmentProperties>
 				<DatasetsCreationProperties>
 					<AutoCreate>true</AutoCreate>
-					<Id>1796001000111</Id>
+					<Id>1796001000109</Id>
 					<OccurrenceAtTime>true</OccurrenceAtTime>
 					<OccurrenceDate>1795248000000</OccurrenceDate>
 					<OccurrenceTime Class="CodeUnitValue">
@@ -18917,7 +19763,7 @@
 					</RecurrenceCode>
 				</DatasetsCreationProperties>
 				<ScaleRuler>
-					<Id>1796001000112</Id>
+					<Id>1796001000110</Id>
 					<Name>scale</Name>
 					<X>0</X>
 					<Y>-150</Y>
@@ -18933,7 +19779,7 @@
 					<Scale>10</Scale>
 					<InheritedFromParentAgentType>true</InheritedFromParentAgentType>
 				</ScaleRuler>
-				<CurrentLevel>1796006000013</CurrentLevel>
+				<CurrentLevel>1796006000018</CurrentLevel>
 			</ActiveObjectClass>
 		</ActiveObjectClasses>
 		<DifferentialEquationsMethod>EULER</DifferentialEquationsMethod>
@@ -19102,7 +19948,7 @@
 				</Requirement>
 			</OptimizationExperiment>
 			<SimulationExperiment ActiveObjectClassId="1795189862127">
-				<Id>1796001000113</Id>
+				<Id>1796001000111</Id>
 				<Name>SimRefurbishing</Name>
 				<CommandLineArguments />
 				<MaximumMemory>512</MaximumMemory>
@@ -19114,7 +19960,7 @@
 				<LoadRootFromSnapshot>false</LoadRootFromSnapshot>
 				<Presentation>
 					<Text>
-						<Id>1796001000114</Id>
+						<Id>1796001000112</Id>
 						<Name>text</Name>
 						<X>50</X>
 						<Y>30</Y>
