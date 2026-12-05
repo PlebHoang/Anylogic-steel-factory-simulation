@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PMS Steel Manufacturing Plant — Interactive AnyLogic Wiring Blueprint</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --panel: #ffffff;
+    --ink: #16202a;
+    --muted: #5a6675;
+    --border: #d8dee6;
+    --accent: #0b5fff;
+    --snap: #16a34a;
+    --phase1: #64748b;
+    --area1: #d97706;
+    --area2: #2563eb;
+    --area3: #7c3aed;
+    --hr: #ff8c00;
+    --hrp: #ba55d3;
+    --crfh: #4682b4;
+    --crfp: #228b22;
+    --giga: #555555;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  header {
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 18px 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  header h1 { margin: 0; font-size: 1.25rem; font-weight: 600; }
+  header p { margin: 2px 0 0; font-size: 0.85rem; color: #94a3b8; }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px 28px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    padding: 7px 13px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.15s;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .legend-inline {
+    margin-left: auto;
+    display: flex;
+    gap: 14px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+  .main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 18px;
+    padding: 18px 28px;
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+  @media (max-width: 1120px) {
+    .main-grid { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+  .card-head {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .card-body { padding: 14px 16px; }
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    background: #fff;
+    overflow: hidden;
+  }
+  svg#plantSvg {
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+  }
+  .el-interactive { cursor: pointer; transition: opacity 0.15s; }
+  .el-interactive:hover { filter: drop-shadow(0 0 4px rgba(11, 95, 255, 0.7)); }
+  .dimmed { opacity: 0.14 !important; pointer-events: none; }
+  .inspector-empty { color: var(--muted); font-size: 0.88rem; }
+  .insp-title { font-size: 1.05rem; font-weight: 700; margin: 0 0 6px; }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.73rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #fff;
+  }
+  .insp-section { margin-top: 12px; }
+  .insp-section h4 {
+    margin: 0 0 4px;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .insp-section p, .insp-section ul { margin: 0; font-size: 0.86rem; }
+  .insp-section ul { padding-left: 18px; }
+  code {
+    background: #eef2f7;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.82rem;
+    color: #0f172a;
+  }
+  .section-wrap {
+    max-width: 1600px;
+    margin: 0 auto 24px;
+    padding: 0 28px;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 18px;
+  }
+  @media (max-width: 1000px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+  }
+  th, td {
+    text-align: left;
+    padding: 7px 9px;
+    border-bottom: 1px solid var(--border);
+  }
+  th { background: #f8fafc; font-weight: 600; color: var(--muted); font-size: 0.78rem; text-transform: uppercase; }
+  .checklist label {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    padding: 6px 0;
+    border-bottom: 1px dashed #e2e8f0;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .checklist input { margin-top: 3px; }
+  .snap-pulse { animation: pulse 1.8s infinite; }
+  @keyframes pulse {
+    0%, 100% { r: 4.5; opacity: 1; }
+    50% { r: 6.5; opacity: 0.65; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>PMS Steel Manufacturing Plant — Visual Wiring &amp; Layout Blueprint</h1>
+    <p>Exact 1:1 overlay on <code>Steel_Mfg_plant_layout.png</code> (960 × 465 AnyLogic units) + Flowchart &amp; Output Wiring Guide</p>
+  </div>
+  <div style="font-size:0.82rem; color:#cbd5e1;">Click any box, conveyor, path, or green snap dot to inspect properties</div>
+</header>
+
+<div class="toolbar">
+  <button class="btn active" data-filter="all">Show All Areas</button>
+  <button class="btn" data-filter="phase1">Phase 1 (Already Done)</button>
+  <button class="btn" data-filter="area1">Area 1: Conveyors</button>
+  <button class="btn" data-filter="area2">Area 2: Yard Storage</button>
+  <button class="btn" data-filter="area3">Area 3: Tertiary &amp; Shipping Paths</button>
+  <button class="btn" id="toggleBg">Hide/Show Plant Image</button>
+  <div class="legend-inline">
+    <span><span class="dot" style="background:var(--snap);"></span>Green Snap Point (Connect Here!)</span>
+    <span><span class="dot" style="background:var(--area1);"></span>Conveyors (Area 1)</span>
+    <span><span class="dot" style="background:var(--area2);"></span>Storage Rack (Area 2)</span>
+    <span><span class="dot" style="background:var(--area3);"></span>Tertiary/Shipping (Area 3)</span>
+  </div>
+</div>
+
+<div class="main-grid">
+  <div class="card">
+    <div class="card-head">
+      <span>1. Space Markup Map — What Sits Where &amp; Where to Snap</span>
+      <span style="font-size:0.78rem; color:var(--muted);">AnyLogic Image Bounds: X=20..980, Y=120..585</span>
+    </div>
+    <div class="canvas-wrap">
+      <svg id="plantSvg" viewBox="0 0 960 465" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+          </marker>
+          <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+          </marker>
+        </defs>
+
+        <image id="plantBg" href="PMS_Steel_Mfg_Group8/PMS_Steel_Mfg_Group8/Steel_Mfg_plant_layout.png" x="0" y="0" width="960" height="465" opacity="0.88"/>
+
+        <g class="layer-phase1">
+          <rect class="el-interactive" data-id="NodeCraneStorage" x="10" y="50" width="166" height="60" rx="3" fill="rgba(100,116,139,0.22)" stroke="#475569" stroke-width="1.8" stroke-dasharray="5,3"/>
+          <text x="93" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">NodeCraneStorage (10)</text>
+
+          <rect class="el-interactive" data-id="NodeInputToEAF" x="11" y="120" width="46" height="56" rx="2" fill="rgba(100,116,139,0.22)" stroke="#475569" stroke-width="1.6" stroke-dasharray="4,2"/>
+          <text x="34" y="151" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">EAF (2)</text>
+
+          <rect class="el-interactive" data-id="NodeInputLadleFurnace" x="70" y="120" width="46" height="56" rx="2" fill="rgba(100,116,139,0.22)" stroke="#475569" stroke-width="1.6" stroke-dasharray="4,2"/>
+          <text x="93" y="151" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">LF (2)</text>
+
+          <rect class="el-interactive" data-id="NodeInputRH" x="129" y="120" width="46" height="56" rx="2" fill="rgba(100,116,139,0.22)" stroke="#475569" stroke-width="1.6" stroke-dasharray="4,2"/>
+          <text x="152" y="151" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">RH (1)</text>
+
+          <rect class="el-interactive" data-id="NodeCSPFurnace1" x="200" y="120" width="60" height="25" rx="2" fill="rgba(100,116,139,0.22)" stroke="#475569" stroke-width="1.6" stroke-dasharray="4,2"/>
+          <text x="230" y="136" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e293b">CSP 1</text>
+
+          <rect class="el-interactive" data-id="NodeCSPFurnace2" x="200" y="152" width="60" height="25" rx="2" fill="rgba(100,116,139,0.22)" stroke="#475569" stroke-width="1.6" stroke-dasharray="4,2"/>
+          <text x="230" y="168" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e293b">CSP 2</text>
+
+          <line x1="34" y1="110" x2="34" y2="120" stroke="#475569" stroke-width="2"/>
+          <line x1="57" y1="148" x2="70" y2="148" stroke="#475569" stroke-width="2"/>
+          <line x1="116" y1="148" x2="129" y2="148" stroke="#475569" stroke-width="2"/>
+          <polyline points="175,148 189,148 189,132 200,132" fill="none" stroke="#475569" stroke-width="2"/>
+          <polyline points="189,148 189,164 200,164" fill="none" stroke="#475569" stroke-width="2"/>
+        </g>
+
+        <g class="layer-area1">
+          <line class="el-interactive" data-id="PCSPCaster1" x1="260" y1="132" x2="360" y2="132" stroke="#d97706" stroke-width="6" stroke-linecap="round"/>
+          <text x="310" y="121" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">PCSPCaster1</text>
+
+          <line class="el-interactive" data-id="PMillConveyor1" x1="360" y1="132" x2="462" y2="132" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" marker-end="url(#arrowAmber)"/>
+          <text x="412" y="121" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">PMillConveyor1</text>
+
+          <line class="el-interactive" data-id="PCSPCaster2" x1="260" y1="164" x2="360" y2="164" stroke="#d97706" stroke-width="6" stroke-linecap="round"/>
+          <text x="310" y="180" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">PCSPCaster2</text>
+
+          <line class="el-interactive" data-id="PMillConveyor2" x1="360" y1="164" x2="462" y2="164" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" marker-end="url(#arrowAmber)"/>
+          <text x="412" y="180" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">PMillConveyor2</text>
+
+          <circle class="el-interactive snap-pulse" data-id="SnapConv1" cx="360" cy="132" r="5" fill="#16a34a" stroke="#fff" stroke-width="1.5"/>
+          <circle class="el-interactive snap-pulse" data-id="SnapConv2" cx="360" cy="164" r="5" fill="#16a34a" stroke="#fff" stroke-width="1.5"/>
+
+          <rect class="el-interactive" data-id="ConveyorEnd1" x="453" y="124" width="8" height="16" fill="#dc2626" stroke="#fff" stroke-width="1.2"/>
+          <rect class="el-interactive" data-id="ConveyorEnd2" x="453" y="156" width="8" height="16" fill="#dc2626" stroke="#fff" stroke-width="1.2"/>
+        </g>
+
+        <g class="layer-area2">
+          <rect class="el-interactive" data-id="storageCoils" x="802" y="152" width="52" height="270" rx="3" fill="rgba(37,99,235,0.28)" stroke="#1d4ed8" stroke-width="2.2"/>
+          <line x1="802" y1="170" x2="854" y2="170" stroke="#1d4ed8" stroke-width="0.7" opacity="0.5"/>
+          <line x1="802" y1="210" x2="854" y2="210" stroke="#1d4ed8" stroke-width="0.7" opacity="0.5"/>
+          <line x1="802" y1="250" x2="854" y2="250" stroke="#1d4ed8" stroke-width="0.7" opacity="0.5"/>
+          <line x1="802" y1="290" x2="854" y2="290" stroke="#1d4ed8" stroke-width="0.7" opacity="0.5"/>
+          <line x1="802" y1="330" x2="854" y2="330" stroke="#1d4ed8" stroke-width="0.7" opacity="0.5"/>
+          <line x1="802" y1="370" x2="854" y2="370" stroke="#1d4ed8" stroke-width="0.7" opacity="0.5"/>
+          <line x1="802" y1="405" x2="854" y2="405" stroke="#1d4ed8" stroke-width="0.7" opacity="0.5"/>
+          <text x="828" y="285" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a" transform="rotate(-90 828 285)">storageCoils (150 bays)</text>
+
+          <polyline class="el-interactive" data-id="StorageNetwork" points="786,144 868,144 868,434 786,434 786,144" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="6,3"/>
+          <circle class="el-interactive snap-pulse" data-id="StorageNetwork" cx="786" cy="144" r="4.5" fill="#16a34a" stroke="#fff" stroke-width="1.5"/>
+          <circle class="el-interactive snap-pulse" data-id="StorageNetwork" cx="786" cy="316" r="4.5" fill="#16a34a" stroke="#fff" stroke-width="1.5"/>
+          <circle class="el-interactive snap-pulse" data-id="StorageNetwork" cx="786" cy="406" r="4.5" fill="#16a34a" stroke="#fff" stroke-width="1.5"/>
+          <circle class="el-interactive snap-pulse" data-id="StorageNetwork" cx="868" cy="276" r="4.5" fill="#16a34a" stroke="#fff" stroke-width="1.5"/>
+        </g>
+
+        <g class="layer-area3">
+          <rect class="el-interactive" data-id="NodeReceiving" x="464" y="121" width="69" height="60" rx="3" fill="rgba(124,58,237,0.20)" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5,3"/>
+          <text x="498" y="148" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4c1d95">NodeReceiving</text>
+          <text x="498" y="161" text-anchor="middle" font-size="8.5" fill="#5b21b6">(6 attractors)</text>
+
+          <rect class="el-interactive" data-id="NodeInputPLTCM" x="464" y="218" width="69" height="47" rx="3" fill="rgba(124,58,237,0.20)" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5,3"/>
+          <text x="498" y="239" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4c1d95">NodeInputPLTCM</text>
+          <text x="498" y="252" text-anchor="middle" font-size="8.5" fill="#5b21b6">(2 attractors)</text>
+
+          <rect class="el-interactive" data-id="NodeBAFCoils" x="546" y="274" width="123" height="85" rx="3" fill="rgba(124,58,237,0.20)" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5,3"/>
+          <text x="607" y="313" text-anchor="middle" font-size="10" font-weight="700" fill="#4c1d95">NodeBAFCoils</text>
+          <text x="607" y="326" text-anchor="middle" font-size="8.5" fill="#5b21b6">(24 attractors)</text>
+
+          <rect class="el-interactive" data-id="NodeInputSPM" x="708" y="274" width="55" height="85" rx="3" fill="rgba(124,58,237,0.20)" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5,3"/>
+          <text x="735" y="313" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4c1d95">SPM</text>
+          <text x="735" y="326" text-anchor="middle" font-size="8.5" fill="#5b21b6">(1)</text>
+
+          <rect class="el-interactive" data-id="NodeInputCAL" x="546" y="380" width="178" height="52" rx="3" fill="rgba(124,58,237,0.20)" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5,3"/>
+          <text x="635" y="404" text-anchor="middle" font-size="10" font-weight="700" fill="#4c1d95">NodeInputCAL</text>
+          <text x="635" y="417" text-anchor="middle" font-size="8.5" fill="#5b21b6">(3 attractors)</text>
+
+          <rect class="el-interactive" data-id="NodeShipping" x="896" y="198" width="50" height="154" rx="3" fill="rgba(124,58,237,0.18)" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5,3"/>
+          <text x="921" y="192" text-anchor="middle" font-size="9" font-weight="700" fill="#4c1d95">Shipping</text>
+          <circle class="el-interactive" data-id="ShippingNodes" cx="921" cy="218" r="7" fill="#ff8c00" stroke="#fff" stroke-width="1.3"/>
+          <circle class="el-interactive" data-id="ShippingNodes" cx="921" cy="246" r="7" fill="#ba55d3" stroke="#fff" stroke-width="1.3"/>
+          <circle class="el-interactive" data-id="ShippingNodes" cx="921" cy="274" r="7" fill="#4682b4" stroke="#fff" stroke-width="1.3"/>
+          <circle class="el-interactive" data-id="ShippingNodes" cx="921" cy="302" r="7" fill="#228b22" stroke="#fff" stroke-width="1.3"/>
+          <circle class="el-interactive" data-id="ShippingNodes" cx="921" cy="330" r="7" fill="#555555" stroke="#fff" stroke-width="1.3"/>
+
+          <line class="el-interactive" data-id="PathUpper" x1="533" y1="144" x2="786" y2="144" stroke="#7c3aed" stroke-width="2.6" marker-end="url(#arrowPurple)"/>
+          <line class="el-interactive" data-id="PathRecToPLTCM" x1="498" y1="181" x2="498" y2="218" stroke="#7c3aed" stroke-width="2.6" marker-end="url(#arrowPurple)"/>
+          <polyline class="el-interactive" data-id="PathPLTCMBranch" points="498,265 498,316 546,316" fill="none" stroke="#7c3aed" stroke-width="2.6"/>
+          <polyline class="el-interactive" data-id="PathPLTCMBranch" points="498,316 498,406 546,406" fill="none" stroke="#7c3aed" stroke-width="2.6"/>
+          <line class="el-interactive" data-id="PathBAFToSPM" x1="669" y1="316" x2="708" y2="316" stroke="#7c3aed" stroke-width="2.6"/>
+          <line class="el-interactive" data-id="PathSPMToYard" x1="763" y1="316" x2="786" y2="316" stroke="#7c3aed" stroke-width="2.6"/>
+          <line class="el-interactive" data-id="PathCALToYard" x1="724" y1="406" x2="786" y2="406" stroke="#7c3aed" stroke-width="2.6"/>
+          <line class="el-interactive" data-id="PathYardToShip" x1="868" y1="276" x2="896" y2="276" stroke="#7c3aed" stroke-width="2.6" marker-end="url(#arrowPurple)"/>
+
+          <circle class="el-interactive snap-pulse" data-id="PathRecToPLTCM" cx="498" cy="181" r="4.5" fill="#16a34a" stroke="#fff" stroke-width="1.4"/>
+          <circle class="el-interactive snap-pulse" data-id="PathRecToPLTCM" cx="498" cy="218" r="4.5" fill="#16a34a" stroke="#fff" stroke-width="1.4"/>
+          <circle class="el-interactive snap-pulse" data-id="PathUpper" cx="533" cy="144" r="4.5" fill="#16a34a" stroke="#fff" stroke-width="1.4"/>
+          <circle class="el-interactive snap-pulse" data-id="PathPLTCMBranch" cx="498" cy="265" r="4.5" fill="#16a34a" stroke="#fff" stroke-width="1.4"/>
+          <circle class="el-interactive snap-pulse" data-id="PathYardToShip" cx="896" cy="276" r="4.5" fill="#16a34a" stroke="#fff" stroke-width="1.4"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <span>Element &amp; Snap Inspector</span>
+      <span style="font-size:0.76rem; color:var(--muted);">Click any item on the map</span>
+    </div>
+    <div class="card-body" id="inspectorBody">
+      <p class="inspector-empty">Click any <strong>box, conveyor, purple path, or pulsing green snap dot</strong> on the plant map to see:</p>
+      <ul style="font-size:0.85rem; color:var(--muted); padding-left:18px; margin-top:8px;">
+        <li>Exact AnyLogic element name &amp; palette</li>
+        <li>What connects to what</li>
+        <li>Exact property values (speeds, bays, attractors)</li>
+        <li>Which flowchart blocks reference it</li>
+      </ul>
+      <div class="insp-section" style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border);">
+        <h4>Why your last run failed</h4>
+        <p><strong>1.</strong> <code>PCSPCaster1</code> and <code>PMillConveyor1</code> did not share a green snap dot → <em>Path not found</em>.</p>
+        <p style="margin-top:6px;"><strong>2.</strong> <code>storageCoils</code> had 1.0 m cell width × 150 bays = 1,500 px tall → shot off the bottom of the screen.</p>
+        <p style="margin-top:6px;"><strong>3.</strong> The 7 <code>Output</code> blocks had empty Value boxes → <em>value is not defined</em>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-wrap">
+  <div class="card" style="margin-bottom:18px;">
+    <div class="card-head">
+      <span>2. Complete Flowchart Wiring Map (Phases 1–4 + Task 2 TimeMeasure + Task 3 Colors + Task 5a Maintenance)</span>
+      <span style="font-size:0.78rem; color:var(--muted);">All blocks already exist &amp; compile in PMS_Steel_Mfg_Group8.alp</span>
+    </div>
+    <div class="card-body" style="overflow-x:auto;">
+      <svg viewBox="0 0 1320 350" style="min-width:1050px; width:100%; height:auto;" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+          </marker>
+        </defs>
+
+        <text x="12" y="20" font-size="11" font-weight="700" fill="#475569">PHASE 1 (Casting — Done)</text>
+        <text x="380" y="20" font-size="11" font-weight="700" fill="#b45309">PHASE 2 (Milling + Task 2 Slab Time)</text>
+        <text x="745" y="20" font-size="11" font-weight="700" fill="#6d28d9">PHASE 3 (Tertiary + Task 3 Colors)</text>
+        <text x="1085" y="20" font-size="11" font-weight="700" fill="#0f766e">PHASE 4 (Outbound Sinks)</text>
+
+        <rect x="10" y="34" width="76" height="32" rx="5" fill="#e2e8f0" stroke="#475569"/>
+        <text x="48" y="54" text-anchor="middle" font-size="9.5" font-weight="600">ScrapInput1/2</text>
+        <line x1="86" y1="50" x2="106" y2="50" stroke="#334155" stroke-width="1.6" marker-end="url(#arrDark)"/>
+
+        <rect x="108" y="34" width="62" height="32" rx="5" fill="#e2e8f0" stroke="#475569"/>
+        <text x="139" y="54" text-anchor="middle" font-size="9.5" font-weight="600">EAF_1/2</text>
+        <line x1="170" y1="50" x2="188" y2="50" stroke="#334155" stroke-width="1.6" marker-end="url(#arrDark)"/>
+
+        <rect x="190" y="34" width="60" height="32" rx="5" fill="#e2e8f0" stroke="#475569"/>
+        <text x="220" y="54" text-anchor="middle" font-size="9.5" font-weight="600">LF_1/2</text>
+        <line x1="250" y1="50" x2="268" y2="50" stroke="#334155" stroke-width="1.6" marker-end="url(#arrDark)"/>
+
+        <rect x="270" y="34" width="78" height="32" rx="5" fill="#e2e8f0" stroke="#475569"/>
+        <text x="309" y="48" text-anchor="middle" font-size="9" font-weight="600">RH → CSP</text>
+        <text x="309" y="60" text-anchor="middle" font-size="8.5" fill="#475569">casting → slab</text>
+        <line x1="348" y1="50" x2="376" y2="50" stroke="#334155" stroke-width="1.6" marker-end="url(#arrDark)"/>
+        <line x1="309" y1="66" x2="309" y2="95" stroke="#334155" stroke-width="1.4" marker-end="url(#arrDark)"/>
+        <rect x="258" y="97" width="102" height="24" rx="4" fill="#fee2e2" stroke="#dc2626"/>
+        <text x="309" y="113" text-anchor="middle" font-size="8.5" font-weight="700" fill="#991b1b">LadleToSlab → output_slab</text>
+
+        <rect x="378" y="34" width="90" height="32" rx="5" fill="#fef3c7" stroke="#d97706"/>
+        <text x="423" y="48" text-anchor="middle" font-size="8.8" font-weight="700">slabTimeStart1/2</text>
+        <text x="423" y="60" text-anchor="middle" font-size="8" fill="#92400e">CSP_Enter/Caster/Exit</text>
+        <line x1="468" y1="50" x2="486" y2="50" stroke="#334155" stroke-width="1.6" marker-end="url(#arrDark)"/>
+
+        <rect x="488" y="34" width="84" height="32" rx="5" fill="#fef3c7" stroke="#d97706"/>
+        <text x="530" y="48" text-anchor="middle" font-size="8.8" font-weight="700">slabTimeEnd1/2</text>
+        <text x="530" y="60" text-anchor="middle" font-size="8" fill="#92400e">→ coil_1/2 (1 copy)</text>
+        <line x1="530" y1="66" x2="530" y2="95" stroke="#334155" stroke-width="1.4" marker-end="url(#arrDark)"/>
+        <rect x="480" y="97" width="100" height="24" rx="4" fill="#fee2e2" stroke="#dc2626"/>
+        <text x="530" y="113" text-anchor="middle" font-size="8.5" font-weight="700" fill="#991b1b">SlabToCoil → output_coil</text>
+        <line x1="572" y1="50" x2="590" y2="50" stroke="#334155" stroke-width="1.6" marker-end="url(#arrDark)"/>
+
+        <rect x="592" y="34" width="128" height="32" rx="5" fill="#fef3c7" stroke="#d97706"/>
+        <text x="656" y="48" text-anchor="middle" font-size="8.8" font-weight="700">CSP_Mill_Enter/Mill/Exit</text>
+        <text x="656" y="60" text-anchor="middle" font-size="8" fill="#92400e">→ selectOutput1 ("milled")</text>
+
+        <polyline points="720,50 744,50" fill="none" stroke="#ff8c00" stroke-width="2" marker-end="url(#arrDark)"/>
+        <rect x="746" y="34" width="166" height="30" rx="5" fill="#fff7ed" stroke="#ff8c00" stroke-width="1.8"/>
+        <text x="829" y="53" text-anchor="middle" font-size="9.5" font-weight="700" fill="#c2410c">HR: CSP_Mill_Delay → moveTo</text>
+
+        <polyline points="720,50 732,50 732,120 744,120" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrDark)"/>
+        <rect x="746" y="102" width="110" height="36" rx="5" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.8"/>
+        <text x="801" y="118" text-anchor="middle" font-size="9" font-weight="700" fill="#5b21b6">batch(2) → PLTCM</text>
+        <text x="801" y="130" text-anchor="middle" font-size="8" fill="#6d28d9">"milled" → "pickled"</text>
+
+        <polyline points="856,112 872,112 872,90 886,90" fill="none" stroke="#4682b4" stroke-width="1.8"/>
+        <rect x="888" y="76" width="110" height="26" rx="4" fill="#eff6ff" stroke="#4682b4" stroke-width="1.6"/>
+        <text x="943" y="93" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1e40af">CRFH: sO3 → moveTo1</text>
+
+        <polyline points="856,120 886,120" fill="none" stroke="#ba55d3" stroke-width="1.8"/>
+        <rect x="888" y="108" width="110" height="26" rx="4" fill="#faf5ff" stroke="#ba55d3" stroke-width="1.6"/>
+        <text x="943" y="125" text-anchor="middle" font-size="8.8" font-weight="700" fill="#7e22ce">HRP: sO4 → SL → m2</text>
+
+        <polyline points="856,128 872,128 872,155 886,155" fill="none" stroke="#228b22" stroke-width="1.8"/>
+        <rect x="888" y="142" width="110" height="26" rx="4" fill="#f0fdf4" stroke="#228b22" stroke-width="1.6"/>
+        <text x="943" y="159" text-anchor="middle" font-size="8.8" font-weight="700" fill="#166534">CRFP: sO5 → BAF→SPM</text>
+
+        <polyline points="856,134 866,134 866,188 886,188" fill="none" stroke="#555" stroke-width="1.8"/>
+        <rect x="888" y="175" width="110" height="26" rx="4" fill="#f1f5f9" stroke="#555" stroke-width="1.6"/>
+        <text x="943" y="192" text-anchor="middle" font-size="8.8" font-weight="700" fill="#334155">GIGA: sO3/5 → CAL</text>
+
+        <polyline points="912,49 1020,49 1020,120 1030,120" fill="none" stroke="#334155" stroke-width="1.5"/>
+        <line x1="998" y1="89" x2="1020" y2="89" stroke="#334155" stroke-width="1.5"/>
+        <line x1="998" y1="121" x2="1030" y2="121" stroke="#334155" stroke-width="1.5"/>
+        <polyline points="998,155 1020,155 1020,120" fill="none" stroke="#334155" stroke-width="1.5"/>
+        <polyline points="998,188 1020,188 1020,120" fill="none" stroke="#334155" stroke-width="1.5"/>
+
+        <rect x="1032" y="98" width="76" height="44" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+        <text x="1070" y="117" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e3a8a">input_Yard</text>
+        <text x="1070" y="131" text-anchor="middle" font-size="8" fill="#1d4ed8">storageCoils</text>
+        <line x1="1108" y1="120" x2="1128" y2="120" stroke="#334155" stroke-width="1.8" marker-end="url(#arrDark)"/>
+
+        <rect x="1130" y="98" width="66" height="44" rx="5" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
+        <text x="1163" y="117" text-anchor="middle" font-size="8.5" font-weight="700" fill="#115e59">SelectOutIn</text>
+        <text x="1163" y="131" text-anchor="middle" font-size="7.8" fill="#0f766e">isProduct()</text>
+
+        <line x1="1196" y1="104" x2="1216" y2="54" stroke="#ff8c00" stroke-width="1.6"/>
+        <line x1="1196" y1="112" x2="1216" y2="88" stroke="#ba55d3" stroke-width="1.6"/>
+        <line x1="1196" y1="120" x2="1216" y2="122" stroke="#4682b4" stroke-width="1.6"/>
+        <line x1="1196" y1="128" x2="1216" y2="156" stroke="#228b22" stroke-width="1.6"/>
+        <line x1="1196" y1="136" x2="1216" y2="190" stroke="#555" stroke-width="1.6"/>
+
+        <rect x="1218" y="40" width="92" height="24" rx="4" fill="#ff8c00"/><text x="1264" y="56" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">out_Yard1 → HR</text>
+        <rect x="1218" y="74" width="92" height="24" rx="4" fill="#ba55d3"/><text x="1264" y="90" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">out_Yard2 → HRP</text>
+        <rect x="1218" y="108" width="92" height="24" rx="4" fill="#4682b4"/><text x="1264" y="124" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">out_Yard3 → CRFH</text>
+        <rect x="1218" y="142" width="92" height="24" rx="4" fill="#228b22"/><text x="1264" y="158" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">out_Yard4 → CRFP</text>
+        <rect x="1218" y="176" width="92" height="24" rx="4" fill="#555"/><text x="1264" y="192" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">out_Yard5 → GIGA</text>
+
+        <text x="12" y="254" font-size="11" font-weight="700" fill="#0f172a">TASK 5a — CRANE MAINTENANCE LOOP (Separate bottom row, cranesNumber = 15)</text>
+        <rect x="12" y="268" width="128" height="32" rx="5" fill="#fef2f2" stroke="#dc2626"/>
+        <text x="76" y="288" text-anchor="middle" font-size="9" font-weight="700">MaintenanceOrder (5 min)</text>
+        <line x1="140" y1="284" x2="164" y2="284" stroke="#334155" stroke-width="1.6" marker-end="url(#arrDark)"/>
+
+        <rect x="166" y="268" width="150" height="32" rx="5" fill="#fef2f2" stroke="#dc2626"/>
+        <text x="241" y="288" text-anchor="middle" font-size="9" font-weight="700">SeizeForMaint (2 Cranes, p=100)</text>
+        <line x1="316" y1="284" x2="340" y2="284" stroke="#334155" stroke-width="1.6" marker-end="url(#arrDark)"/>
+
+        <rect x="342" y="268" width="120" height="32" rx="5" fill="#fef2f2" stroke="#dc2626"/>
+        <text x="402" y="288" text-anchor="middle" font-size="9" font-weight="700">Maintenance (2 min)</text>
+        <line x1="462" y1="284" x2="486" y2="284" stroke="#334155" stroke-width="1.6" marker-end="url(#arrDark)"/>
+
+        <rect x="488" y="268" width="96" height="32" rx="5" fill="#fef2f2" stroke="#dc2626"/>
+        <text x="536" y="288" text-anchor="middle" font-size="9" font-weight="700">ReleaseMaint</text>
+        <line x1="584" y1="284" x2="608" y2="284" stroke="#334155" stroke-width="1.6" marker-end="url(#arrDark)"/>
+
+        <rect x="610" y="268" width="108" height="32" rx="5" fill="#fef2f2" stroke="#dc2626"/>
+        <text x="664" y="288" text-anchor="middle" font-size="9" font-weight="700">MaintDone (11-12/h)</text>
+
+        <text x="760" y="254" font-size="11" font-weight="700" fill="#0f172a">TASK 5b — REFURBISHING SD AGENT (refurbishing)</text>
+        <rect x="760" y="268" width="540" height="38" rx="5" fill="#ecfeff" stroke="#0891b2"/>
+        <text x="1030" y="285" text-anchor="middle" font-size="9.5" font-weight="700" fill="#155e75">BadSlabs (10,000) ──[ refurbishingRate = Manual + Auto ]──▶ RefurbishedSlabs (0)</text>
+        <text x="1030" y="299" text-anchor="middle" font-size="8.5" fill="#0e7490">TotalBadSlabs = InitialBadSlabs + get_Main().output_slab | Run SimRefurbishing (stop at t=100)</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-head">
+        <span>3. Area-by-Area Interactive Checklist (Do in Order!)</span>
+        <button class="btn" id="resetChecks" style="padding:3px 9px; font-size:0.75rem;">Reset</button>
+      </div>
+      <div class="card-body checklist" id="checklist">
+        <label><input type="checkbox" data-key="c1"><span><strong>Area 1A — Conveyors:</strong> Delete the 4 curved conveyors + 2 positions. Draw straight <code>PCSPCaster1</code> → snap (green dot) → <code>PMillConveyor1</code> → add <code>ConveyorEnd1</code> at right end. Repeat for Line 2 (<code>PCSPCaster2</code> → <code>PMillConveyor2</code> → <code>ConveyorEnd2</code>).</span></label>
+        <label><input type="checkbox" data-key="c2"><span><strong>Area 1B — Conveyor Settings:</strong> Select all 4 conveyors → Max speed <code>1000 m/s</code>, Initial speed <code>1000 m/s</code>, Gap <code>0.2 m</code>. Check <code>CSP_Mill_1/2</code> target position = <code>ConveyorEnd1/2</code>.</span></label>
+        <label><input type="checkbox" data-key="c3"><span><strong>Area 2 — Fix Giant Storage Rack:</strong> Click <code>storageCoils</code> → resize or set <strong>Cell width</strong> to <code>0.18 m</code> (so 150 bays fit inside the right yard box, ~270 px tall!) → place over the right yard room → click <strong>Create storage network</strong>.</span></label>
+        <label><input type="checkbox" data-key="c4"><span><strong>Area 3A — Move Nodes to Grey Rooms:</strong> Delete the 4 stray paths. Move <code>NodeReceiving</code>, <code>NodeInputPLTCM</code>, <code>NodeBAFCoils</code>, <code>NodeInputSPM</code>, <code>NodeInputCAL</code>, and <code>NodeShipping</code> (<code>ShippingNode1..5</code>) onto their matching boxes shown in the map above.</span></label>
+        <label><input type="checkbox" data-key="c5"><span><strong>Area 3B — Snap Fresh Paths (Green Dots!):</strong> Connect <code>NodeReceiving</code> → top of storage aisle; <code>NodeReceiving</code> → <code>NodeInputPLTCM</code>; <code>NodeInputPLTCM</code> → <code>NodeBAFCoils</code> → <code>NodeInputSPM</code> → storage aisle; <code>NodeInputPLTCM</code> → <code>NodeInputCAL</code> → storage aisle; right storage aisle → <code>NodeShipping</code>.</span></label>
+        <label><input type="checkbox" data-key="c6"><span><strong>Area 4A — Fill 7 Output Values:</strong> Set all 7 <code>Output</code> blocks (table on the right) to <strong>User control (call update())</strong> + exact <code>.count()</code> expression.</span></label>
+        <label><input type="checkbox" data-key="c7"><span><strong>Area 4B — Move Overlapping Charts:</strong> Drag <code>barProducts</code>, <code>plotCraneUtil</code>, and <code>plotRefurbishing</code> up to the right of the plant (<code>X &gt; 1050, Y &lt; 620</code>) so zero charts overlap the flowchart. Save (<code>Ctrl+S</code>) &amp; Run!</span></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span>4. Exact 7 Output Values &amp; Product Color Key</span></div>
+      <div class="card-body">
+        <table>
+          <thead><tr><th>Output Name</th><th>Value Expression</th><th>Updated By (On enter)</th></tr></thead>
+          <tbody>
+            <tr><td><code>outputHR</code></td><td><code>HR.count()</code></td><td><code>HR</code></td></tr>
+            <tr><td><code>outputHRP</code></td><td><code>HRP.count()</code></td><td><code>HRP</code></td></tr>
+            <tr><td><code>outputCRFH</code></td><td><code>CRFH.count()</code></td><td><code>CRFH</code></td></tr>
+            <tr><td><code>outputCRFP</code></td><td><code>CRFP.count()</code></td><td><code>CRFP</code></td></tr>
+            <tr><td><code>outputGIGA</code></td><td><code>GIGA.count()</code></td><td><code>GIGA</code></td></tr>
+            <tr><td><code>output_slab</code></td><td><code>LadleToSlab.count()</code></td><td><code>LadleToSlab</code></td></tr>
+            <tr><td><code>output_coil</code></td><td><code>SlabToCoil.count()</code></td><td><code>SlabToCoil</code></td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:14px;">
+          <div style="font-size:0.78rem; font-weight:700; color:var(--muted); text-transform:uppercase; margin-bottom:6px;">ShippingNode1–5 Color Match (Task 3)</div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; font-size:0.82rem;">
+            <span><span class="dot" style="background:var(--hr);"></span>1: HR (darkOrange)</span>
+            <span><span class="dot" style="background:var(--hrp);"></span>2: HRP (mediumOrchid)</span>
+            <span><span class="dot" style="background:var(--crfh);"></span>3: CRFH (steelBlue)</span>
+            <span><span class="dot" style="background:var(--crfp);"></span>4: CRFP (forestGreen)</span>
+            <span><span class="dot" style="background:var(--giga);"></span>5: GIGA (darkGray)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const INFO = {
+  NodeCraneStorage: {
+    title: "NodeCraneStorage (Phase 1 — Done)",
+    badge: ["Phase 1", "#64748b"],
+    connects: "Home location for Cranes resource pool → connects downward via path to NodeInputToEAF.",
+    props: ["Attractors: 10", "Used by: Cranes (Home location)"],
+    tip: "Already aligned properly in your Phase 1 model. Do not move."
+  },
+  NodeInputToEAF: {
+    title: "NodeInputToEAF (Phase 1 — Done)",
+    badge: ["Phase 1", "#64748b"],
+    connects: "From NodeCraneStorage → right to NodeInputLadleFurnace.",
+    props: ["Attractors: 2", "Used by: ScrapInput1, ScrapInput2 (arrival node)"],
+    tip: "Already aligned properly in Phase 1."
+  },
+  NodeInputLadleFurnace: {
+    title: "NodeInputLadleFurnace (Phase 1 — Done)",
+    badge: ["Phase 1", "#64748b"],
+    connects: "From NodeInputToEAF → right to NodeInputRH.",
+    props: ["Attractors: 2", "Used by: LadleFurnace_1, LadleFurnace_2 (delay location)"],
+    tip: "Already aligned properly in Phase 1."
+  },
+  NodeInputRH: {
+    title: "NodeInputRH (Phase 1 — Done)",
+    badge: ["Phase 1", "#64748b"],
+    connects: "From NodeInputLadleFurnace → splits via PointNode to NodeCSPFurnace1 & NodeCSPFurnace2.",
+    props: ["Attractors: 1", "Used by: RH_Plant (location), LadleFurnace_1/2 (destination)"],
+    tip: "Already aligned properly in Phase 1."
+  },
+  NodeCSPFurnace1: {
+    title: "NodeCSPFurnace1 (Phase 1 — Done)",
+    badge: ["Phase 1", "#64748b"],
+    connects: "From NodeInputRH split → slabs enter PCSPCaster1 right next to its right edge.",
+    props: ["Used by: CSP_Furnace1, slab_1 (copy location)"],
+    tip: "Start drawing PCSPCaster1 right at the right edge of this box."
+  },
+  NodeCSPFurnace2: {
+    title: "NodeCSPFurnace2 (Phase 1 — Done)",
+    badge: ["Phase 1", "#64748b"],
+    connects: "From NodeInputRH split → slabs enter PCSPCaster2 right next to its right edge.",
+    props: ["Used by: CSP_Furnace2, slab_2 (copy location)"],
+    tip: "Start drawing PCSPCaster2 right at the right edge of this box."
+  },
+  PCSPCaster1: {
+    title: "PCSPCaster1 (Area 1 — Conveyor)",
+    badge: ["Area 1", "#d97706"],
+    connects: "Starts at right edge of NodeCSPFurnace1 → snaps straight into PMillConveyor1 (GREEN DOT!).",
+    props: ["Palette: MHL → Conveyor (straight line!)", "Max speed: 1000 m/s | Initial speed: 1000 m/s | Gap: 0.2 m", "Used by: CSP_Enter1 (conveyor), CSP_Caster1 (sourceConveyor)"],
+    tip: "Your Path not found error happened because PCSPCaster1 and PMillConveyor1 did not share a green snap endpoint."
+  },
+  PMillConveyor1: {
+    title: "PMillConveyor1 (Area 1 — Conveyor)",
+    badge: ["Area 1", "#d97706"],
+    connects: "Starts snapped onto the end of PCSPCaster1 (GREEN DOT!) → runs straight right to NodeReceiving.",
+    props: ["Max speed: 1000 m/s | Initial speed: 1000 m/s | Gap: 0.2 m", "Contains: ConveyorEnd1 at its right end", "Used by: CSP_Caster1 (target), CSP_Mill_Enter_1, CSP_Mill_1 (source)"],
+    tip: "Wait for the green circle when starting this conveyor on PCSPCaster1's end."
+  },
+  PCSPCaster2: {
+    title: "PCSPCaster2 (Area 1 — Conveyor)",
+    badge: ["Area 1", "#d97706"],
+    connects: "Starts at right edge of NodeCSPFurnace2 → snaps straight into PMillConveyor2 (GREEN DOT!).",
+    props: ["Max speed: 1000 m/s | Initial speed: 1000 m/s | Gap: 0.2 m", "Used by: CSP_Enter2 (conveyor), CSP_Caster2 (sourceConveyor)"],
+    tip: "Draw parallel beneath PCSPCaster1."
+  },
+  PMillConveyor2: {
+    title: "PMillConveyor2 (Area 1 — Conveyor)",
+    badge: ["Area 1", "#d97706"],
+    connects: "Starts snapped onto the end of PCSPCaster2 (GREEN DOT!) → runs straight right to NodeReceiving.",
+    props: ["Max speed: 1000 m/s | Initial speed: 1000 m/s | Gap: 0.2 m", "Contains: ConveyorEnd2 at its right end", "Used by: CSP_Caster2 (target), CSP_Mill_Enter_2, CSP_Mill_2 (source)"],
+    tip: "Wait for the green circle when snapping onto PCSPCaster2."
+  },
+  SnapConv1: {
+    title: "CRITICAL SNAP POINT — Line 1 Conveyors",
+    badge: ["Snap Point", "#16a34a"],
+    connects: "End of PCSPCaster1 ══(GREEN DOT)══▶ Start of PMillConveyor1",
+    props: ["Fixes: Path not found from PCSPCaster1 to PMillConveyor1"],
+    tip: "When hovering over PCSPCaster1's end while drawing PMillConveyor1, AnyLogic shows a green circle — click there!"
+  },
+  SnapConv2: {
+    title: "CRITICAL SNAP POINT — Line 2 Conveyors",
+    badge: ["Snap Point", "#16a34a"],
+    connects: "End of PCSPCaster2 ══(GREEN DOT)══▶ Start of PMillConveyor2",
+    props: ["Fixes: Path not found from PCSPCaster2 to PMillConveyor2"],
+    tip: "Both conveyors MUST belong to the same ConveyorNetwork (automatic when snapped)."
+  },
+  ConveyorEnd1: {
+    title: "ConveyorEnd1 (Area 1 — Position on Conveyor)",
+    badge: ["Area 1", "#dc2626"],
+    connects: "Sits near the right end of PMillConveyor1.",
+    props: ["Palette: MHL → Position on Conveyor", "Used by: CSP_Mill_1 (Convey to: Position on conveyor → ConveyorEnd1)"],
+    tip: "Drag it directly onto PMillConveyor1 until it locks onto the track."
+  },
+  ConveyorEnd2: {
+    title: "ConveyorEnd2 (Area 1 — Position on Conveyor)",
+    badge: ["Area 1", "#dc2626"],
+    connects: "Sits near the right end of PMillConveyor2.",
+    props: ["Palette: MHL → Position on Conveyor", "Used by: CSP_Mill_2 (Convey to: Position on conveyor → ConveyorEnd2)"],
+    tip: "Drag it directly onto PMillConveyor2 until it locks onto the track."
+  },
+  storageCoils: {
+    title: "storageCoils (Area 2 — Storage Rack)",
+    badge: ["Area 2", "#2563eb"],
+    connects: "Surrounded by auto-generated storage aisle paths connecting NodeReceiving/SPM/CAL on the left to NodeShipping on the right.",
+    props: ["Rack type: Selective | Placement: Back-to-back | Racks: 1 | Bays: 150 | Cells/slot: 1 | Shelves: 1", "FIX GIANT HEIGHT: Set Cell width to ~0.18 m (or drag bottom handle up) so all 150 bays fit inside the right yard box!", "Click button: Create storage network (bottom of Properties)"],
+    tip: "This rack was the giant vertical blue strip shooting off the bottom of your screenshot!"
+  },
+  StorageNetwork: {
+    title: "Storage Network Aisles (Auto-Generated)",
+    badge: ["Area 2", "#2563eb"],
+    connects: "Auto-created when you click 'Create storage network' on storageCoils. Snap all 4 incoming/outgoing purple paths onto these blue aisle paths!",
+    props: ["Left aisle receives paths from: NodeReceiving (top), NodeInputSPM (middle), NodeInputCAL (bottom)", "Right aisle connects to: NodeShipping"],
+    tip: "Without clicking 'Create storage network' and snapping paths to it, input_Yard and out_Yard1..5 cannot reach the bays."
+  },
+  NodeReceiving: {
+    title: "NodeReceiving (Area 3 — Receiving Bay)",
+    badge: ["Area 3", "#7c3aed"],
+    connects: "Right of ConveyorEnd1/2 → connects RIGHT to storageCoils top aisle AND DOWN to NodeInputPLTCM.",
+    props: ["Attractors: 6", "Used by: CSP_Mill_Delay, moveTo, moveTo1, moveTo2, moveTo3, moveTo4"],
+    tip: "Place directly over the upper-center grey room right after the hot mill conveyors."
+  },
+  NodeInputPLTCM: {
+    title: "NodeInputPLTCM (Area 3 — Pickling Line)",
+    badge: ["Area 3", "#7c3aed"],
+    connects: "From NodeReceiving (above) → branches DOWN to NodeBAFCoils and NodeInputCAL.",
+    props: ["Attractors: 2", "Used by: batch (locationNode), PLTCM (delay location), CAL (queue location)"],
+    tip: "Place directly below NodeReceiving on the grey room."
+  },
+  NodeBAFCoils: {
+    title: "NodeBAFCoils (Area 3 — Batch Annealing)",
+    badge: ["Area 3", "#7c3aed"],
+    connects: "From NodeInputPLTCM (left) → right to NodeInputSPM.",
+    props: ["Attractors: 24 (capacity of BAF is 23)", "Used by: BAF (location), SPM (queue location)"],
+    tip: "Place on the large center-bottom-left grey room."
+  },
+  NodeInputSPM: {
+    title: "NodeInputSPM (Area 3 — Skin Pass Mill)",
+    badge: ["Area 3", "#7c3aed"],
+    connects: "From NodeBAFCoils (left) → right to storageCoils left aisle.",
+    props: ["Attractors: 1", "Used by: SPM (delay location)"],
+    tip: "Place on the narrow grey room directly right of BAF."
+  },
+  NodeInputCAL: {
+    title: "NodeInputCAL (Area 3 — Continuous Annealing)",
+    badge: ["Area 3", "#7c3aed"],
+    connects: "From NodeInputPLTCM (left branch) → right to storageCoils left aisle.",
+    props: ["Attractors: 3", "Used by: CAL (delay location)"],
+    tip: "Place on the wide bottom grey room beneath BAF."
+  },
+  NodeShipping: {
+    title: "NodeShipping + ShippingNode1..5 (Area 3)",
+    badge: ["Area 3", "#7c3aed"],
+    connects: "Connected on its left edge to storageCoils right aisle.",
+    props: ["Contains 5 PointNodes stacked top-to-bottom: ShippingNode1 (HR), ShippingNode2 (HRP), ShippingNode3 (CRFH), ShippingNode4 (CRFP), ShippingNode5 (GIGA)", "Used by: out_Yard1..5 (Destination: Network node)"],
+    tip: "Place on the far-right vertical grey box to the right of storageCoils."
+  },
+  ShippingNodes: {
+    title: "ShippingNode1–5 (5 Finished Product Nodes)",
+    badge: ["Area 3", "#7c3aed"],
+    connects: "Inside NodeShipping (right of storageCoils).",
+    props: ["ShippingNode1 → out_Yard1 → HR (orange)", "ShippingNode2 → out_Yard2 → HRP (purple)", "ShippingNode3 → out_Yard3 → CRFH (blue)", "ShippingNode4 → out_Yard4 → CRFP (green)", "ShippingNode5 → out_Yard5 → GIGA (gray)"],
+    tip: "After Task 3 condition routing, each circle shows only its matching coil color."
+  },
+  PathUpper: {
+    title: "Upper Path: NodeReceiving → Yard Storage",
+    badge: ["Area 3 Path", "#7c3aed"],
+    connects: "Right edge of NodeReceiving ──▶ Top of storageCoils generated aisle.",
+    props: ["Palette: Space Markup → Path (bidirectional)", "Carries: HR coils (moveTo) and finished coils returning to storage"],
+    tip: "Snap both ends until green dots appear."
+  },
+  PathRecToPLTCM: {
+    title: "Vertical Path: NodeReceiving → NodeInputPLTCM",
+    badge: ["Area 3 Path", "#7c3aed"],
+    connects: "Bottom of NodeReceiving ──▶ Top of NodeInputPLTCM.",
+    props: ["Remember this path's Name (e.g. path6)!", "Set it as Agent location on batch AND Agent location (queue) on PLTCM (slide 36)."],
+    tip: "This is the queue path where pairs of coils wait before pickling."
+  },
+  PathPLTCMBranch: {
+    title: "Branch Paths: NodeInputPLTCM → BAF & CAL",
+    badge: ["Area 3 Path", "#7c3aed"],
+    connects: "Bottom of NodeInputPLTCM ──▶ Left of NodeBAFCoils AND Left of NodeInputCAL.",
+    props: ["Palette: Space Markup → Path (bidirectional)"],
+    tip: "Draw down from NodeInputPLTCM, click to branch right into NodeBAFCoils, and continue down + right into NodeInputCAL."
+  },
+  PathBAFToSPM: {
+    title: "Path: NodeBAFCoils → NodeInputSPM",
+    badge: ["Area 3 Path", "#7c3aed"],
+    connects: "Right edge of NodeBAFCoils ──▶ Left edge of NodeInputSPM.",
+    props: ["Palette: Space Markup → Path"],
+    tip: "Short horizontal snap between the two boxes."
+  },
+  PathSPMToYard: {
+    title: "Path: NodeInputSPM → Yard Storage Aisle",
+    badge: ["Area 3 Path", "#7c3aed"],
+    connects: "Right edge of NodeInputSPM ──▶ Left aisle of storageCoils.",
+    props: ["Palette: Space Markup → Path"],
+    tip: "Snap directly onto the vertical aisle generated by Create storage network."
+  },
+  PathCALToYard: {
+    title: "Path: NodeInputCAL → Yard Storage Aisle",
+    badge: ["Area 3 Path", "#7c3aed"],
+    connects: "Right edge of NodeInputCAL ──▶ Left aisle of storageCoils.",
+    props: ["Palette: Space Markup → Path"],
+    tip: "Snap directly onto the vertical aisle generated by Create storage network."
+  },
+  PathYardToShip: {
+    title: "Path: Yard Storage Aisle → NodeShipping",
+    badge: ["Area 3 Path", "#7c3aed"],
+    connects: "Right aisle of storageCoils ──▶ Left edge of NodeShipping.",
+    props: ["Palette: Space Markup → Path", "Allows out_Yard1..5 (Retrieve) to deliver coils to ShippingNode1..5."],
+    tip: "Required so agents leave storageCoils and reach the 5 shipping nodes."
+  }
+};
+
+function showInspector(id) {
+  const item = INFO[id];
+  if (!item) return;
+  const body = document.getElementById("inspectorBody");
+  body.innerHTML =
+    '<h3 class="insp-title">' + item.title + '</h3>' +
+    '<span class="badge" style="background:' + item.badge[1] + ';">' + item.badge[0] + '</span>' +
+    '<div class="insp-section"><h4>What Connects to What</h4><p>' + item.connects + '</p></div>' +
+    '<div class="insp-section"><h4>Exact AnyLogic Properties</h4><ul>' + item.props.map(p => '<li>' + p + '</li>').join('') + '</ul></div>' +
+    '<div class="insp-section"><h4>Tip</h4><p style="color:#334155;">' + item.tip + '</p></div>';
+}
+
+document.querySelectorAll(".el-interactive").forEach(el => {
+  el.addEventListener("click", () => showInspector(el.dataset.id));
+});
+
+const layers = ["phase1", "area1", "area2", "area3"];
+document.querySelectorAll(".btn[data-filter]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".btn[data-filter]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const f = btn.dataset.filter;
+    layers.forEach(l => {
+      const g = document.querySelector(".layer-" + l);
+      if (g) g.classList.toggle("dimmed", f !== "all" && f !== l);
+    });
+  });
+});
+
+document.getElementById("toggleBg").addEventListener("click", () => {
+  const bg = document.getElementById("plantBg");
+  bg.setAttribute("opacity", bg.getAttribute("opacity") === "0.88" ? "0.15" : "0.88");
+});
+
+const checks = document.querySelectorAll("#checklist input[type=checkbox]");
+checks.forEach(cb => {
+  const k = "pms_bp_" + cb.dataset.key;
+  cb.checked = localStorage.getItem(k) === "1";
+  cb.addEventListener("change", () => localStorage.setItem(k, cb.checked ? "1" : "0"));
+});
+document.getElementById("resetChecks").addEventListener("click", () => {
+  checks.forEach(cb => {
+    cb.checked = false;
+    localStorage.removeItem("pms_bp_" + cb.dataset.key);
+  });
+});
+</script>
+</body>
+</html>
