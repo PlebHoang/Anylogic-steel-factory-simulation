@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PMS Steel Manufacturing Plant — Exact AnyLogic Flowchart Blueprint</title>
+<style>
+  :root {
+    --bg: #f5f7fa;
+    --panel: #ffffff;
+    --ink: #111827;
+    --muted: #64748b;
+    --border: #d8dee6;
+    --accent: #2563eb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  header {
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 16px 26px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  header h1 { margin: 0; font-size: 1.2rem; }
+  header p { margin: 2px 0 0; font-size: 0.84rem; color: #94a3b8; }
+  .bar {
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 26px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 350px;
+    gap: 16px;
+    padding: 16px 26px 28px;
+    max-width: 1780px;
+    margin: 0 auto;
+  }
+  @media (max-width: 1180px) {
+    .layout { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .card-head {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .svg-scroll { overflow-x: auto; padding: 12px; background: #fbfcfe; }
+  svg { display: block; min-width: 1280px; width: 100%; height: auto; }
+  .blk { cursor: pointer; transition: filter 0.12s; }
+  .blk:hover { filter: drop-shadow(0 0 4px rgba(37, 99, 235, 0.7)); }
+  .blk.selected rect, .blk.selected polygon, .blk.selected circle {
+    stroke: #2563eb !important;
+    stroke-width: 3 !important;
+  }
+  .dim { opacity: 0.14; }
+  .insp { padding: 14px 16px; font-size: 0.86rem; line-height: 1.5; }
+  .insp h3 { margin: 0 0 6px; font-size: 1.02rem; }
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+  .insp h4 {
+    margin: 12px 0 4px;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .insp ul { margin: 0; padding-left: 18px; }
+  code {
+    background: #eef2f7;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Exact AnyLogic Flowchart Blueprint — <code>PMS_Steel_Mfg_Group8</code></h1>
+    <p>True-to-spec spatial layout: Phase 1–4 + Task 2 TimeMeasure + Task 3 Colors &amp; <code>selectOutput6</code> + Task 5a Maintenance + Task 5b SD</p>
+  </div>
+  <div style="font-size:0.8rem; color:#cbd5e1;">Click any block to see its exact ports, properties &amp; 1-line Java code</div>
+</header>
+
+<div class="bar">
+  <button class="btn active" data-phase="all">Show Full Flowchart</button>
+  <button class="btn" data-phase="p1">Phase 1: Casting</button>
+  <button class="btn" data-phase="p2">Phase 2: Milling + Slab Time</button>
+  <button class="btn" data-phase="p3">Phase 3: Tertiary + Colors</button>
+  <button class="btn" data-phase="p4">Phase 4: selectOutput6 &amp; Sinks</button>
+  <button class="btn" data-phase="p5">Task 5a/5b: Maint &amp; SD</button>
+</div>
+
+<div class="layout">
+  <div class="card">
+    <div class="card-head">
+      <span>Main Flowchart Canvas (Zero Crossed Wires — Exact Port Connections)</span>
+      <span style="font-size:0.76rem; color:var(--muted);">Upper Split dot = original (Sink) | Lower Split dot = copy (Next stage)</span>
+    </div>
+    <div class="svg-scroll">
+      <svg id="fcSvg" viewBox="0 0 1440 760" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+          </marker>
+          <marker id="arO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#ea580c"/>
+          </marker>
+          <marker id="arP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#9333ea"/>
+          </marker>
+          <marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+          </marker>
+          <marker id="arG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+          </marker>
+        </defs>
+
+        <rect x="8" y="8" width="1424" height="258" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="6,4"/>
+        <text x="20" y="27" font-size="11" font-weight="700" fill="#475569">ROW 1 — PHASE 1 (CASTING) &amp; PHASE 2 (MILLING + TASK 2 SLAB TIME)</text>
+
+        <rect x="8" y="278" width="1424" height="340" rx="8" fill="#fdfcff" stroke="#d8b4fe" stroke-dasharray="6,4"/>
+        <text x="20" y="297" font-size="11" font-weight="700" fill="#6b21a8">ROW 2 — PHASE 3 (TERTIARY + TASK 3 COLORS) &amp; PHASE 4 (input_Yard → selectOutput6 → 5 SINKS)</text>
+
+        <rect x="8" y="630" width="1424" height="120" rx="8" fill="#fffafa" stroke="#fecaca" stroke-dasharray="6,4"/>
+        <text x="20" y="649" font-size="11" font-weight="700" fill="#991b1b">ROW 3 — TASK 5a (CRANE MAINTENANCE), TASK 5b (REFURBISHING SD) &amp; HELPER FUNCTIONS</text>
+
+        <g class="grp-p1">
+          <g class="blk" data-id="ScrapInput">
+            <rect x="20" y="88" width="84" height="34" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+            <text x="62" y="109" text-anchor="middle" font-size="10" font-weight="700">ScrapInput1</text>
+            <rect x="20" y="178" width="84" height="34" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+            <text x="62" y="199" text-anchor="middle" font-size="10" font-weight="700">ScrapInput2</text>
+          </g>
+          <line x1="104" y1="105" x2="128" y2="105" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+          <line x1="104" y1="195" x2="128" y2="195" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+
+          <g class="blk" data-id="EAF">
+            <rect x="130" y="88" width="66" height="34" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+            <text x="163" y="109" text-anchor="middle" font-size="10" font-weight="700">EAF_1</text>
+            <rect x="130" y="178" width="66" height="34" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+            <text x="163" y="199" text-anchor="middle" font-size="10" font-weight="700">EAF_2</text>
+          </g>
+          <line x1="196" y1="105" x2="218" y2="105" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+          <line x1="196" y1="195" x2="218" y2="195" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+
+          <g class="blk" data-id="LF">
+            <rect x="220" y="88" width="90" height="34" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+            <text x="265" y="109" text-anchor="middle" font-size="9.5" font-weight="700">LadleFurnace_1</text>
+            <rect x="220" y="178" width="90" height="34" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+            <text x="265" y="199" text-anchor="middle" font-size="9.5" font-weight="700">LadleFurnace_2</text>
+          </g>
+          <polyline points="310,105 326,105 326,150 342,150" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+          <polyline points="310,195 326,195 326,150" fill="none" stroke="#334155" stroke-width="1.6"/>
+
+          <g class="blk" data-id="RH_Plant">
+            <rect x="344" y="133" width="70" height="34" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+            <text x="379" y="154" text-anchor="middle" font-size="10" font-weight="700">RH_Plant</text>
+          </g>
+          <line x1="414" y1="150" x2="432" y2="150" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+
+          <g class="blk" data-id="selectOutput">
+            <polygon points="452,132 470,150 452,168 434,150" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+            <text x="452" y="180" text-anchor="middle" font-size="8.5" fill="#0369a1">0.5</text>
+          </g>
+          <polyline points="470,150 482,150 482,105 494,105" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+          <polyline points="452,168 452,195 494,195" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+
+          <g class="blk" data-id="CSP_Furnace">
+            <rect x="496" y="88" width="84" height="34" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+            <text x="538" y="109" text-anchor="middle" font-size="9.5" font-weight="700">CSP_Furnace1</text>
+            <rect x="496" y="178" width="84" height="34" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+            <text x="538" y="199" text-anchor="middle" font-size="9.5" font-weight="700">CSP_Furnace2</text>
+          </g>
+          <line x1="580" y1="105" x2="598" y2="105" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+          <line x1="580" y1="195" x2="598" y2="195" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+
+          <g class="blk" data-id="casting">
+            <rect x="600" y="88" width="66" height="34" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+            <text x="633" y="109" text-anchor="middle" font-size="9.5" font-weight="700">casting_1</text>
+            <rect x="600" y="178" width="66" height="34" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+            <text x="633" y="199" text-anchor="middle" font-size="9.5" font-weight="700">casting_2</text>
+          </g>
+          <line x1="666" y1="105" x2="686" y2="105" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+          <line x1="666" y1="195" x2="686" y2="195" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+
+          <g class="blk" data-id="slab_split">
+            <polygon points="688,88 738,99 738,119 688,122" fill="#bae6fd" stroke="#0284c7" stroke-width="1.8"/>
+            <text x="712" y="109" text-anchor="middle" font-size="9.5" font-weight="700">slab_1</text>
+            <polygon points="688,178 738,189 738,209 688,212" fill="#bae6fd" stroke="#0284c7" stroke-width="1.8"/>
+            <text x="712" y="199" text-anchor="middle" font-size="9.5" font-weight="700">slab_2</text>
+          </g>
+          <polyline points="738,97 754,97 754,54 776,54" fill="none" stroke="#dc2626" stroke-width="1.4" marker-end="url(#ar)"/>
+          <polyline points="738,187 762,187 762,54 776,54" fill="none" stroke="#dc2626" stroke-width="1.4"/>
+          <g class="blk" data-id="LadleToSlab">
+            <rect x="778" y="38" width="160" height="30" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+            <text x="858" y="57" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">LadleToSlab → output_slab</text>
+          </g>
+        </g>
+
+        <g class="grp-p2">
+          <line x1="738" y1="115" x2="776" y2="115" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+          <line x1="738" y1="205" x2="776" y2="205" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+
+          <g class="blk" data-id="slabTimeStart">
+            <rect x="778" y="98" width="84" height="34" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+            <text x="820" y="119" text-anchor="middle" font-size="9" font-weight="700">slabTimeStart1</text>
+            <rect x="778" y="188" width="84" height="34" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+            <text x="820" y="209" text-anchor="middle" font-size="9" font-weight="700">slabTimeStart2</text>
+          </g>
+          <line x1="862" y1="115" x2="882" y2="115" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+          <line x1="862" y1="205" x2="882" y2="205" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+
+          <g class="blk" data-id="CSP_Caster">
+            <rect x="884" y="98" width="132" height="34" rx="5" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.6"/>
+            <text x="950" y="113" text-anchor="middle" font-size="8.8" font-weight="700">CSP_Enter1→Caster1→Exit1</text>
+            <text x="950" y="125" text-anchor="middle" font-size="7.8" fill="#6b21a8">PCSPCaster1 → PMillConveyor1</text>
+            <rect x="884" y="188" width="132" height="34" rx="5" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.6"/>
+            <text x="950" y="203" text-anchor="middle" font-size="8.8" font-weight="700">CSP_Enter2→Caster2→Exit2</text>
+            <text x="950" y="215" text-anchor="middle" font-size="7.8" fill="#6b21a8">PCSPCaster2 → PMillConveyor2</text>
+          </g>
+          <line x1="1016" y1="115" x2="1034" y2="115" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+          <line x1="1016" y1="205" x2="1034" y2="205" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+
+          <g class="blk" data-id="slabTimeEnd">
+            <rect x="1036" y="98" width="80" height="34" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+            <text x="1076" y="119" text-anchor="middle" font-size="9" font-weight="700">slabTimeEnd1</text>
+            <rect x="1036" y="188" width="80" height="34" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+            <text x="1076" y="209" text-anchor="middle" font-size="9" font-weight="700">slabTimeEnd2</text>
+          </g>
+          <line x1="1116" y1="115" x2="1136" y2="115" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+          <line x1="1116" y1="205" x2="1136" y2="205" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+
+          <g class="blk" data-id="coil_split">
+            <polygon points="1138,98 1188,109 1188,129 1138,132" fill="#bae6fd" stroke="#0284c7" stroke-width="1.8"/>
+            <text x="1162" y="119" text-anchor="middle" font-size="9.5" font-weight="700">coil_1</text>
+            <polygon points="1138,188 1188,199 1188,219 1138,222" fill="#bae6fd" stroke="#0284c7" stroke-width="1.8"/>
+            <text x="1162" y="209" text-anchor="middle" font-size="9.5" font-weight="700">coil_2</text>
+          </g>
+          <polyline points="1188,107 1204,107 1204,54 1226,54" fill="none" stroke="#dc2626" stroke-width="1.4" marker-end="url(#ar)"/>
+          <polyline points="1188,197 1212,197 1212,54 1226,54" fill="none" stroke="#dc2626" stroke-width="1.4"/>
+          <g class="blk" data-id="SlabToCoil">
+            <rect x="1228" y="38" width="160" height="30" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+            <text x="1308" y="57" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">SlabToCoil → output_coil</text>
+          </g>
+
+          <line x1="1188" y1="125" x2="1226" y2="125" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+          <line x1="1188" y1="215" x2="1226" y2="215" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+
+          <g class="blk" data-id="CSP_Mill">
+            <rect x="1228" y="108" width="184" height="34" rx="5" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.6"/>
+            <text x="1320" y="123" text-anchor="middle" font-size="8.8" font-weight="700">CSP_Mill_Enter_1→Mill_1→Exit_1</text>
+            <text x="1320" y="135" text-anchor="middle" font-size="7.8" fill="#6b21a8">Target: ConveyorEnd1</text>
+            <rect x="1228" y="198" width="184" height="34" rx="5" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.6"/>
+            <text x="1320" y="213" text-anchor="middle" font-size="8.8" font-weight="700">CSP_Mill_Enter_2→Mill_2→Exit_2</text>
+            <text x="1320" y="225" text-anchor="middle" font-size="7.8" fill="#6b21a8">Target: ConveyorEnd2</text>
+          </g>
+        </g>
+
+        <g class="grp-p3">
+          <polyline points="1412,125 1424,125 1424,268 38,268 38,390 54,390" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+          <polyline points="1412,215 1424,215" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,3"/>
+
+          <g class="blk" data-id="selectOutput1">
+            <polygon points="82,366 108,390 82,414 56,390" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+            <text x="82" y="393" text-anchor="middle" font-size="8.5" font-weight="700">sO1</text>
+            <text x="82" y="427" text-anchor="middle" font-size="8.5" font-weight="700" fill="#c2410c">selectOutput1 (0.5)</text>
+            <text x="82" y="438" text-anchor="middle" font-size="7.8" fill="#ea580c">On enter: "milled"</text>
+          </g>
+
+          <polyline points="108,390 128,390 128,332 152,332" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#arO)"/>
+          <text x="132" y="325" font-size="8" font-weight="700" fill="#ea580c">True (50% HR)</text>
+          <g class="blk" data-id="HR_branch">
+            <rect x="154" y="315" width="118" height="34" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
+            <text x="213" y="336" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9a3412">CSP_Mill_Delay</text>
+            <line x1="272" y1="332" x2="298" y2="332" stroke="#ea580c" stroke-width="1.8" marker-end="url(#arO)"/>
+            <rect x="300" y="315" width="84" height="34" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
+            <text x="342" y="336" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9a3412">moveTo</text>
+          </g>
+          <polyline points="384,332 768,332 768,448 790,448" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#arO)"/>
+
+          <polyline points="82,414 82,456 152,456" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#arP)"/>
+          <text x="88" y="451" font-size="8" font-weight="700" fill="#7c3aed">False (50%)</text>
+
+          <g class="blk" data-id="batch">
+            <rect x="154" y="439" width="82" height="34" rx="5" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.8"/>
+            <text x="195" y="454" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5b21b6">batch (2)</text>
+            <text x="195" y="466" text-anchor="middle" font-size="7.8" fill="#6b21a8">new: coil</text>
+          </g>
+          <line x1="236" y1="456" x2="262" y2="456" stroke="#7c3aed" stroke-width="2" marker-end="url(#arP)"/>
+
+          <g class="blk" data-id="PLTCM">
+            <rect x="264" y="439" width="110" height="34" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="319" y="454" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e3a8a">PLTCM (Cranes)</text>
+            <text x="319" y="466" text-anchor="middle" font-size="7.5" fill="#1d4ed8">in:"milled" out:"pickled"</text>
+          </g>
+          <line x1="374" y1="456" x2="398" y2="456" stroke="#334155" stroke-width="1.8" marker-end="url(#ar)"/>
+
+          <g class="blk" data-id="selectOutput2">
+            <polygon points="420,436 440,456 420,476 400,456" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.8"/>
+            <text x="420" y="459" text-anchor="middle" font-size="8.5" font-weight="700">sO2</text>
+            <text x="420" y="429" text-anchor="middle" font-size="7.8" fill="#4338ca">probPLTCM</text>
+          </g>
+          <polyline points="440,456 462,456 462,396 482,396" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arB)"/>
+
+          <g class="blk" data-id="selectOutput3">
+            <polygon points="502,376 522,396 502,416 482,396" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.8"/>
+            <text x="502" y="399" text-anchor="middle" font-size="8.5" font-weight="700">sO3</text>
+          </g>
+          <line x1="522" y1="396" x2="660" y2="396" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arB)"/>
+          <g class="blk" data-id="CRFH_branch">
+            <rect x="662" y="379" width="88" height="34" rx="5" fill="#eff6ff" stroke="#4682b4" stroke-width="1.8"/>
+            <text x="706" y="394" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e3a8a">moveTo1</text>
+            <text x="706" y="406" text-anchor="middle" font-size="7.8" fill="#4682b4">CRFH (blue)</text>
+          </g>
+          <polyline points="750,396 768,396 768,448" fill="none" stroke="#4682b4" stroke-width="1.8"/>
+
+          <polyline points="420,476 420,504 456,504" fill="none" stroke="#9333ea" stroke-width="1.8" marker-end="url(#arP)"/>
+          <g class="blk" data-id="selectOutput4">
+            <polygon points="476,484 496,504 476,524 456,504" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.8"/>
+            <text x="476" y="507" text-anchor="middle" font-size="8.5" font-weight="700">sO4</text>
+            <text x="444" y="498" text-anchor="end" font-size="7.8" fill="#7e22ce">probCR</text>
+          </g>
+          <line x1="496" y1="504" x2="544" y2="504" stroke="#9333ea" stroke-width="1.8" marker-end="url(#arP)"/>
+          <g class="blk" data-id="HRP_branch">
+            <rect x="546" y="487" width="88" height="34" rx="5" fill="#faf5ff" stroke="#ba55d3" stroke-width="1.8"/>
+            <text x="590" y="502" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6b21a8">SL</text>
+            <text x="590" y="514" text-anchor="middle" font-size="7.5" fill="#9333ea">out:"sheared"</text>
+            <line x1="634" y1="504" x2="660" y2="504" stroke="#9333ea" stroke-width="1.8" marker-end="url(#arP)"/>
+            <rect x="662" y="487" width="88" height="34" rx="5" fill="#faf5ff" stroke="#ba55d3" stroke-width="1.8"/>
+            <text x="706" y="502" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6b21a8">moveTo2</text>
+            <text x="706" y="514" text-anchor="middle" font-size="7.8" fill="#9333ea">HRP (purple)</text>
+          </g>
+          <polyline points="750,504 768,504 768,448" fill="none" stroke="#ba55d3" stroke-width="1.8"/>
+
+          <polyline points="476,524 476,562 492,562" fill="none" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arG)"/>
+          <g class="blk" data-id="selectOutput5">
+            <polygon points="512,542 532,562 512,582 492,562" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+            <text x="512" y="565" text-anchor="middle" font-size="8.5" font-weight="700">sO5</text>
+          </g>
+          <line x1="532" y1="562" x2="544" y2="562" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arG)"/>
+          <g class="blk" data-id="CRFP_branch">
+            <rect x="546" y="545" width="54" height="34" rx="5" fill="#f0fdf4" stroke="#228b22" stroke-width="1.8"/>
+            <text x="573" y="560" text-anchor="middle" font-size="9" font-weight="700" fill="#166534">BAF</text>
+            <text x="573" y="572" text-anchor="middle" font-size="7" fill="#15803d">"baf"</text>
+            <line x1="600" y1="562" x2="610" y2="562" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arG)"/>
+            <rect x="612" y="545" width="54" height="34" rx="5" fill="#f0fdf4" stroke="#228b22" stroke-width="1.8"/>
+            <text x="639" y="560" text-anchor="middle" font-size="9" font-weight="700" fill="#166534">SPM</text>
+            <text x="639" y="572" text-anchor="middle" font-size="7" fill="#15803d">"spm"</text>
+            <line x1="666" y1="562" x2="676" y2="562" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arG)"/>
+            <rect x="678" y="545" width="72" height="34" rx="5" fill="#f0fdf4" stroke="#228b22" stroke-width="1.8"/>
+            <text x="714" y="560" text-anchor="middle" font-size="9" font-weight="700" fill="#166534">moveTo3</text>
+            <text x="714" y="572" text-anchor="middle" font-size="7.5" fill="#15803d">CRFP</text>
+          </g>
+          <polyline points="750,562 768,562 768,448" fill="none" stroke="#228b22" stroke-width="1.8"/>
+
+          <polyline points="502,416 502,450 538,450 538,602 544,602" fill="none" stroke="#555" stroke-width="1.6" stroke-dasharray="4,2" marker-end="url(#ar)"/>
+          <polyline points="512,582 512,602 544,602" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#ar)"/>
+          <g class="blk" data-id="GIGA_branch">
+            <rect x="546" y="586" width="88" height="28" rx="5" fill="#f1f5f9" stroke="#555" stroke-width="1.8"/>
+            <text x="590" y="604" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">CAL ("cal")</text>
+            <line x1="634" y1="600" x2="660" y2="600" stroke="#555" stroke-width="1.6" marker-end="url(#ar)"/>
+            <rect x="662" y="586" width="88" height="28" rx="5" fill="#f1f5f9" stroke="#555" stroke-width="1.8"/>
+            <text x="706" y="604" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">moveTo4 (GIGA)</text>
+          </g>
+          <polyline points="750,600 768,600 768,448" fill="none" stroke="#555" stroke-width="1.6"/>
+        </g>
+
+        <g class="grp-p4">
+          <g class="blk" data-id="input_Yard">
+            <rect x="792" y="424" width="94" height="48" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.2"/>
+            <text x="839" y="445" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">input_Yard</text>
+            <text x="839" y="460" text-anchor="middle" font-size="8.2" fill="#1d4ed8">storageCoils</text>
+          </g>
+          <line x1="886" y1="448" x2="920" y2="448" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+
+          <g class="blk" data-id="selectOutput6">
+            <polygon points="960,404 1002,448 960,492 922,448" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.4"/>
+            <text x="961" y="445" text-anchor="middle" font-size="9.5" font-weight="700" fill="#115e59">selectOutput6</text>
+            <text x="961" y="458" text-anchor="middle" font-size="8" fill="#0f766e">(SelectOutput5)</text>
+            <text x="961" y="508" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f766e">Replaces SelectOutputIn/Out!</text>
+          </g>
+
+          <polyline points="996,432 1030,330 1068,330" fill="none" stroke="#ff8c00" stroke-width="2" marker-end="url(#arO)"/>
+          <text x="1018" y="324" font-size="8" font-weight="700" fill="#c2410c">1: "HR"</text>
+          <polyline points="1000,440 1034,388 1068,388" fill="none" stroke="#ba55d3" stroke-width="2" marker-end="url(#arP)"/>
+          <text x="1020" y="382" font-size="8" font-weight="700" fill="#7e22ce">2: "HRP"</text>
+          <line x1="1002" y1="448" x2="1068" y2="448" stroke="#4682b4" stroke-width="2" marker-end="url(#arB)"/>
+          <text x="1020" y="442" font-size="8" font-weight="700" fill="#1e40af">3: "CRFH"</text>
+          <polyline points="1000,456 1034,508 1068,508" fill="none" stroke="#228b22" stroke-width="2" marker-end="url(#arG)"/>
+          <text x="1020" y="502" font-size="8" font-weight="700" fill="#166534">4: "CRFP"</text>
+          <polyline points="996,464 1030,568 1068,568" fill="none" stroke="#555" stroke-width="2" marker-end="url(#ar)"/>
+          <text x="1020" y="562" font-size="8" font-weight="700" fill="#334155">5: else</text>
+
+          <g class="blk" data-id="out_HR">
+            <rect x="1070" y="313" width="90" height="34" rx="5" fill="#fff7ed" stroke="#ff8c00" stroke-width="1.8"/>
+            <text x="1115" y="334" text-anchor="middle" font-size="9.5" font-weight="700">out_Yard1</text>
+            <line x1="1160" y1="330" x2="1186" y2="330" stroke="#ff8c00" stroke-width="1.8" marker-end="url(#arO)"/>
+            <rect x="1188" y="313" width="66" height="34" rx="17" fill="#ff8c00"/>
+            <text x="1221" y="334" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">HR</text>
+            <rect x="1272" y="315" width="140" height="30" rx="5" fill="#f8fafc" stroke="#94a3b8"/>
+            <text x="1342" y="334" text-anchor="middle" font-size="9" font-weight="600">outputHR = HR.count()</text>
+          </g>
+
+          <g class="blk" data-id="out_HRP">
+            <rect x="1070" y="371" width="90" height="34" rx="5" fill="#faf5ff" stroke="#ba55d3" stroke-width="1.8"/>
+            <text x="1115" y="392" text-anchor="middle" font-size="9.5" font-weight="700">out_Yard2</text>
+            <line x1="1160" y1="388" x2="1186" y2="388" stroke="#ba55d3" stroke-width="1.8" marker-end="url(#arP)"/>
+            <rect x="1188" y="371" width="66" height="34" rx="17" fill="#ba55d3"/>
+            <text x="1221" y="392" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">HRP</text>
+            <rect x="1272" y="373" width="140" height="30" rx="5" fill="#f8fafc" stroke="#94a3b8"/>
+            <text x="1342" y="392" text-anchor="middle" font-size="9" font-weight="600">outputHRP = HRP.count()</text>
+          </g>
+
+          <g class="blk" data-id="out_CRFH">
+            <rect x="1070" y="431" width="90" height="34" rx="5" fill="#eff6ff" stroke="#4682b4" stroke-width="1.8"/>
+            <text x="1115" y="452" text-anchor="middle" font-size="9.5" font-weight="700">out_Yard3</text>
+            <line x1="1160" y1="448" x2="1186" y2="448" stroke="#4682b4" stroke-width="1.8" marker-end="url(#arB)"/>
+            <rect x="1188" y="431" width="66" height="34" rx="17" fill="#4682b4"/>
+            <text x="1221" y="452" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">CRFH</text>
+            <rect x="1272" y="433" width="140" height="30" rx="5" fill="#f8fafc" stroke="#94a3b8"/>
+            <text x="1342" y="452" text-anchor="middle" font-size="9" font-weight="600">outputCRFH = CRFH.count()</text>
+          </g>
+
+          <g class="blk" data-id="out_CRFP">
+            <rect x="1070" y="491" width="90" height="34" rx="5" fill="#f0fdf4" stroke="#228b22" stroke-width="1.8"/>
+            <text x="1115" y="512" text-anchor="middle" font-size="9.5" font-weight="700">out_Yard4</text>
+            <line x1="1160" y1="508" x2="1186" y2="508" stroke="#228b22" stroke-width="1.8" marker-end="url(#arG)"/>
+            <rect x="1188" y="491" width="66" height="34" rx="17" fill="#228b22"/>
+            <text x="1221" y="512" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">CRFP</text>
+            <rect x="1272" y="493" width="140" height="30" rx="5" fill="#f8fafc" stroke="#94a3b8"/>
+            <text x="1342" y="512" text-anchor="middle" font-size="9" font-weight="600">outputCRFP = CRFP.count()</text>
+          </g>
+
+          <g class="blk" data-id="out_GIGA">
+            <rect x="1070" y="551" width="90" height="34" rx="5" fill="#f1f5f9" stroke="#555" stroke-width="1.8"/>
+            <text x="1115" y="572" text-anchor="middle" font-size="9.5" font-weight="700">out_Yard5</text>
+            <line x1="1160" y1="568" x2="1186" y2="568" stroke="#555" stroke-width="1.8" marker-end="url(#ar)"/>
+            <rect x="1188" y="551" width="66" height="34" rx="17" fill="#555"/>
+            <text x="1221" y="572" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">GIGA</text>
+            <rect x="1272" y="553" width="140" height="30" rx="5" fill="#f8fafc" stroke="#94a3b8"/>
+            <text x="1342" y="572" text-anchor="middle" font-size="9" font-weight="600">outputGIGA = GIGA.count()</text>
+          </g>
+        </g>
+
+        <g class="grp-p5">
+          <g class="blk" data-id="Maint">
+            <rect x="20" y="672" width="128" height="36" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+            <text x="84" y="694" text-anchor="middle" font-size="9.5" font-weight="700">MaintenanceOrder</text>
+            <line x1="148" y1="690" x2="170" y2="690" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+
+            <rect x="172" y="672" width="136" height="36" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+            <text x="240" y="694" text-anchor="middle" font-size="9.5" font-weight="700">SeizeForMaint (2)</text>
+            <line x1="308" y1="690" x2="330" y2="690" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+
+            <rect x="332" y="672" width="118" height="36" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+            <text x="391" y="694" text-anchor="middle" font-size="9.5" font-weight="700">Maintenance (2m)</text>
+            <line x1="450" y1="690" x2="472" y2="690" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+
+            <rect x="474" y="672" width="102" height="36" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+            <text x="525" y="694" text-anchor="middle" font-size="9.5" font-weight="700">ReleaseMaint</text>
+            <line x1="576" y1="690" x2="598" y2="690" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+
+            <rect x="600" y="672" width="98" height="36" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+            <text x="649" y="694" text-anchor="middle" font-size="9.5" font-weight="700">MaintDone</text>
+          </g>
+
+          <g class="blk" data-id="Refurbishing">
+            <rect x="740" y="666" width="320" height="48" rx="6" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8"/>
+            <text x="900" y="686" text-anchor="middle" font-size="10" font-weight="700" fill="#155e75">refurbishing (Refurbishing SD Agent)</text>
+            <text x="900" y="702" text-anchor="middle" font-size="8.5" fill="#0e7490">BadSlabs (10,000) → RefurbishedSlabs | SimRefurbishing t=100</text>
+          </g>
+
+          <g class="blk" data-id="Functions">
+            <rect x="1090" y="666" width="322" height="48" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="1.8"/>
+            <text x="1251" y="686" text-anchor="middle" font-size="10" font-weight="700" fill="#854d0e">3 Helper Functions on Main (1 line each)</text>
+            <text x="1251" y="702" text-anchor="middle" font-size="8.5" fill="#a16207">totalProduction() | markStep(a, step) | isProduct(a, p)</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span>Block Inspector</span></div>
+    <div class="insp" id="inspBox">
+      <p style="color:var(--muted); margin-top:0;">Click any block in the flowchart to inspect its exact connections, parameters, and 1-line Java hooks.</p>
+      <h4>Key Rules to Keep Clean</h4>
+      <ul>
+        <li><strong>Splits (`slab_1/2`, `coil_1/2`):</strong> Top dot → Sink (`LadleToSlab` / `SlabToCoil`). Bottom dot → next process block.</li>
+        <li><strong>`selectOutput6` (`SelectOutput5`):</strong> Replaces `SelectOutputIn` + 5 `SelectOutputOut` blocks in one clean native block.</li>
+        <li><strong>Zero comments &amp; beginner code:</strong> Every hook and function is a single plain Java line.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+const DB = {
+  ScrapInput: { title: "ScrapInput1 & ScrapInput2 (Source)", badge: ["Phase 1", "#1d4ed8"], inOut: "Output → EAF_1 / EAF_2", props: ["Rate: inputRate (per second)", "Location: NodeInputToEAF | Speed: 1000 m/s", "Agent: Ladle"] },
+  EAF: { title: "EAF_1 & EAF_2 (Service)", badge: ["Phase 1", "#1d4ed8"], inOut: "ScrapInput1/2 → EAF_1/2 → LadleFurnace_1/2", props: ["Resource: Cranes (1)", "Delay: triangular(6*ladlesWeight, 8*ladlesWeight, 9*ladlesWeight) ms", "Maximum queue capacity: checked"] },
+  LF: { title: "LadleFurnace_1 & LadleFurnace_2 (Service)", badge: ["Phase 1", "#1d4ed8"], inOut: "EAF_1/2 → LadleFurnace_1/2 → RH_Plant", props: ["Resource: Cranes (1), send to NodeInputRH", "Delay: triangular(5*ladlesWeight, 7*ladlesWeight, 8*ladlesWeight) ms", "Queue: path1 | Delay loc: NodeInputLadleFurnace"] },
+  RH_Plant: { title: "RH_Plant (Delay)", badge: ["Phase 1", "#1d4ed8"], inOut: "LadleFurnace_1/2 → RH_Plant → selectOutput (0.5)", props: ["Delay: triangular(5*ladlesWeight, 10*ladlesWeight, 12*ladlesWeight) ms", "Location: NodeInputRH | Max capacity: checked"] },
+  selectOutput: { title: "selectOutput (50/50 split to CSP lines)", badge: ["Phase 1", "#0284c7"], inOut: "RH_Plant → True: CSP_Furnace1 | False: CSP_Furnace2", props: ["Probability: 0.5"] },
+  CSP_Furnace: { title: "CSP_Furnace1 & CSP_Furnace2 (Queue)", badge: ["Phase 1", "#1d4ed8"], inOut: "selectOutput → CSP_Furnace1/2 → casting_1/2", props: ["Capacity: 150/ladlesWeight (= 3 when ladlesWeight=40)", "Location: NodeCSPFurnace1 / NodeCSPFurnace2"] },
+  casting: { title: "casting_1 & casting_2 (Delay)", badge: ["Phase 1", "#1d4ed8"], inOut: "CSP_Furnace1/2 → casting_1/2 → slab_1/2", props: ["Delay: triangular(7.5*coilsPerLadle, 15*coilsPerLadle, 22.5*coilsPerLadle) ms", "Capacity: 1"] },
+  slab_split: { title: "slab_1 & slab_2 (Split — Slide 22)", badge: ["Phase 1 Split", "#0284c7"], inOut: "UPPER dot → LadleToSlab | LOWER dot → slabTimeStart1/2", props: ["Number of copies: 1", "New agent: slab_1 | Location: NodeCSPFurnace1/2 | Speed: 0.1 m/s", "YES — the professor explicitly asked for this Split on Slide 22!"] },
+  LadleToSlab: { title: "LadleToSlab (Sink) + output_slab", badge: ["Task 2 Output", "#dc2626"], inOut: "Upper dots of slab_1 & slab_2 → LadleToSlab", props: ["On enter: update_output_slab();", "output_slab Value: LadleToSlab.count() (User control)"] },
+  slabTimeStart: { title: "slabTimeStart1 & slabTimeStart2 (TimeMeasureStart)", badge: ["Task 2", "#d97706"], inOut: "Lower dots of slab_1/2 → slabTimeStart1/2 → CSP_Enter1/2", props: ["Starts slab processing time timer on each caster line."] },
+  CSP_Caster: { title: "CSP_Enter → CSP_Caster → CSP_Exit (Lines 1 & 2)", badge: ["Phase 2 MHL", "#9333ea"], inOut: "slabTimeStart → CSP_Enter → CSP_Caster → CSP_Exit → slabTimeEnd", props: ["Source conveyor: PCSPCaster1/2", "Target conveyor: PMillConveyor1/2 (must be snapped with green dot!)"] },
+  slabTimeEnd: { title: "slabTimeEnd1 & slabTimeEnd2 (TimeMeasureEnd)", badge: ["Task 2", "#d97706"], inOut: "CSP_Exit1/2 → slabTimeEnd1/2 → coil_1/2", props: ["TimeMeasureStart blocks: { slabTimeStart1, slabTimeStart2 }", "Feeds histSlabTime histogram and Mean text."] },
+  coil_split: { title: "coil_1 & coil_2 (Split — Slide 27)", badge: ["Phase 2 Split", "#0284c7"], inOut: "UPPER dot → SlabToCoil | LOWER dot → CSP_Mill_Enter_1/2", props: ["Number of copies: 1 | New agent: coil", "YES — the professor explicitly asked for this Split on Slide 27!"] },
+  SlabToCoil: { title: "SlabToCoil (Sink) + output_coil", badge: ["Task 2 Output", "#dc2626"], inOut: "Upper dots of coil_1 & coil_2 → SlabToCoil", props: ["On enter: update_output_coil();", "output_coil Value: SlabToCoil.count() (User control)"] },
+  CSP_Mill: { title: "CSP_Mill_Enter → CSP_Mill → CSP_Mill_Exit (Lines 1 & 2)", badge: ["Phase 2 MHL", "#9333ea"], inOut: "coil_1/2 → Mill chain → both merge into selectOutput1", props: ["Source conveyor: PMillConveyor1/2", "Convey to: Position on conveyor → ConveyorEnd1/2"] },
+  selectOutput1: { title: "selectOutput1 (Hot Mill Exit Split)", badge: ["Phase 2 + Task 3", "#ea580c"], inOut: "True (50%) → CSP_Mill_Delay (HR) | False (50%) → batch → PLTCM", props: ["Probability: 0.5", "On enter: markStep(agent, \"milled\"); (turns coil darkOrange, product=\"HR\")"] },
+  HR_branch: { title: "HR Route: CSP_Mill_Delay → moveTo", badge: ["HR (darkOrange)", "#ea580c"], inOut: "selectOutput1 (True) → CSP_Mill_Delay → moveTo → input_Yard", props: ["CSP_Mill_Delay: triangular(7.5, 15, 22.5) ms at NodeReceiving", "moveTo: NodeReceiving, tripTime triangular(0.5, 1, 1.5) seconds"] },
+  batch: { title: "batch (Batch of 2 Coils)", badge: ["Phase 3", "#7c3aed"], inOut: "selectOutput1 (False) → batch → PLTCM", props: ["Batch size: 2 | New batch: coil", "Agent location: vertical path (NodeReceiving → NodeInputPLTCM)", "Location of batch: NodeInputPLTCM | Speed: 0.1 m/s"] },
+  PLTCM: { title: "PLTCM (Pickling Service)", badge: ["Phase 3 + Task 3", "#2563eb"], inOut: "batch → PLTCM → selectOutput2", props: ["Resource: Cranes | Delay: triangular(15*ladlesWeight, 17*ladlesWeight, 20*ladlesWeight) ms", "On enter: markStep(agent, \"milled\");", "On exit: markStep(agent, \"pickled\"); (steelBlue, product=\"CRFH\")"] },
+  selectOutput2: { title: "selectOutput2 (probPLTCM = 0.5)", badge: ["Phase 3", "#4f46e5"], inOut: "True → selectOutput3 | False → selectOutput4", props: ["Probability: probPLTCM"] },
+  selectOutput3: { title: "selectOutput3 (0.5)", badge: ["Phase 3", "#4f46e5"], inOut: "True → moveTo1 (CRFH) | False → CAL (GIGA)", props: ["Probability: 0.5"] },
+  CRFH_branch: { title: "CRFH Route: moveTo1", badge: ["CRFH (steelBlue)", "#4682b4"], inOut: "selectOutput3 (True) → moveTo1 → input_Yard", props: ["Destination: NodeReceiving", "Coil already marked CRFH (steelBlue) when exiting PLTCM."] },
+  selectOutput4: { title: "selectOutput4 (probCR = 0.5)", badge: ["Phase 3", "#9333ea"], inOut: "True → SL (HRP) | False → selectOutput5", props: ["Probability: probCR"] },
+  HRP_branch: { title: "HRP Route: SL → moveTo2", badge: ["HRP (mediumOrchid)", "#ba55d3"], inOut: "selectOutput4 (True) → SL → moveTo2 → input_Yard", props: ["SL delay: triangular(320, 415, 515) ms", "SL On exit: markStep(agent, \"sheared\"); (mediumOrchid, product=\"HRP\")", "moveTo2: NodeReceiving"] },
+  selectOutput5: { title: "selectOutput5 (0.5)", badge: ["Phase 3", "#16a34a"], inOut: "True → BAF → SPM (CRFP) | False → CAL (GIGA)", props: ["Probability: 0.5"] },
+  CRFP_branch: { title: "CRFP Route: BAF → SPM → moveTo3", badge: ["CRFP (forestGreen)", "#228b22"], inOut: "selectOutput5 (True) → BAF → SPM → moveTo3 → input_Yard", props: ["BAF: capacity 23, triangular(630, 700, 825) ms, On exit: markStep(agent, \"baf\");", "SPM: triangular(37.5..45 * coilWeight * coilsPerLadle) ms, On exit: markStep(agent, \"spm\");", "moveTo3: NodeReceiving"] },
+  GIGA_branch: { title: "GIGA Route: CAL → moveTo4", badge: ["GIGA (darkGray)", "#555555"], inOut: "selectOutput3 (False) & selectOutput5 (False) → CAL → moveTo4 → input_Yard", props: ["CAL: queueCapacity 100, triangular(37.5..45 * coilWeight * coilsPerLadle) ms", "CAL On exit: markStep(agent, \"cal\"); (darkGray, product=\"GIGA\")", "moveTo4: NodeReceiving"] },
+  input_Yard: { title: "input_Yard (MHL Store)", badge: ["Phase 3 MHL", "#1d4ed8"], inOut: "All 5 moveTo blocks → input_Yard → selectOutput6", props: ["Storage: storageCoils (150 bays)", "Agents move: independently"] },
+  selectOutput6: { title: "selectOutput6 (SelectOutput5 — 1 in, 5 out)", badge: ["Phase 4 + Task 3", "#0f766e"], inOut: "input_Yard → Out1:HR | Out2:HRP | Out3:CRFH | Out4:CRFP | Out5:GIGA", props: ["Replaces SelectOutputIn + 5 SelectOutputOut blocks!", "Select output: If condition is true", "Cond 1: isProduct(agent, \"HR\")", "Cond 2: isProduct(agent, \"HRP\")", "Cond 3: isProduct(agent, \"CRFH\")", "Cond 4: isProduct(agent, \"CRFP\")", "Out 5 (else): automatically catches GIGA!"] },
+  out_HR: { title: "out_Yard1 → HR → outputHR", badge: ["HR (darkOrange)", "#ff8c00"], inOut: "selectOutput6 Out1 → out_Yard1 (ShippingNode1) → HR", props: ["HR On enter: update_outputHR();", "outputHR Value: HR.count() (User control)"] },
+  out_HRP: { title: "out_Yard2 → HRP → outputHRP", badge: ["HRP (mediumOrchid)", "#ba55d3"], inOut: "selectOutput6 Out2 → out_Yard2 (ShippingNode2) → HRP", props: ["HRP On enter: update_outputHRP();", "outputHRP Value: HRP.count() (User control)"] },
+  out_CRFH: { title: "out_Yard3 → CRFH → outputCRFH", badge: ["CRFH (steelBlue)", "#4682b4"], inOut: "selectOutput6 Out3 → out_Yard3 (ShippingNode3) → CRFH", props: ["CRFH On enter: update_outputCRFH();", "outputCRFH Value: CRFH.count() (User control)"] },
+  out_CRFP: { title: "out_Yard4 → CRFP → outputCRFP", badge: ["CRFP (forestGreen)", "#228b22"], inOut: "selectOutput6 Out4 → out_Yard4 (ShippingNode4) → CRFP", props: ["CRFP On enter: update_outputCRFP();", "outputCRFP Value: CRFP.count() (User control)"] },
+  out_GIGA: { title: "out_Yard5 → GIGA → outputGIGA", badge: ["GIGA (darkGray)", "#555555"], inOut: "selectOutput6 Out5 → out_Yard5 (ShippingNode5) → GIGA", props: ["GIGA On enter: update_outputGIGA();", "outputGIGA Value: GIGA.count() (User control)"] },
+  Maint: { title: "Task 5a — Crane Maintenance Loop", badge: ["Task 5a", "#dc2626"], inOut: "MaintenanceOrder → SeizeForMaint → Maintenance → ReleaseMaint → MaintDone", props: ["cranesNumber = 15 | Cranes failures: exponential(1.0/6) min, repair 2 min", "MaintenanceOrder: interarrival 5 min", "SeizeForMaint: 2 Cranes, priority 100 | Maintenance: 2 min"] },
+  Refurbishing: { title: "Task 5b — refurbishing (SD Sub-Model)", badge: ["Task 5b SD", "#0891b2"], inOut: "Reads get_Main().output_slab | Plotted in plotRefurbishing", props: ["BadSlabs(0)=10000, RefurbishedSlabs(0)=0", "Run SimRefurbishing (stop at t=100): cross at t≈17.7, sum always 10,000"] },
+  Functions: { title: "3 Main Helper Functions (Beginner 1-Liners)", badge: ["Tasks 2 & 3", "#ca8a04"], inOut: "Used by charts, OptTotalProduction, Task 3 hooks, and selectOutput6", props: ["totalProduction(): return HR.count() + HRP.count() + CRFH.count() + CRFP.count() + GIGA.count();", "markStep(Agent a, String step): ((coil) a).statechart.fireEvent(step);", "isProduct(Agent a, String p): return ((coil) a).product.equals(p);"] }
+};
+
+document.querySelectorAll(".blk").forEach(el => {
+  el.addEventListener("click", () => {
+    document.querySelectorAll(".blk").forEach(b => b.classList.remove("selected"));
+    el.classList.add("selected");
+    const d = DB[el.dataset.id];
+    if (!d) return;
+    document.getElementById("inspBox").innerHTML =
+      '<h3>' + d.title + '</h3>' +
+      '<span class="pill" style="background:' + d.badge[1] + ';">' + d.badge[0] + '</span>' +
+      '<h4>Connections</h4><p>' + d.inOut + '</p>' +
+      '<h4>Exact Properties &amp; Code</h4><ul>' + d.props.map(x => '<li><code>' + x + '</code></li>').join('') + '</ul>';
+  });
+});
+
+document.querySelectorAll(".btn[data-phase]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".btn[data-phase]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const p = btn.dataset.phase;
+    ["p1", "p2", "p3", "p4", "p5"].forEach(g => {
+      const el = document.querySelector(".grp-" + g);
+      if (el) el.classList.toggle("dim", p !== "all" && p !== g);
+    });
+  });
+});
+</script>
+</body>
+</html>
