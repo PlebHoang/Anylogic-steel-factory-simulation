@@ -78,9 +78,14 @@ def apply(root, contract):
         "Batch",
         1200,
         860,
-        params={"batchSize": "2"},
+        params={
+            "batchSize": "2",
+            "locationType": "self.LOCATION_NODE",
+            "locationNode": "NodeInputPLTCM",
+        },
+        unit_params={"speed": ("0.1", "MPS", "SpeedUnits")},
     )
-    set_param_entity(batch_eo, "newEntity", id_gen, model_pkg, "coil")
+    set_param_entity(batch_eo, "newBatch", id_gen, model_pkg, "coil")
     add_embedded_object(
         main,
         id_gen,

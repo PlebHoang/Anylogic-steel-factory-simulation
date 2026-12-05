@@ -64,6 +64,21 @@ def upgrade_conveyors_and_storage(main, tpl_root):
             set_child_text(nc, "Name", oc.findtext("Name"))
             set_child_text(nc, "X", oc.findtext("X") or "250")
             set_child_text(nc, "Y", oc.findtext("Y") or "200")
+            nc_eo = nc.find("EmbeddedObject")
+            if nc_eo is not None:
+                c_map = {p.findtext("Name"): p for p in nc_eo.findall("./Parameters/Parameter")}
+                for pname, code, unit, ucls in (
+                    ("maxSpeed", "1000", "MPS", "SpeedUnits"),
+                    ("initialSpeed", "1000", "MPS", "SpeedUnits"),
+                    ("gap", "0.2", "METER", "LengthUnits"),
+                ):
+                    if pname in c_map:
+                        tp = c_map[pname]
+                        for old_v in list(tp.findall("Value")):
+                            tp.remove(old_v)
+                        val = ET.SubElement(tp, "Value", {"Class": "CodeUnitValue"})
+                        set_child_text(val, "Code", code)
+                        ET.SubElement(val, "Unit", {"Class": ucls}).text = unit
             nc_pres = nc.find("Presentation")
             if nc_pres is not None:
                 nc_pres.clear()

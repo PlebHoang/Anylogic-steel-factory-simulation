@@ -117,7 +117,7 @@ def _insert_time_measure(
     mx, my = _midpoint(main_aoc, upstream_name, downstream_name, fallback_xy[0], fallback_xy[1])
     params = None
     if mid_cls == "TimeMeasureEnd":
-        params = {"startObjects": "slabTimeStart1, slabTimeStart2"}
+        params = {"startObjects": "{ slabTimeStart1, slabTimeStart2 }"}
     add_embedded_object(
         main_aoc,
         id_gen,

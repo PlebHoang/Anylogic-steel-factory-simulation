@@ -8339,6 +8339,46 @@
 							</Parameter>
 							<Parameter>
 								<Name>newBatch</Name>
+								<Value Class="EntityCodeValue">
+									<IsAgentEntity>true</IsAgentEntity>
+									<EntityEmbeddedObject>
+										<Id>1796003000023</Id>
+										<ActiveObjectClass>
+											<PackageName>pms_steel_mfg_group8</PackageName>
+											<ClassName>coil</ClassName>
+										</ActiveObjectClass>
+										<GenericParameterSubstitute>
+											<GenericParameterSubstituteReference>
+												<PackageName>pms_steel_mfg_group8</PackageName>
+												<ClassName>coil</ClassName>
+												<ItemName>17960020000071</ItemName>
+											</GenericParameterSubstituteReference>
+										</GenericParameterSubstitute>
+										<Parameters />
+										<ReplicationFlag>true</ReplicationFlag>
+										<Replication Class="CodeValue">
+											<Code>100</Code>
+										</Replication>
+										<CollectionType>ARRAY_LIST_BASED</CollectionType>
+										<InitialLocationType>XYZ</InitialLocationType>
+										<ColumnCode Class="CodeValue">
+											<Code>0</Code>
+										</ColumnCode>
+										<RowCode Class="CodeValue">
+											<Code>0</Code>
+										</RowCode>
+										<LocationNameCode Class="CodeValue">
+											<Code>""</Code>
+										</LocationNameCode>
+										<InitializationType>SPECIFIED_NUMBER</InitializationType>
+										<InitializationDatabaseTableQuery>
+											<Id>1796003000024</Id>
+											<TableReference />
+										</InitializationDatabaseTableQuery>
+										<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+										<QuantityColumn />
+									</EntityEmbeddedObject>
+								</Value>
 							</Parameter>
 							<Parameter>
 								<Name>changeDimensions</Name>
@@ -8357,6 +8397,9 @@
 							</Parameter>
 							<Parameter>
 								<Name>locationType</Name>
+								<Value Class="CodeValue">
+									<Code>self.LOCATION_NODE</Code>
+								</Value>
 							</Parameter>
 							<Parameter>
 								<Name>locationX</Name>
@@ -8387,12 +8430,19 @@
 							</Parameter>
 							<Parameter>
 								<Name>locationNode</Name>
+								<Value Class="CodeValue">
+									<Code>NodeInputPLTCM</Code>
+								</Value>
 							</Parameter>
 							<Parameter>
 								<Name>locationAttractor</Name>
 							</Parameter>
 							<Parameter>
 								<Name>speed</Name>
+								<Value Class="CodeUnitValue">
+									<Code>0.1</Code>
+									<Unit Class="SpeedUnits">MPS</Unit>
+								</Value>
 							</Parameter>
 							<Parameter>
 								<Name>addToCustomPopulation</Name>
@@ -12788,7 +12838,7 @@
 							<Parameter>
 								<Name>startObjects</Name>
 								<Value Class="CodeValue">
-									<Code>slabTimeStart1, slabTimeStart2</Code>
+									<Code>{ slabTimeStart1, slabTimeStart2 }</Code>
 								</Value>
 							</Parameter>
 							<Parameter>
@@ -12850,7 +12900,7 @@
 							<Parameter>
 								<Name>startObjects</Name>
 								<Value Class="CodeValue">
-									<Code>slabTimeStart1, slabTimeStart2</Code>
+									<Code>{ slabTimeStart1, slabTimeStart2 }</Code>
 								</Value>
 							</Parameter>
 							<Parameter>
@@ -12912,7 +12962,7 @@
 							<Parameter>
 								<Name>arrivalType</Name>
 								<Value Class="CodeValue">
-									<Code>INTERARRIVAL_TIME</Code>
+									<Code>self.INTERARRIVAL_TIME</Code>
 								</Value>
 							</Parameter>
 							<Parameter>
@@ -17385,9 +17435,17 @@
 												</Parameter>
 												<Parameter>
 													<Name>maxSpeed</Name>
+													<Value Class="CodeUnitValue">
+														<Code>1000</Code>
+														<Unit Class="SpeedUnits">MPS</Unit>
+													</Value>
 												</Parameter>
 												<Parameter>
 													<Name>initialSpeed</Name>
+													<Value Class="CodeUnitValue">
+														<Code>1000</Code>
+														<Unit Class="SpeedUnits">MPS</Unit>
+													</Value>
 												</Parameter>
 												<Parameter>
 													<Name>acceleration</Name>
@@ -17400,6 +17458,10 @@
 												</Parameter>
 												<Parameter>
 													<Name>gap</Name>
+													<Value Class="CodeUnitValue">
+														<Code>0.2</Code>
+														<Unit Class="LengthUnits">METER</Unit>
+													</Value>
 												</Parameter>
 												<Parameter>
 													<Name>maximumPriority</Name>
@@ -17566,9 +17628,17 @@
 												</Parameter>
 												<Parameter>
 													<Name>maxSpeed</Name>
+													<Value Class="CodeUnitValue">
+														<Code>1000</Code>
+														<Unit Class="SpeedUnits">MPS</Unit>
+													</Value>
 												</Parameter>
 												<Parameter>
 													<Name>initialSpeed</Name>
+													<Value Class="CodeUnitValue">
+														<Code>1000</Code>
+														<Unit Class="SpeedUnits">MPS</Unit>
+													</Value>
 												</Parameter>
 												<Parameter>
 													<Name>acceleration</Name>
@@ -17581,6 +17651,10 @@
 												</Parameter>
 												<Parameter>
 													<Name>gap</Name>
+													<Value Class="CodeUnitValue">
+														<Code>0.2</Code>
+														<Unit Class="LengthUnits">METER</Unit>
+													</Value>
 												</Parameter>
 												<Parameter>
 													<Name>maximumPriority</Name>
@@ -17747,9 +17821,17 @@
 												</Parameter>
 												<Parameter>
 													<Name>maxSpeed</Name>
+													<Value Class="CodeUnitValue">
+														<Code>1000</Code>
+														<Unit Class="SpeedUnits">MPS</Unit>
+													</Value>
 												</Parameter>
 												<Parameter>
 													<Name>initialSpeed</Name>
+													<Value Class="CodeUnitValue">
+														<Code>1000</Code>
+														<Unit Class="SpeedUnits">MPS</Unit>
+													</Value>
 												</Parameter>
 												<Parameter>
 													<Name>acceleration</Name>
@@ -17762,6 +17844,10 @@
 												</Parameter>
 												<Parameter>
 													<Name>gap</Name>
+													<Value Class="CodeUnitValue">
+														<Code>0.2</Code>
+														<Unit Class="LengthUnits">METER</Unit>
+													</Value>
 												</Parameter>
 												<Parameter>
 													<Name>maximumPriority</Name>
@@ -18000,9 +18086,17 @@
 												</Parameter>
 												<Parameter>
 													<Name>maxSpeed</Name>
+													<Value Class="CodeUnitValue">
+														<Code>1000</Code>
+														<Unit Class="SpeedUnits">MPS</Unit>
+													</Value>
 												</Parameter>
 												<Parameter>
 													<Name>initialSpeed</Name>
+													<Value Class="CodeUnitValue">
+														<Code>1000</Code>
+														<Unit Class="SpeedUnits">MPS</Unit>
+													</Value>
 												</Parameter>
 												<Parameter>
 													<Name>acceleration</Name>
@@ -18015,6 +18109,10 @@
 												</Parameter>
 												<Parameter>
 													<Name>gap</Name>
+													<Value Class="CodeUnitValue">
+														<Code>0.2</Code>
+														<Unit Class="LengthUnits">METER</Unit>
+													</Value>
 												</Parameter>
 												<Parameter>
 													<Name>maximumPriority</Name>

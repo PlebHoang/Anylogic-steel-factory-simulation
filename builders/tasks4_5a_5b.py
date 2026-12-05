@@ -133,7 +133,7 @@ def _apply_task5a(main_aoc, contract, id_gen):
         "Source",
         40,
         1180,
-        params={"arrivalType": "INTERARRIVAL_TIME"},
+        params={"arrivalType": "self.INTERARRIVAL_TIME"},
         unit_params={"interarrivalTime": ("5", "MINUTE", "TimeUnits")},
     )
     add_embedded_object(
