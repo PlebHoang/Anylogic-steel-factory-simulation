@@ -94,10 +94,11 @@ def upgrade_conveyors_and_storage(main, tpl_root):
 
 def upgrade_embedded_objects(main, tpl_root):
     tpl_by_cls = {}
-    for eo in tpl_root.findall(".//ActiveObjectClass[Name='Main']/EmbeddedObjects/EmbeddedObject"):
-        cls = eo.findtext("./ActiveObjectClass/ClassName")
-        if cls:
-            tpl_by_cls[cls] = eo
+    for src_root in (tpl_root, main):
+        for eo in src_root.findall(".//EmbeddedObject"):
+            cls = eo.findtext("./ActiveObjectClass/ClassName")
+            if cls and eo.find("GenericParameterSubstitute") is not None and cls not in tpl_by_cls:
+                tpl_by_cls[cls] = eo
 
     eos = main.find("EmbeddedObjects")
     if eos is None:
@@ -111,6 +112,10 @@ def upgrade_embedded_objects(main, tpl_root):
         set_child_text(cloned, "X", eo.findtext("X") or "100")
         set_child_text(cloned, "Y", eo.findtext("Y") or "100")
         c_params = cloned.find("Parameters")
+        if c_params is not None:
+            for cp in c_params.findall("Parameter"):
+                for old_v in list(cp.findall("Value")):
+                    cp.remove(old_v)
         c_map = {p.findtext("Name"): p for p in c_params.findall("Parameter")} if c_params is not None else {}
         for p in eo.findall("./Parameters/Parameter"):
             pname = p.findtext("Name")
@@ -314,6 +319,12 @@ def upgrade_experiments(root, tpl_root):
     exps = root.find(".//Model/Experiments")
     if exps is None:
         return
+    main = root.find(".//ActiveObjectClasses/ActiveObjectClass[Name='Main']")
+    main_params = []
+    if main is not None:
+        for v in main.findall("./Variables/Variable[@Class='Parameter']"):
+            main_params.append((v.findtext("Name"), v.findtext("Id")))
+
     tpl_opt = tpl_root.find(".//OptimizationExperiment")
     old_opt = exps.find("OptimizationExperiment")
     if old_opt is not None and tpl_opt is not None:
@@ -324,6 +335,35 @@ def upgrade_experiments(root, tpl_root):
         set_child_text(nopt, "Objective", "MAXIMIZE")
         for p in list(nopt.findall("Parameter")):
             nopt.remove(p)
+        obj_idx = list(nopt).index(nopt.find("ObjectiveFunctionCode"))
+        design_cfg = {
+            "inputRate": ("0.5", "10", "0.5"),
+            "cranesNumber": ("10", "20", "1"),
+        }
+        for pname, pid in main_params:
+            pel = ET.Element("Parameter")
+            set_child_text(pel, "Id", pid)
+            if pname in design_cfg:
+                mn, mx, st = design_cfg[pname]
+                set_child_text(pel, "Type", "DISCRETE")
+                for tag, val in (("Min", mn), ("Max", mx), ("Step", st)):
+                    box = ET.SubElement(pel, tag, {"Class": "CodeValue"})
+                    set_child_text(box, "Code", val)
+            else:
+                set_child_text(pel, "Type", "FIXED")
+            nopt.insert(obj_idx, pel)
+            obj_idx += 1
+        rep_el = nopt.find("ReplicationsProperties")
+        req_idx = list(nopt).index(rep_el) if rep_el is not None else len(list(nopt))
+        req = ET.Element("Requirement")
+        set_child_text(req, "Enabled", "true")
+        set_child_text(req, "Expression", "root.totalProduction()")
+        set_child_text(req, "Type", "GREATER_OR_EQUAL")
+        set_child_text(req, "Bound", "2000.0")
+        nopt.insert(req_idx, req)
+        pp_title = nopt.find("./PresentationProperties/Title")
+        if pp_title is not None:
+            pp_title.text = "PMS_Steel_Mfg_Group8 : OptTotalProduction"
         mtp = nopt.find("ModelTimeProperties")
         if mtp is not None:
             set_child_text(mtp, "StopOption", "Stop at specified time")
@@ -332,14 +372,18 @@ def upgrade_experiments(root, tpl_root):
             set_child_text(mtp, "StopAfterIterationCount", "true")
             set_child_text(mtp, "IterationCount", "100")
             set_child_text(mtp, "AutomaticStop", "false")
-        req = ET.SubElement(nopt, "Requirement")
-        set_child_text(req, "Expression", "root.totalProduction()")
-        set_child_text(req, "Type", "GREATER_OR_EQUAL")
-        set_child_text(req, "Bound", "2000")
         exps.remove(old_opt)
         exps.append(nopt)
 
     tpl_sim = exps.find("SimulationExperiment[Name='Simulation']")
+    if tpl_sim is not None:
+        sim_params = tpl_sim.find("Parameters")
+        if sim_params is not None:
+            existing = {p.findtext("ParameterName") for p in sim_params.findall("Parameter")}
+            for pname, _ in main_params:
+                if pname not in existing:
+                    sp = ET.SubElement(sim_params, "Parameter")
+                    set_child_text(sp, "ParameterName", pname)
     sim_ref = exps.find("SimulationExperiment[Name='SimRefurbishing']")
     if tpl_sim is not None and sim_ref is not None:
         nsim = copy.deepcopy(tpl_sim)
@@ -359,15 +403,23 @@ def link_generic_substitutes(root):
         if gp is not None and gp.findtext("Name"):
             gp_by_cls[aoc.findtext("Name")] = gp.findtext("Name")
     pkg = root.findtext(".//Model/JavaPackageName")
-    for eeo in root.iter("EntityEmbeddedObject"):
-        cls = eeo.findtext("./ActiveObjectClass/ClassName")
-        gps = eeo.find("GenericParameterSubstitute")
-        if gps is None or cls not in gp_by_cls or len(gps) > 0:
-            continue
-        ref = ET.SubElement(gps, "GenericParameterSubstituteReference")
-        ET.SubElement(ref, "PackageName").text = pkg
-        ET.SubElement(ref, "ClassName").text = cls
-        ET.SubElement(ref, "ItemName").text = gp_by_cls[cls]
+    for tag in ("EntityEmbeddedObject", "EmbeddedObject"):
+        for eeo in root.iter(tag):
+            cls = eeo.findtext("./ActiveObjectClass/ClassName")
+            if eeo.findtext("./ActiveObjectClass/PackageName") != pkg or cls not in gp_by_cls:
+                continue
+            gps = eeo.find("GenericParameterSubstitute")
+            if gps is None:
+                aoc_el = eeo.find("ActiveObjectClass")
+                idx = list(eeo).index(aoc_el) + 1
+                gps = ET.Element("GenericParameterSubstitute")
+                eeo.insert(idx, gps)
+            if len(gps) > 0:
+                continue
+            ref = ET.SubElement(gps, "GenericParameterSubstituteReference")
+            ET.SubElement(ref, "PackageName").text = pkg
+            ET.SubElement(ref, "ClassName").text = cls
+            ET.SubElement(ref, "ItemName").text = gp_by_cls[cls]
 
 
 def rebuild_rectangle_nodes(root):
@@ -452,6 +504,7 @@ def normalize_anylogic_8910_schema(root):
     ref_crane = root.find(".//ActiveObjectClasses/ActiveObjectClass[Name='Crane']")
     ref_gp = ref_crane.find("GenericParameter") if ref_crane is not None else None
     ref_ap = ref_crane.find("AgentProperties") if ref_crane is not None else None
+    ref_lvl = ref_crane.find("./Presentation/Level") if ref_crane is not None else None
     for aoc in root.findall(".//ActiveObjectClasses/ActiveObjectClass"):
         gp = aoc.find("GenericParameter")
         if ref_gp is not None and gp is not None and gp.find("Id") is None:
@@ -467,13 +520,43 @@ def normalize_anylogic_8910_schema(root):
             aoc.remove(ap)
             aoc.insert(idx, copy.deepcopy(ref_ap))
         if ref_crane is not None:
+            for tag in ("EnvironmentResourceRef", "EnvironmentType", "EnvironmentRotationX", "EnvironmentRotationY", "EnvironmentRotationZ", "EnvironmentIntensity"):
+                if aoc.find(tag) is None and ref_crane.find(tag) is not None:
+                    ap_idx = list(aoc).index(aoc.find("AgentProperties"))
+                    aoc.insert(ap_idx, copy.deepcopy(ref_crane.find(tag)))
             for tag in ("EnvironmentProperties", "DatasetsCreationProperties", "ScaleRuler"):
                 if aoc.find(tag) is None and ref_crane.find(tag) is not None:
                     aoc.append(copy.deepcopy(ref_crane.find(tag)))
-            if aoc.find("CurrentLevel") is None:
-                lvl = aoc.find("./Presentation/Level")
-                if lvl is not None and lvl.findtext("Id"):
-                    ET.SubElement(aoc, "CurrentLevel").text = lvl.findtext("Id")
+            lvl = aoc.find("./Presentation/Level")
+            if lvl is not None and ref_lvl is not None and lvl.find("DrawMode") is None:
+                nlvl = copy.deepcopy(ref_lvl)
+                set_child_text(nlvl, "Id", lvl.findtext("Id"))
+                set_child_text(nlvl, "Name", lvl.findtext("Name") or "level")
+                npres = nlvl.find("Presentation")
+                npres.clear()
+                old_pres = lvl.find("Presentation")
+                if old_pres is not None:
+                    for ch in list(old_pres):
+                        npres.append(ch)
+                pres_parent = aoc.find("Presentation")
+                pres_parent.remove(lvl)
+                pres_parent.append(nlvl)
+                lvl = nlvl
+            if aoc.find("CurrentLevel") is None and lvl is not None and lvl.findtext("Id"):
+                ET.SubElement(aoc, "CurrentLevel").text = lvl.findtext("Id")
+        for empty_tag in ("AnalysisData", "Functions", "Connectors", "EmbeddedObjects", "StatechartElements", "Outputs", "Dependences"):
+            cont = aoc.find(empty_tag)
+            if cont is not None and len(list(cont)) == 0:
+                aoc.remove(cont)
+
+    for pv in root.findall(".//Variable[@Class='PlainVariable']"):
+        props = pv.find("Properties")
+        iv = props.find("InitialValue") if props is not None else None
+        if iv is not None and iv.attrib.get("Class") != "CodeValue":
+            code_txt = iv.text or '""'
+            iv.text = None
+            iv.attrib["Class"] = "CodeValue"
+            set_child_text(iv, "Code", code_txt)
 
     link_generic_substitutes(root)
     rebuild_rectangle_nodes(root)
@@ -485,7 +568,10 @@ def normalize_anylogic_8910_schema(root):
     for sc in root.findall(".//StatechartElement"):
         cls = sc.attrib.get("Class")
         if cls == "EntryPoint":
-            tgt = sc.findtext("Target")
+            tgt_el = sc.find("Target")
+            tgt = tgt_el.text if tgt_el is not None else None
+            if tgt_el is not None:
+                sc.remove(tgt_el)
             if sc.find("Points") is None:
                 pts = ET.SubElement(sc, "Points")
                 for px, py in ((0, 0), (0, 40)):
@@ -498,8 +584,14 @@ def normalize_anylogic_8910_schema(root):
             if tgt:
                 props.attrib["Target"] = tgt
         elif cls == "Transition":
-            src = sc.findtext("Source")
-            tgt = sc.findtext("Target")
+            src_el = sc.find("Source")
+            tgt_el = sc.find("Target")
+            src = src_el.text if src_el is not None else None
+            tgt = tgt_el.text if tgt_el is not None else None
+            if src_el is not None:
+                sc.remove(src_el)
+            if tgt_el is not None:
+                sc.remove(tgt_el)
             if sc.find("Points") is None:
                 pts = ET.SubElement(sc, "Points")
                 for px, py in ((0, 0), (0, 60)):
@@ -515,15 +607,31 @@ def normalize_anylogic_8910_schema(root):
                 if tgt:
                     props.attrib["Target"] = tgt
                 props.attrib["Trigger"] = "message"
-                msg = props.findtext("Message")
+                msg_el = props.find("Message")
+                msg = msg_el.text if msg_el is not None else None
+                for rem_tag in ("TriggerType", "MessageMode", "Message"):
+                    rem = props.find(rem_tag)
+                    if rem is not None:
+                        props.remove(rem)
+                if props.find("Timeout") is None:
+                    to = ET.SubElement(props, "Timeout", {"Class": "CodeUnitValue"})
+                    set_child_text(to, "Code", "1")
+                    u = ET.SubElement(to, "Unit", {"Class": "TimeUnits"})
+                    u.text = "MILLISECOND"
+                if props.find("Condition") is None:
+                    ET.SubElement(props, "Condition").text = "true"
+                if props.find("Rate") is None:
+                    rt = ET.SubElement(props, "Rate", {"Class": "CodeUnitValue"})
+                    set_child_text(rt, "Code", "1")
+                    u = ET.SubElement(rt, "Unit", {"Class": "RateUnits"})
+                    u.text = "PER_SECOND"
+                set_child_text(props, "MessageType", "String")
+                if props.find("DefaultTransition") is None:
+                    ET.SubElement(props, "DefaultTransition").text = "true"
                 if props.find("FilterType") is None:
                     ET.SubElement(props, "FilterType").text = "equalsTo"
                 if msg and props.find("EqualsExpression") is None:
                     ET.SubElement(props, "EqualsExpression").text = msg
-                if props.find("DefaultTransition") is None:
-                    ET.SubElement(props, "DefaultTransition").text = "true"
-                if props.find("Condition") is None:
-                    ET.SubElement(props, "Condition").text = "true"
                 if props.find("SatisfiesExpression") is None:
                     ET.SubElement(props, "SatisfiesExpression").text = "true"
 
@@ -548,6 +656,9 @@ def normalize_anylogic_8910_schema(root):
             slv = ET.SubElement(path, "SpeedLimitValue", {"Class": "CodeUnitValue"})
             ET.SubElement(slv, "Code").text = "10.0"
             ET.SubElement(slv, "Unit", {"Class": "SpeedUnits"}).text = "MPS"
+        if path.find("LimitNumberOfTransporters") is None:
+            ET.SubElement(path, "LimitNumberOfTransporters").text = "false"
+            ET.SubElement(path, "LimitNumberOfTransportersValue").text = "10"
 
     for pn in root.findall(".//PointNode"):
         if pn.find("SpeedLimit") is None:

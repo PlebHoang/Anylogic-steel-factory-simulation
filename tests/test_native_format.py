@@ -58,6 +58,39 @@ class TestNativeFormat(unittest.TestCase):
         ids = [e.text for e in self.root.iter("Id") if e.text]
         self.assertEqual(len(ids), len(set(ids)))
 
+    def test_07_plain_variables_use_code_value_initial_value(self):
+        for pv in self.root.findall(".//Variable[@Class='PlainVariable']"):
+            iv = pv.find("./Properties/InitialValue")
+            self.assertIsNotNone(iv, pv.findtext("Name"))
+            self.assertEqual(iv.get("Class"), "CodeValue", pv.findtext("Name"))
+            self.assertIsNotNone(iv.find("Code"), pv.findtext("Name"))
+
+    def test_08_levels_have_required_native_tags(self):
+        req = ("Label", "PublicFlag", "PresentationFlag", "ShowLabel", "DrawMode", "Z", "LevelVisibility")
+        for lvl in self.root.findall(".//Presentation/Level"):
+            for tag in req:
+                self.assertIsNotNone(lvl.find(tag), f"Level missing {tag}")
+
+    def test_09_optimization_requirement_and_parameters(self):
+        opt = self.root.find(".//OptimizationExperiment")
+        self.assertIsNotNone(opt)
+        self.assertGreaterEqual(len(opt.findall("Parameter")), 7)
+        req = opt.find("Requirement")
+        self.assertIsNotNone(req)
+        self.assertEqual(req.findtext("Enabled"), "true")
+
+    def test_10_paths_and_statechart_clean(self):
+        for p in self.root.findall(".//Path"):
+            self.assertIsNotNone(p.find("LimitNumberOfTransporters"))
+            self.assertIsNotNone(p.find("LimitNumberOfTransportersValue"))
+        for sc in self.root.findall(".//StatechartElement"):
+            self.assertIsNone(sc.find("Source"))
+            self.assertIsNone(sc.find("Target"))
+            props = sc.find("Properties")
+            if props is not None:
+                self.assertIsNone(props.find("Message"))
+                self.assertIsNone(props.find("TriggerType"))
+
 
 if __name__ == "__main__":
     unittest.main()

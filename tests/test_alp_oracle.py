@@ -178,7 +178,7 @@ class TestAlpOracle(unittest.TestCase):
             if cfg["product"]:
                 self.assertIn(f'product = "{cfg["product"]}"', states[sname])
         transitions = coil.findall("./StatechartElements/StatechartElement[@Class='Transition']")
-        msgs = {t.findtext("./Properties/Message") for t in transitions}
+        msgs = {t.findtext("./Properties/EqualsExpression") for t in transitions}
         for m in ['"milled"', '"pickled"', '"sheared"', '"baf"', '"spm"', '"cal"']:
             self.assertIn(m, msgs, f"Missing transition message {m}")
         main = find_aoc(root, "Main")
@@ -220,7 +220,7 @@ class TestAlpOracle(unittest.TestCase):
         req_expr = opt.findtext(".//Requirement/Expression")
         req_bound = opt.findtext(".//Requirement/Bound")
         self.assertEqual(req_expr, "root.totalProduction()")
-        self.assertEqual(req_bound, "2000")
+        self.assertEqual(float(req_bound), 2000.0)
         main = find_aoc(root, "Main")
         vars_map = {v.findtext("Name"): v.findtext(".//DefaultValue/Code") for v in main.findall("./Variables/Variable")}
         self.assertEqual(vars_map.get("cranesNumber"), "15")
